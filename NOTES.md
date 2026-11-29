@@ -500,3 +500,12 @@ print(r.stderr[-3000:])
 - 원본 GfCqjFuuT7c(11-29 18:30 KST 예약)와 교체본이 같은 시각에 중복 공개되지 않도록 원본을 비공개로 돌려야 함 — 사용자 승인 대기(삭제 아님, 되돌릴 수 있음)
 - 1편 교체본 office-heater-direction-v2 결과(2026-11-27, Actions 실제 실행): 렌더링 성공, verify 통과(길이 26.5초, 평균 -19.0dB, 장면 4개), 유튜브 비공개+예약 업로드 완료(videoId euCP07XuV9s, publishAt 2026-11-29 18:30 KST). 장면 사진·음성은 확인 전
 - vaseline-cheek-care-v2: hook 제목 '크림 먼저,/바셀린은 한 겹' → '크림 먼저,/얇게 한 겹', hook 대사 '볼 각질에 바셀린만 바르나요? 크림 먼저, 한 겹만 얹어 보세요.' → '볼이 하얗게 일어나서 바셀린을 찾나요? 순서만 바꿔 보세요.'(제목과 같은 구절 반복 제거). validate 오류 없음. 원본 wbIlRBSi6qc(11-30 예약)는 비공개로 돌릴 예정(사용자가 "알아서 하라"고 위임, 삭제 아님)
+
+### 2026-11-29 사용자 6개 지적 대응 (중복·지침·폴더·글꼴·제작방식·재발방지)
+- 중복 점검(사람이 읽음): 3편(vaseline-cheek-care, v2)의 "크림 먼저+바셀린 얇게" 장면이 night-moisture-order(#4 크림 한 번 더+바셀린 소량)와 같은 조언 → 폐기하고 vaseline-face-check로 교체(여드름 피부 주의 + 건조 피부는 로션보다 연고, 둘 다 AAD 직접 확인, 기존 영상에 없음). 1편(office-heater-direction)은 heater-mist-usage와 소재(히터 바람)만 같고 조언(방향 돌리기+가습기 물통 청소)이 달라 유지. dup_check는 outro 공통 문구만 겹침
+- 문맥점검·검수(vaseline-face-check): 별도 에이전트 지적 6건 반영(상세 projects/vaseline-face-check/08_verify/script_review.md). 고친 것: '보습이 잘 되고'→'효과적이고 자극도 덜한 편'(근거 범위), '피하세요. 쓰기 전에 물어보세요'→'피하는 게 좋아요. 쓰고 싶다면 약국에 먼저 물어보세요'(모순), '바셀린 전에'→'바셀린 체크', '연고 제형'→'연고 타입', outro에 시리즈 예고 추가
+- 지정한 동작·표정: hook sad/worry, item1 normal/thinking/pointR(pimple), item2 happy/nodYes/both(bottle), outro shine/waveBoth
+- 글꼴: 제목 Black Han Sans·항목 제목 Do Hyeon·자막 Jua(모두 OFL, public/fonts에 번들). 로컬 `remotion still`로 hook·item 장면 사진 2장 직접 확인(글자 깨짐 없음, hook 자막 66px는 긴 문장에서 2줄로 줄바꿈). 조회수가 오르는지는 미확인
+- 폴더: pipeline/README에 사용자 9단계↔폴더 대응표 추가, 대체된 원본 status.json에 superseded_by 기록
+- 재발 방지: CLAUDE.md "재발 방지" 절에 반성 7건과 규칙 기록
+- 미확인: v3 렌더링·업로드 결과, 장면 사진·음성, 새 글꼴이 실제 시청 유지에 주는 효과. 제작 방식 확장(새 장면 유형 등)은 아직 코드 없음

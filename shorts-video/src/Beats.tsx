@@ -1,3 +1,4 @@
+import { FONT_CAP } from "./fonts";
 import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
@@ -163,9 +164,9 @@ export const BeatCaptions: React.FC<{ beats: Beat[]; top?: number }> = ({ beats,
     >
       <div
         style={{
-          fontFamily: FONT,
-          fontWeight: 800,
-          fontSize: 56,
+          fontFamily: FONT_CAP,
+          fontWeight: 400,
+          fontSize: 66,
           lineHeight: 1.25,
           color: INK,
           textAlign: "center",

@@ -1,3 +1,4 @@
+import { FONT_HEAD, FONT_SUB } from "./fonts";
 import { Audio } from "@remotion/media";
 import { BeatCaptions, BeatPunch, BeatSfx, beatFrames } from "./Beats";
 import cardsData from "./cards.json";
@@ -213,8 +214,11 @@ const Hook: React.FC<{ s: Extract<Scene, { type: "hook" }> }> = ({ s }) => {
           top: 100,
           left: 0,
           right: 0,
+          fontFamily: FONT_HEAD,
           fontSize: l1Size,
-          fontWeight: 900,
+          fontWeight: 400,
+          WebkitTextStroke: "10px #FFD84D",
+          paintOrder: "stroke fill",
           color: INK,
           translate: `0px ${slam(frame, 6)}px`,
           scale: pulse,
@@ -232,7 +236,8 @@ const Hook: React.FC<{ s: Extract<Scene, { type: "hook" }> }> = ({ s }) => {
           fontSize: l2Size,
           lineHeight: 1.2,
           whiteSpace: "pre-line",
-          fontWeight: 900,
+          fontFamily: FONT_HEAD,
+          fontWeight: 400,
           color: INK,
         }}
       >
@@ -610,7 +615,7 @@ const Item: React.FC<{ s: Extract<Scene, { type: "item" }>; dur: number }> = ({
             from={s.n % 2 === 1 ? "l" : "r"}
             delay={14}
             size={s.head.length > 16 ? 60 : s.head.length > 14 ? 72 : s.head.length > 10 ? 84 : s.head.length > 7 ? 104 : 124}
-            style={{ fontWeight: 900, color: INK }}
+            style={{ fontFamily: FONT_SUB, fontWeight: 400, color: INK }}
           />
           <div
             style={{

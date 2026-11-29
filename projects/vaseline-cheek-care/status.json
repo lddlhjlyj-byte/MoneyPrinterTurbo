@@ -43,5 +43,7 @@
     "state": "auto",
     "note": "queue.json 기준",
     "updated": "2026-11-26 15:13"
-  }
+  },
+  "superseded_by": "vaseline-face-check",
+  "note": "superseded by vaseline-face-check"
 }

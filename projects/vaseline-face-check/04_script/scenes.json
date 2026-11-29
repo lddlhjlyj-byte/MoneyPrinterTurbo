@@ -1,0 +1,78 @@
+{
+  "name": "vaseline-face-check",
+  "title": "얼굴에 바셀린 바르기 전 두 가지만 확인하세요",
+  "scenes": [
+    {
+      "no": 1,
+      "type": "hook",
+      "n": null,
+      "screen": {
+        "line1": "바셀린 체크",
+        "line2": "딱 두 가지",
+        "warn": ""
+      },
+      "visual": {},
+      "direction": {
+        "move": "worry",
+        "mood": "sad"
+      }
+    },
+    {
+      "no": 2,
+      "type": "item",
+      "n": 1,
+      "screen": {
+        "head": "여드름 피부",
+        "sub": "얼굴엔 피하는 게 좋아요",
+        "tags": [
+          "얼굴 주의",
+          "전문가 상담"
+        ]
+      },
+      "visual": {
+        "icon": "pimple"
+      },
+      "direction": {
+        "move": "thinking",
+        "gesture": "pointR",
+        "mood": "normal"
+      }
+    },
+    {
+      "no": 3,
+      "type": "item",
+      "n": 2,
+      "screen": {
+        "head": "로션보다 연고",
+        "sub": "건조 피부엔 더 효과적",
+        "tags": [
+          "연고 타입",
+          "자극은 덜"
+        ]
+      },
+      "visual": {
+        "icon": "bottle"
+      },
+      "direction": {
+        "move": "nodYes",
+        "gesture": "both",
+        "mood": "happy"
+      }
+    },
+    {
+      "no": 4,
+      "type": "outro",
+      "n": null,
+      "screen": {
+        "sub": "저장하고 팔로우 · 노랑이 겨울 피부 구원",
+        "text": "저장해\n두세요",
+        "note": "일반 정보이며 피부 상태에 따라 다를 수 있습니다. 이상이 생기면 사용을 중단하고 전문의와 상담하세요"
+      },
+      "visual": {},
+      "direction": {
+        "move": "waveBoth",
+        "mood": "shine"
+      }
+    }
+  ]
+}
