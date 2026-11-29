@@ -25,23 +25,23 @@
     "updated": "2026-11-28 23:38"
   },
   "06_voice": {
-    "state": "pending",
-    "note": "",
-    "updated": "2026-11-28 23:37"
+    "state": "auto",
+    "note": "음성 길이·구간만 측정, 발음 확인 전",
+    "updated": "2026-11-29 16:28"
   },
   "07_video": {
-    "state": "pending",
+    "state": "auto",
     "note": "",
-    "updated": "2026-11-28 23:37"
+    "updated": "2026-11-29 16:28"
   },
   "08_verify": {
-    "state": "pending",
-    "note": "",
-    "updated": "2026-11-28 23:37"
+    "state": "auto",
+    "note": "음성 오독·라이선스는 확인 전",
+    "updated": "2026-11-29 16:28"
   },
   "09_publish": {
-    "state": "pending",
-    "note": "",
-    "updated": "2026-11-28 23:37"
+    "state": "auto",
+    "note": "queue.json 기준",
+    "updated": "2026-11-29 16:28"
   }
 }

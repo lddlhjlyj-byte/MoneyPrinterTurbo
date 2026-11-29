@@ -359,10 +359,11 @@
    "볼각질",
    "노랑이스킨랩"
   ],
-  "status": "generated",
+  "status": "uploaded",
   "source": "Claude 작성, 별도 검수 반영(vaseline-cheek-care 중복 교체)",
   "publishAt": "2026-11-30T09:30:00Z",
   "created": "2026-11-28 23:50",
-  "replaces": "8R6bZE4-A2o"
+  "replaces": "8R6bZE4-A2o",
+  "videoId": "BFwKTyVryss"
  }
 ]

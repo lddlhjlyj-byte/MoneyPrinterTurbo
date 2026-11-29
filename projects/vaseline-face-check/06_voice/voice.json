@@ -1,3 +1,40 @@
 {
-  "status": "pending"
+  "engine": "edge-tts",
+  "voice": "ko-KR-SunHiNeural",
+  "rate": "+10%",
+  "scenes": [
+    {
+      "no": 1,
+      "audio": "voice/00.mp3",
+      "seconds": 5.5,
+      "speechStart": 0.19,
+      "speechEnd": 4.0,
+      "text": "볼이 하얗게 일어나나요? 바르기 전에 이것부터 보세요."
+    },
+    {
+      "no": 2,
+      "audio": "voice/01.mp3",
+      "seconds": 9.5,
+      "speechStart": 0.2,
+      "speechEnd": 8.04,
+      "text": "하나, 여드름이 잘 생기는 피부라면 얼굴엔 바셀린을 피하는 게 좋아요. 쓰고 싶다면 약국에 먼저 물어보세요."
+    },
+    {
+      "no": 3,
+      "audio": "voice/02.mp3",
+      "seconds": 12.0,
+      "speechStart": 0.2,
+      "speechEnd": 10.18,
+      "text": "둘, 그냥 건조한 피부라면 로션보다 바셀린 같은 연고 타입이 효과적이고 자극도 덜한 편이에요. 단, 여드름 피부는 첫 번째가 먼저예요."
+    },
+    {
+      "no": 4,
+      "audio": "voice/03.mp3",
+      "seconds": 6.0,
+      "speechStart": 0.2,
+      "speechEnd": 4.3,
+      "text": "저장하고 팔로우하세요. 다음 편도 겨울 피부 구원이에요."
+    }
+  ],
+  "subtitles": "비트 자막: shorts-video/src/Beats.tsx가 voice 문장 단위로 자동 분할(별도 자막 파일 없음)"
 }
