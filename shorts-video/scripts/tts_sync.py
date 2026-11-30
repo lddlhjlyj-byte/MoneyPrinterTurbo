@@ -5,7 +5,7 @@ from pathlib import Path
 
 VOICE = "ko-KR-SunHiNeural"
 BASE_RATE = "+10%"   # 기존 영상 속도(비교용)
-HEAD, TAIL, GAP, END = 0.05, 0.10, 0.12, 0.80  # 앞뒤 여유, 장면 사이 쉼, 마지막 여운(초)
+HEAD, TAIL, GAP, END = 0.05, 0.10, 0.22, 0.80  # 앞뒤 여유, 장면 사이 쉼, 마지막 여운(초)
 norm = lambda s: re.sub(r"[^0-9A-Za-z가-힣]", "", s)
 
 
