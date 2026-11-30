@@ -1,0 +1,26 @@
+name: yt-read
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "읽을 유튜브 videoId"
+        required: true
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 제목·설명·자막 읽기 (yt-dlp, youtube-transcript-api)
+        env:
+          VID: ${{ inputs.video_id }}
+        run: |
+          pip install -q yt-dlp youtube-transcript-api
+          yt-dlp --skip-download --print "제목: %(title)s" --print "채널: %(channel)s" --print "길이(초): %(duration)s" --print "조회수: %(view_count)s" --print "설명: %(description)s" "https://www.youtube.com/watch?v=$VID" || echo "yt-dlp 실패"
+          python3 - <<'PY'
+          import os
+          from youtube_transcript_api import YouTubeTranscriptApi as Y
+          try:
+              t = Y().fetch(os.environ["VID"], languages=["ko", "en"])
+              print("자막:", " ".join(x.text for x in t))
+          except Exception as e:
+              print("자막 실패:", type(e).__name__, str(e)[:300])
+          PY
