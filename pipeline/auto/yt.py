@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """유튜브 API 공용 코드(토큰 교환·점검·삭제). 업로드(upload_youtube.py)와 yt-check·yt-delete 워크플로가 같이 쓴다.
 사용: python3 pipeline/auto/yt.py check            자격 정보·토큰 교환 점검(값은 출력하지 않음)
-      python3 pipeline/auto/yt.py delete ID1,ID2   영상 삭제
+      python3 pipeline/auto/yt.py delete ID1,ID2   영상 삭제(되돌릴 수 없음)
+      python3 pipeline/auto/yt.py private ID1,ID2  영상을 비공개로 전환하고 예약을 해제(되돌릴 수 있음)
 환경변수: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN"""
 import json
 import os
@@ -51,11 +52,29 @@ def delete(ids):
     return bad
 
 
+def private(ids):
+    tok = access_token()
+    bad = 0
+    for v in [x.strip() for x in ids.split(",") if x.strip()]:
+        body = json.dumps({"id": v, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}).encode()
+        req = urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?part=status", data=body, method="PUT",
+                                     headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
+        try:
+            r = json.load(urllib.request.urlopen(req, timeout=60))
+            print(v, "전환 후 상태:", json.dumps(r.get("status", {}), ensure_ascii=False))
+        except urllib.error.HTTPError as e:
+            bad = 1
+            print(v, "실패", e.code, e.read()[:300].decode("utf-8", "replace"))
+    return bad
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "check":
         sys.exit(check())
     if cmd == "delete" and len(sys.argv) > 2:
         sys.exit(delete(sys.argv[2]))
+    if cmd == "private" and len(sys.argv) > 2:
+        sys.exit(private(sys.argv[2]))
     print(__doc__)
     sys.exit(2)

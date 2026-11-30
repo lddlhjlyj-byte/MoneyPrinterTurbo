@@ -1,0 +1,19 @@
+name: yt-private
+on:
+  workflow_dispatch:
+    inputs:
+      video_ids:
+        description: "비공개로 돌릴 유튜브 videoId (쉼표로 구분)"
+        required: true
+jobs:
+  private:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 유튜브 영상 비공개 전환(예약 해제)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IDS: ${{ inputs.video_ids }}
+        run: python3 pipeline/auto/yt.py private "$IDS"
