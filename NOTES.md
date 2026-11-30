@@ -515,3 +515,9 @@ print(r.stderr[-3000:])
 - 유튜브 API 직접 전환도 실패: 저장소 YT_REFRESH_TOKEN 권한이 업로드 전용이라 videos.update가 403 `insufficient authentication scopes`. 같은 이유로 yt-delete도 권한 부족일 가능성이 높음(미확인). 시도한 비공개 전환 코드는 되돌림
 - 남은 방법: 사용자가 YouTube 스튜디오에서 직접 비공개 전환, 또는 vidIQ 크레딧 충전 후 재시도
 - 2026-11-30 영상(N2HVpnh1uiY) 읽기 시도 실패: 작업 환경은 유튜브 접속 차단, vidIQ 크레딧 부족, GitHub Actions의 yt-dlp·youtube-transcript-api는 유튜브가 "봇 확인/IP 차단"으로 거절(쿠키 없이는 불가). 쓸모없어 워크플로는 되돌림
+
+### 2026-12-01 바셀린 영상 불만·삭제
+- 사용자: "이번에 올라간 바세린 진짜 엉망이다" → "열받아서 지웠다". 어느 videoId를 지웠는지, 남은 바셀린 영상(wbIlRBSi6qc·8R6bZE4-A2o·BFwKTyVryss)의 현재 상태는 확인 전
+- Claude 확인(저장 파일·장면 사진): ①세 영상이 모두 11-30 18:30 KST 예약이었고 원본 비공개 전환은 실패한 기록뿐 ②흰 배경에 빈 공간이 크고 보조 글씨가 작음 ③11-29 결정한 실사 사진+큰 제목 스타일이 코드에 없음(vaseline-face-check는 그 뒤 기존 스타일로 렌더링) ④face-check 훅 음성에 '바셀린'이 없고 2번 장면이 '피하라→연고가 낫다→단'으로 흐름이 꼬임
+- 1편도 GfCqjFuuT7c·euCP07XuV9s가 11-29 같은 시각 예약이었고 원본 비공개 전환 기록이 없음 → 중복 공개 여부 확인 필요
+- 예약 대기 영상 없음(queue 확인), 자동 제작은 PAUSE 유지
