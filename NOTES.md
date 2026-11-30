@@ -509,3 +509,8 @@ print(r.stderr[-3000:])
 - 폴더: pipeline/README에 사용자 9단계↔폴더 대응표 추가, 대체된 원본 status.json에 superseded_by 기록
 - 재발 방지: CLAUDE.md "재발 방지" 절에 반성 7건과 규칙 기록
 - 미확인: v3 렌더링·업로드 결과, 장면 사진·음성, 새 글꼴이 실제 시청 유지에 주는 효과. 제작 방식 확장(새 장면 유형 등)은 아직 코드 없음
+
+### 2026-11-30 중복 영상 예약 해제 시도 (실패 기록)
+- 바셀린 v1(wbIlRBSi6qc)·v2(8R6bZE4-A2o)가 v3(BFwKTyVryss)와 같은 시각(11-30 18:30 KST)에 공개 예정. vidIQ `update_video`는 크레딧 부족(4개 남음, 5개 필요)으로 실패
+- 유튜브 API 직접 전환도 실패: 저장소 YT_REFRESH_TOKEN 권한이 업로드 전용이라 videos.update가 403 `insufficient authentication scopes`. 같은 이유로 yt-delete도 권한 부족일 가능성이 높음(미확인). 시도한 비공개 전환 코드는 되돌림
+- 남은 방법: 사용자가 YouTube 스튜디오에서 직접 비공개 전환, 또는 vidIQ 크레딧 충전 후 재시도
