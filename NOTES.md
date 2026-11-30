@@ -514,3 +514,4 @@ print(r.stderr[-3000:])
 - 바셀린 v1(wbIlRBSi6qc)·v2(8R6bZE4-A2o)가 v3(BFwKTyVryss)와 같은 시각(11-30 18:30 KST)에 공개 예정. vidIQ `update_video`는 크레딧 부족(4개 남음, 5개 필요)으로 실패
 - 유튜브 API 직접 전환도 실패: 저장소 YT_REFRESH_TOKEN 권한이 업로드 전용이라 videos.update가 403 `insufficient authentication scopes`. 같은 이유로 yt-delete도 권한 부족일 가능성이 높음(미확인). 시도한 비공개 전환 코드는 되돌림
 - 남은 방법: 사용자가 YouTube 스튜디오에서 직접 비공개 전환, 또는 vidIQ 크레딧 충전 후 재시도
+- 2026-11-30 영상(N2HVpnh1uiY) 읽기 시도 실패: 작업 환경은 유튜브 접속 차단, vidIQ 크레딧 부족, GitHub Actions의 yt-dlp·youtube-transcript-api는 유튜브가 "봇 확인/IP 차단"으로 거절(쿠키 없이는 불가). 쓸모없어 워크플로는 되돌림
