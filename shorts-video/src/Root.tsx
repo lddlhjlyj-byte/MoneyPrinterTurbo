@@ -2,6 +2,8 @@ import { Composition, Still } from "remotion";
 import { Banner, Profile, Thumbnail } from "./Assets";
 import script from "./script.json";
 import cards from "./cards.json";
+import makeup from "./makeup.json";
+import { MakeupFix, calcMakeup } from "./MakeupFix";
 import { InfoCard, calculateInfoCardMetadata } from "./InfoCard";
 import { Captioned, calculateCaptionedMetadata } from "./Captioned";
 import { MotionSheet } from "./MotionSheet";
@@ -39,6 +41,27 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={cards as never}
         calculateMetadata={calculateInfoCardMetadata}
+      />
+      <Composition
+        id="MakeupFix"
+        component={MakeupFix}
+        durationInFrames={90}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={makeup as never}
+        calculateMetadata={calcMakeup}
+      />
+      {/* 자동 제작 사진 쇼츠: --props=<projects/이름/07_video/render.json> 으로 렌더링 */}
+      <Composition
+        id="PhotoShort"
+        component={MakeupFix}
+        durationInFrames={90}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={makeup as never}
+        calculateMetadata={calcMakeup}
       />
       <Still
         id="MotionSheet"

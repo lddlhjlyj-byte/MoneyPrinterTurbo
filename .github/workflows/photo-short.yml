@@ -1,0 +1,113 @@
+name: photo-short
+# 사진 쇼츠 자동 제작. step=script: 아이디어 → 대본·그림 지시문 / step=video: 그림 → 음성 → 영상.
+# 유튜브 업로드·예약은 하지 않는다(대본·영상을 사람이 확인한 뒤 따로 예약).
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "script=대본 만들기, video=영상 만들기"
+        type: choice
+        options: [script, video]
+        default: script
+      idea:
+        description: "아이디어 한 줄 (script일 때)"
+        type: string
+      name:
+        description: "영상 이름 (video일 때)"
+        type: string
+  push:
+    paths: [pipeline/photo/request.json]
+permissions:
+  contents: write
+concurrency:
+  group: photo-short-${{ github.ref }}
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NAME_FILE: /tmp/name.txt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 입력 읽기
+        env:
+          IN_STEP: ${{ inputs.step }}
+          IN_IDEA: ${{ inputs.idea }}
+          IN_NAME: ${{ inputs.name }}
+        run: |
+          python3 - <<'PY'
+          import json,os,re
+          if os.environ["GITHUB_EVENT_NAME"]=="push":
+              r=json.load(open("pipeline/photo/request.json",encoding="utf-8"))
+          else:
+              r={"step":os.environ["IN_STEP"],"idea":os.environ["IN_IDEA"],"name":os.environ["IN_NAME"]}
+          step=r.get("step","none"); name=(r.get("name") or "").strip(); idea=" ".join((r.get("idea") or "").split())
+          assert step in ("script","video","none"), "step 값 오류"
+          assert step!="video" or re.fullmatch(r"[a-z0-9][a-z0-9-]{2,49}",name), "name 값 오류"
+          with open(os.environ["GITHUB_ENV"],"a",encoding="utf-8") as f:
+              f.write(f"STEP={step}\nNAME={name}\nIDEA={idea}\n")
+          PY
+      - name: 대본 만들기
+        if: env.STEP == 'script'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          python3 pipeline/photo/make.py script "$IDEA"
+          N=$(cat "$NAME_FILE")
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add "projects/$N"
+          git commit -m "chore: $N 대본 자동 생성"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: 그림 준비
+        if: env.STEP == 'video'
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          pip install -q pillow requests
+          python3 pipeline/photo/make.py images "$NAME"
+          python3 pipeline/photo/make.py prepare "$NAME"
+      - uses: actions/setup-node@v4
+        if: env.STEP == 'video'
+        with:
+          node-version: 22
+      - name: 음성·렌더링
+        if: env.STEP == 'video'
+        working-directory: shorts-video
+        run: |
+          for i in 1 2 3; do
+            if sudo timeout 240 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update && sudo timeout 300 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y fonts-noto-cjk ffmpeg; then break; fi
+            echo "apt 재시도 $i"; sleep 10
+          done
+          pip install -q "edge-tts==7.2.3"
+          npm ci
+          python3 scripts/tts_sync.py out/render.json
+          npx remotion render PhotoShort out/photo.mp4 --props=out/render.json
+      - name: 검사·결과 보관
+        if: env.STEP == 'video'
+        run: |
+          V="projects/$NAME/08_verify"
+          mkdir -p "$V" content/videos
+          python3 pipeline/verify_video.py shorts-video/out/photo.mp4 shorts-video/out/render.json --report "$V/report.txt"
+          cp shorts-video/public/voice_render/summary.txt "$V/voice_summary.txt"
+          cp shorts-video/out/render.json "$V/timing.json"
+          python3 - <<'PY'
+          import json,os,subprocess
+          d=json.load(open('shorts-video/out/render.json',encoding='utf-8'));t=0
+          for i,s in enumerate(d['scenes']):
+              subprocess.run(['ffmpeg','-v','error','-y','-ss',f"{t+s['seconds']*0.85:.3f}",'-i','shorts-video/out/photo.mp4','-frames:v','1','-vf','scale=360:-1',f"projects/{os.environ['NAME']}/08_verify/f_{i}.jpg"],check=True)
+              t+=s['seconds']
+          PY
+          cp shorts-video/out/photo.mp4 "content/videos/$NAME.mp4"
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add "content/videos/$NAME.mp4" "projects/$NAME"
+          if [ -d "shorts-video/public/photo/$NAME" ]; then git add "shorts-video/public/photo/$NAME"; fi
+          git commit -m "chore: $NAME 렌더링 결과 보관"
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

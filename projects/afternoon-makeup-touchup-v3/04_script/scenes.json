@@ -1,0 +1,176 @@
+{
+  "name": "afternoon-makeup-touchup-v3",
+  "title": "오후에 화장이 갈라질 때, 수정 화장 3단계",
+  "scenes": [
+    {
+      "no": 1,
+      "type": "hook",
+      "n": null,
+      "screen": {
+        "title": [
+          "오후 화장",
+          "수정 3단계"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "worry",
+        "gesture": "shy",
+        "mood": "sad"
+      }
+    },
+    {
+      "no": 2,
+      "type": "why",
+      "n": null,
+      "screen": {
+        "title": [
+          "쿠션부터?",
+          "잠깐 멈춤!"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "shakeNo",
+        "gesture": "pointR",
+        "mood": "normal"
+      }
+    },
+    {
+      "no": 3,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "티슈로",
+          "살짝 꾹"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "pointForward",
+        "gesture": "pointR",
+        "mood": "happy"
+      }
+    },
+    {
+      "no": 4,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "문지르기는",
+          "그만!"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "worry",
+        "gesture": "pointL",
+        "mood": "sad"
+      }
+    },
+    {
+      "no": 5,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "보습 크림",
+          "아주 소량"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "applyCream",
+        "gesture": "both",
+        "mood": "happy"
+      }
+    },
+    {
+      "no": 6,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "쿠션은",
+          "얇게 톡톡"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "nodYes",
+        "gesture": "both",
+        "mood": "happy"
+      }
+    },
+    {
+      "no": 7,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "듬뿍 X",
+          "얇게 O"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "present",
+        "gesture": "pointL",
+        "mood": "normal"
+      }
+    },
+    {
+      "no": 8,
+      "type": "summary",
+      "n": null,
+      "screen": {
+        "title": [
+          "핵심은",
+          "정리 먼저"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "joy",
+        "gesture": "cheer",
+        "mood": "shine"
+      }
+    },
+    {
+      "no": 9,
+      "type": "outro",
+      "n": null,
+      "screen": {
+        "title": [
+          "3단계",
+          "저장 꾹!"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "present",
+        "gesture": "up",
+        "mood": "shine"
+      }
+    },
+    {
+      "no": 10,
+      "type": "subscribe",
+      "n": null,
+      "screen": {
+        "title": [
+          "노랑이를",
+          "키워주세요"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "love",
+        "gesture": "cheer",
+        "mood": "shine"
+      }
+    }
+  ]
+}

@@ -135,7 +135,7 @@ const renderNumbers = (text: string) =>
   );
 
 /** 자막: 비트마다 새로 튀어나옴. 등장 방식을 3가지로 돌려 쓰고 숫자는 크게+강조색 */
-export const BeatCaptions: React.FC<{ beats: Beat[]; top?: number }> = ({ beats, top = 1075 }) => {
+export const BeatCaptions: React.FC<{ beats: Beat[]; top?: number; size?: number; box?: boolean }> = ({ beats, top = 1075, size = 66, box = false }) => {
   const f = useCurrentFrame();
   if (!beats.length) return null;
   const idx = current(beats, f);
@@ -166,7 +166,7 @@ export const BeatCaptions: React.FC<{ beats: Beat[]; top?: number }> = ({ beats,
         style={{
           fontFamily: FONT_CAP,
           fontWeight: 400,
-          fontSize: 66,
+          fontSize: size,
           lineHeight: 1.25,
           color: INK,
           textAlign: "center",
@@ -176,6 +176,8 @@ export const BeatCaptions: React.FC<{ beats: Beat[]; top?: number }> = ({ beats,
           transform: `translate(${x}px, ${y}px) rotate(${rot}deg) scale(${scale})`,
           WebkitTextStroke: "12px #FFFFFF",
           paintOrder: "stroke fill",
+          // 사진 배경에서는 흰 상자를 깔아 글자가 잘 보이게 한다
+          ...(box ? { background: "#FFFFFF", borderRadius: 30, padding: "10px 38px", WebkitTextStroke: "0px" } : {}),
         }}
       >
         {renderNumbers(b.text)}
