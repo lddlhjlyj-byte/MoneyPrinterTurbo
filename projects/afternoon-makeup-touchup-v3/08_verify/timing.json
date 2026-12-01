@@ -31,7 +31,7 @@
       "gesture": "shy",
       "step": 0,
       "seconds": 4.166666666666667,
-      "audio": "voice_makeup/00.wav",
+      "audio": "voice_render/00.wav",
       "capStarts": [
         0.0,
         1.78,
@@ -57,7 +57,7 @@
       "gesture": "pointR",
       "step": 0,
       "seconds": 3.7666666666666666,
-      "audio": "voice_makeup/01.wav",
+      "audio": "voice_render/01.wav",
       "capStarts": [
         0.0,
         1.65,
@@ -83,7 +83,7 @@
       "gesture": "pointR",
       "step": 1,
       "seconds": 3.566666666666667,
-      "audio": "voice_makeup/02.wav",
+      "audio": "voice_render/02.wav",
       "capStarts": [
         0.0,
         1.09,
@@ -108,7 +108,7 @@
       "gesture": "pointL",
       "step": 0,
       "seconds": 3.0,
-      "audio": "voice_makeup/03.wav",
+      "audio": "voice_render/03.wav",
       "capStarts": [
         0.0,
         1.34
@@ -133,7 +133,7 @@
       "gesture": "both",
       "step": 2,
       "seconds": 4.2,
-      "audio": "voice_makeup/04.wav",
+      "audio": "voice_render/04.wav",
       "capStarts": [
         0.0,
         1.67,
@@ -159,7 +159,7 @@
       "gesture": "both",
       "step": 3,
       "seconds": 3.933333333333333,
-      "audio": "voice_makeup/05.wav",
+      "audio": "voice_render/05.wav",
       "capStarts": [
         0.0,
         1.78,
@@ -184,7 +184,7 @@
       "gesture": "pointL",
       "step": 0,
       "seconds": 3.0,
-      "audio": "voice_makeup/06.wav",
+      "audio": "voice_render/06.wav",
       "capStarts": [
         0.0,
         1.34
@@ -209,7 +209,7 @@
       "gesture": "cheer",
       "step": 0,
       "seconds": 2.9,
-      "audio": "voice_makeup/07.wav",
+      "audio": "voice_render/07.wav",
       "capStarts": [
         0.0,
         1.3,
@@ -236,7 +236,7 @@
       "gesture": "up",
       "step": 0,
       "seconds": 4.5,
-      "audio": "voice_makeup/08.wav",
+      "audio": "voice_render/08.wav",
       "capStarts": [
         0.0,
         1.11,
@@ -264,7 +264,7 @@
       "gesture": "cheer",
       "step": 0,
       "seconds": 6.166666666666667,
-      "audio": "voice_makeup/09.wav",
+      "audio": "voice_render/09.wav",
       "capStarts": [
         0.0,
         1.4,
@@ -272,5 +272,6 @@
         3.98
       ]
     }
-  ]
+  ],
+  "synthetic": true
 }
