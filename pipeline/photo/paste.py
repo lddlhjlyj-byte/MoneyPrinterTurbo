@@ -177,7 +177,9 @@ def ai_fill(scenes, shots, groups, notes):
 
 
 def run(path):
-    meta, scenes = parse((ROOT / path).read_text("utf-8"))
+    raw = (ROOT / path).read_text("utf-8")
+    allow_dup = any(x.strip().startswith("//") and "중복 허용" in x for x in raw.splitlines())  # 사용자가 겹침을 알고 지시한 경우
+    meta, scenes = parse(raw)
     if len(scenes) < 2:
         return stop("장면이 2개 미만입니다. 대본을 빈 줄로 나눠 붙여넣으세요.", 2)
     notes, used = [], make.existing()[0]
@@ -204,16 +206,16 @@ def run(path):
 
     out = []
     for i, s in enumerate(scenes):
-        caps = [p for line in s["lines"] for p in wrap(line)]
+        caps = [p for line in s["lines"] for sent in re.split(r"(?<=[.?!])\s+", line) for p in wrap(sent)]  # 문장 끝에서 먼저 줄 나눔
         assert re.sub(r"\s", "", "".join(caps)) == re.sub(r"\s", "", "".join(s["lines"])), "대사가 바뀜"
         said = " ".join(caps)
         kind = "hook" if i == 0 else "outro" if i == n - 1 else "item"
         step = next((v for w, v in STEP if said.startswith(w)), 0)
         caution = any(w in said for w in generate.CAUTION + ("마세요", "그만", "지저분", "문지르"))
         worry = kind == "hook" and ("?" in said or caution)
-        mood = "sad" if worry or caution else "shine" if kind == "outro" else ("happy", "normal")[i % 2]
+        mood = "shine" if kind == "outro" else "sad" if worry or caution else ("happy", "normal")[i % 2]
         prev = [x["move"] for x in out[-2:]]
-        move = "worry" if worry else next((m for words, m in make.MOVE_WORDS if m not in prev and any(w in said for w in words)),
+        move = "present" if kind == "outro" else "worry" if worry else next((m for words, m in make.MOVE_WORDS if m not in prev and any(w in said for w in words)),
                                           "shakeNo" if caution else ("present", "nodYes")[i % 2])
         gesture = "shy" if mood == "sad" else "up" if kind == "outro" else ("pointR", "pointL", "both")[i % 3]
         art = "save" if kind == "outro" and "저장" in said else "photo"
@@ -256,11 +258,13 @@ def run(path):
     (base / "08_verify/facts.md").write_text("# 사실 확인\n붙여넣은 대본의 수치·효능 문구는 출처 확인 전입니다(미확인).\n", "utf-8")
     (base / "08_verify/script_review.md").write_text(f"# 대본 점검 (자동, {today:%Y-%m-%d %H:%M} KST)\n대사는 원문 그대로, 자막 줄만 나눔.\n"
         + "\n".join(f"- {x}" for x in notes + ["알림: " + w for w in warns]) + f"\n\n## 중복 검토\n{dup.stdout}\n사람 확인: 전\n", "utf-8")
-    if dup.returncode:
+    if dup.returncode and not allow_dup:
         return stop("기존 영상과 중복이라 만들지 않음\n" + dup.stdout, 3)
     (base / "07_video/inbox").mkdir(parents=True, exist_ok=True)
     (base / "07_video/inbox/README.md").write_text("여기에 장면 그림(png/jpg)을 올립니다. 지시문: ../image_prompts.md\n", "utf-8")
     (base / "07_video/image_prompts.md").write_text(make.image_prompts(c), "utf-8")
+    if dup.returncode:
+        warns.append("기존 영상과 겹침. 사용자가 알고 제작하라고 지시해 계속함(2026-12-02)")
     report = [f"## 대본 완성: {name}", f"**제목:** {title}", "", "| # | 화면 제목 | 대사(원문) | 말풍선 |", "|---|---|---|---|"]
     report += [f"| {i + 1} | {' '.join(x['title'])} | {x['voice']} | {x['bubble']} |" for i, x in enumerate(out)]
     report += ["", *[f"- {x}" for x in notes], *[f"- **알림:** {w}" for w in warns], *[f"- 중복 검토: {x}" for x in dup.stdout.strip().splitlines()[1:]],

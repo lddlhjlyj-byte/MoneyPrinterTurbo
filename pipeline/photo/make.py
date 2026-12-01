@@ -160,10 +160,11 @@ def image_prompts(c):
     base = f"Photorealistic photo. {c['person']} Same person and same room in every shot. No text, no captions, no logos."
     out = [f"# 장면 이미지 지시문 — {c['name']}", "",
            f"필요한 그림 {n}장. `projects/{c['name']}/07_video/inbox/` 에 올립니다.", ""]
-    if n == 4:
-        out += ["## 방법 A: 한 장에 4칸 (지금까지 하던 방식)", "```", base,
-                "One image split into a 2x2 grid of 4 equal panels with no borders, order: top-left, top-right, bottom-left, bottom-right.",
-                *[f"Panel {i + 1}: {s['prompt']}" for i, s in enumerate(shots)], "```", "파일 1개만 올리면 자동으로 4칸을 자릅니다.", "",
+    if n in GRIDS:
+        cols, rows = GRIDS[n]
+        out += [f"## 방법 A: 한 장에 {n}칸 (가로 {cols} x 세로 {rows})", "```", base,
+                f"One image split into a {cols}x{rows} grid ({cols} columns, {rows} rows) of {n} equal panels with no borders, order: left to right, then top to bottom.",
+                *[f"Panel {i + 1}: {s['prompt']}" for i, s in enumerate(shots)], "```", f"파일 1개만 올리면 자동으로 {n}칸을 자릅니다.", "",
                 "## 방법 B: 한 장씩 (화질이 더 좋음)"]
     out += [f"파일 이름을 1부터 {n}까지 번호로 올립니다.", ""]
     for i, s in enumerate(shots):
@@ -244,18 +245,22 @@ def natural(p):
     return [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", p.name.lower())]
 
 
+GRIDS = {4: (2, 2), 6: (2, 3)}  # 그림 수 → (가로 칸, 세로 칸)
+
+
 def from_inbox(inbox, n):
     from PIL import Image
     files = sorted([p for p in inbox.glob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")], key=natural)
     if not files:
         return None
-    if len(files) == 1 and n == 4:  # 2x2 격자 한 장 → 4칸
+    if len(files) == 1 and n in GRIDS:  # 격자 한 장 → n칸(4칸 2x2, 6칸 가로2 x 세로3)
+        cols, rows = GRIDS[n]
         im = Image.open(files[0]).convert("RGB")
-        w, h = im.width // 2, im.height // 2
+        w, h = im.width // cols, im.height // rows
         m = max(2, im.width // 200)  # 칸 사이 경계선 제거
-        return [im.crop((x * w + m, y * h + m, (x + 1) * w - m, (y + 1) * h - m)) for y in (0, 1) for x in (0, 1)], f"올린 격자 그림 {files[0].name}"
+        return [im.crop((x * w + m, y * h + m, (x + 1) * w - m, (y + 1) * h - m)) for y in range(rows) for x in range(cols)], f"올린 격자 그림 {files[0].name}"
     if len(files) != n:
-        raise SystemExit(f"그림이 {len(files)}개입니다. {n}개(또는 4칸 격자 1개)가 필요합니다.")
+        raise SystemExit(f"그림이 {len(files)}개입니다. {n}개(또는 {n}칸 격자 1개)가 필요합니다.")
     return [Image.open(p).convert("RGB") for p in files], "올린 그림 " + ", ".join(p.name for p in files)
 
 
