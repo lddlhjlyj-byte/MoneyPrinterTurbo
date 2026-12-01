@@ -1,0 +1,125 @@
+{
+  "name": "script-1202-0758",
+  "title": "오후 3시, 화장 들뜰 때 1분 응급 보습법",
+  "scenes": [
+    {
+      "no": 1,
+      "type": "hook",
+      "n": null,
+      "screen": {
+        "title": [
+          "오후 3시",
+          "화장이 왜 뜰까"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "worry",
+        "gesture": "shy",
+        "mood": "sad"
+      }
+    },
+    {
+      "no": 2,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "유분만",
+          "살짝 정리"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "shakeNo",
+        "gesture": "shy",
+        "mood": "sad"
+      }
+    },
+    {
+      "no": 3,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "건조한 곳만",
+          "보습"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "applyCream",
+        "gesture": "both",
+        "mood": "happy"
+      }
+    },
+    {
+      "no": 4,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "손끝으로",
+          "톡톡"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "patFace",
+        "gesture": "pointR",
+        "mood": "normal"
+      }
+    },
+    {
+      "no": 5,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "10초 뒤",
+          "퍼프로"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "checkWatch",
+        "gesture": "pointL",
+        "mood": "happy"
+      }
+    },
+    {
+      "no": 6,
+      "type": "outro",
+      "n": null,
+      "screen": {
+        "title": [
+          "1분 보습",
+          "루틴 저장!"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "present",
+        "gesture": "up",
+        "mood": "shine"
+      }
+    },
+    {
+      "no": 7,
+      "type": "subscribe",
+      "n": null,
+      "screen": {
+        "title": [
+          "노랑이를",
+          "키워주세요"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "love",
+        "gesture": "cheer",
+        "mood": "shine"
+      }
+    }
+  ]
+}
