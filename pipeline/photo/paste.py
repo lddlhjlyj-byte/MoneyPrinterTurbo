@@ -16,6 +16,7 @@ CAP_MAX = 17  # 자막 한 화면 글자 수
 SHOTS = 4     # '그림:'이 없는 대본에 만들 사진 수(지금까지 쓰던 4칸)
 TAG = re.compile(r"^(제목|해시태그|인물|화면제목|말풍선|그림|대사)\s*[:：]\s*(.*)$")
 HEAD = re.compile(r"^[\[【(]\s*(장면|오프닝|훅|도입|본문|마무리|아웃트로|엔딩|결론)[^\]】)]*[\]】)]$")
+BARE_HEAD = re.compile(r"^(장면 ?\d+|(오프닝|훅|도입|본문|마무리|아웃트로|엔딩)\s*([/(].*초\)?)?)\s*[:：]?$")  # 괄호 없는 제목 줄
 STEP = [("첫째", 1), ("둘째", 2), ("셋째", 3), ("넷째", 4), ("첫 번째", 1), ("두 번째", 2), ("세 번째", 3)]
 
 FILL = """너는 한국어 쇼츠 화면 연출가다. 번호가 붙은 장면 대사를 받고 JSON만 출력한다. 대사는 고치지 않는다.
@@ -69,6 +70,12 @@ def parse(text):
 
     for x in lines:
         if x.startswith("//") or x.startswith("---") or re.match(r"^#{1,6}\s", x):
+            continue
+        if re.fullmatch(r"(#[^\s#]+[\s,]*)+", x):  # 해시태그만 있는 줄은 읽지 않는다
+            meta["해시태그"] = f"{meta.get('해시태그', '')} {x}"
+            continue
+        if BARE_HEAD.match(x):
+            cur = None
             continue
         h = HEAD.match(x)
         if h:
