@@ -6,11 +6,14 @@ import { CharacterSynthetic, CharacterTalking, Gesture, Mood } from "./Character
 import { MOVES, MoveName, naturalize } from "./choreo";
 import { FONT_CAP, FONT_HEAD } from "./fonts";
 import { MOTIONS, MotionName, isMotion } from "./motions";
+import { AiLabel, SubscribeArt } from "./Subscribe";
 
 export type MScene = {
   type: string; voice: string; caps: string[]; title: string[]; bubble: string; art: string;
   mood: Mood; move: MoveName | MotionName; gesture: Gesture; step: number;
   seconds?: number; audio?: string; capStarts?: number[];
+  // 자동 제작(PhotoShort)용: 장면 사진 경로(public 기준), 목록 장면의 줄
+  image?: string; mark?: "ok" | "no"; rows?: { image: string; label: string }[];
 };
 export type MProps = { scenes: MScene[] };
 
@@ -226,6 +229,55 @@ const Art: React.FC<{ kind: string; c: number[]; dur: number }> = ({ kind, c, du
   );
 };
 
+/* ───────── 자동 제작용 일반 장면: 장면마다 사진 1장 ───────── */
+const Still: React.FC<{ src: string; scale?: number; shift?: number; h?: number }> = ({ src, scale = 1, shift = 0, h = BOX_H }) => (
+  <div style={{ width: BOX_W, height: h, overflow: "hidden" }}>
+    <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", scale, translate: `${shift}px 0px` }} />
+  </div>
+);
+
+const GenericArt: React.FC<{ s: MScene; c: number[]; dur: number; n: number }> = ({ s, c, dur, n }) => {
+  const f = useCurrentFrame();
+  const zoomIn = n % 2 === 0;
+  const t = clamp(f, [0, dur], [0, 1]);
+  const punch = c[1] !== undefined && f >= c[1] ? 0.06 : 0;
+  const scale = (zoomIn ? 1.04 + 0.1 * t : 1.14 - 0.1 * t) + punch;
+  if (s.art === "list" && s.rows?.length) {
+    const h = (BOX_H - 10 * (s.rows.length - 1)) / s.rows.length;
+    return (
+      <div style={{ width: BOX_W, height: BOX_H, display: "flex", flexDirection: "column", gap: 10, background: "#fff" }}>
+        {s.rows.map((r, k) => {
+          const at = 4 + k * 12;
+          return (
+            <div key={k} style={{ position: "relative", translate: `${clamp(f, [at, at + 9], [BOX_W, 0])}px 0px` }}>
+              <Still src={r.image} h={h} />
+              <div style={{ position: "absolute", left: 40, top: h / 2 - 65, display: "flex", alignItems: "center", gap: 24, background: "#fff", border: `7px solid ${INK}`, borderRadius: 70, padding: "8px 44px 8px 14px", fontFamily: FONT_HEAD, fontSize: 70, color: INK }}>
+                <span style={{ width: 96, height: 96, borderRadius: 48, background: RED, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>{k + 1}</span>
+                {r.label}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+  const bounce = Math.abs(Math.sin(f * 0.2)) * 28;
+  return (
+    <div style={{ position: "relative", width: BOX_W, height: BOX_H }}>
+      <Still src={s.image!} scale={scale} shift={zoomIn ? 0 : 20 - 40 * t} />
+      <svg width={BOX_W} height={BOX_H} style={{ position: "absolute", inset: 0 }}>
+        {s.mark ? <Mark x={900} y={170} ok={s.mark === "ok"} at={c[1] ?? 12} /> : null}
+        {s.art === "save" ? (
+          <g transform={`translate(915,${78 - bounce})`}>
+            <path d="M -105 0 H 105 Q 125 0 125 20 V 290 L 0 205 L -125 290 V 20 Q -125 0 -105 0 Z" fill={YELLOW} stroke={INK} strokeWidth="10" strokeLinejoin="round" />
+            <text x="0" y="130" textAnchor="middle" fontSize="90" fill={INK} fontFamily={FONT_HEAD}>저장</text>
+          </g>
+        ) : null}
+      </svg>
+    </div>
+  );
+};
+
 // 흐린 배경에 쓸 사진
 const BG: Record<string, PName> = {
   hook: "worry", stack: "cushion", tissue: "tissue", rub: "worry", cream: "cream", cushion: "cushion", layers: "cushion", summary: "tissue", save: "cushion",
@@ -277,6 +329,7 @@ export const MakeupFix: React.FC<MProps> = ({ scenes }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   let from = 0;
+  let lastPhoto: string | undefined;
   return (
     <AbsoluteFill style={{ backgroundColor: "#fff" }}>
       {scenes.map((s, i) => {
@@ -285,24 +338,35 @@ export const MakeupFix: React.FC<MProps> = ({ scenes }) => {
         from += dur;
         const c = (s.capStarts ?? s.caps.map((_, k) => (k * secs(s)) / s.caps.length)).map((t) => Math.round(t * fps));
         const beats: Beat[] = s.caps.map((text, k) => ({ text, from: c[k], to: k + 1 < c.length ? c[k + 1] : dur }));
+        // 사진이 없는 장면(구독)은 앞 장면 사진을 흐린 배경으로 쓴다
+        const bgSrc = s.image ?? s.rows?.[0]?.image ?? (BG[s.art] ? `photos_makeup/${BG[s.art]}.jpg` : lastPhoto);
+        lastPhoto = bgSrc;
+        const isSub = s.art === "subscribe";
         return (
           <Sequence key={i} from={start} durationInFrames={dur} layout="none">
             <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#222" }}>
-              <Img src={staticFile(`photos_makeup/${BG[s.art]}.jpg`)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(34px) brightness(0.62)", scale: 1.15 }} />
+              {bgSrc ? <Img src={staticFile(bgSrc)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(34px) brightness(0.62)", scale: 1.15 }} /> : null}
             </AbsoluteFill>
             <BeatPunch beats={beats}>
               <div style={{ position: "absolute", top: 488, left: 0, width: BOX_W, height: BOX_H, borderTop: "8px solid #fff", borderBottom: "8px solid #fff" }}>
-                <Art kind={s.art} c={c} dur={dur} />
+                {isSub ? <SubscribeArt c={c} dur={dur} start={start} mood={s.mood} move={s.move} gesture={s.gesture} audio={s.audio} />
+                  : s.image || s.rows ? <GenericArt s={s} c={c} dur={dur} n={i} />
+                  : <Art kind={s.art} c={c} dur={dur} />}
               </div>
             </BeatPunch>
             <Title s={s} />
             <BeatCaptions beats={beats} top={1400} size={76} box />
-            <Mascot s={s} start={start} dur={dur} />
+            {isSub ? (
+              <div style={{ position: "absolute", top: 1600, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+                <div style={{ background: "#fff", border: `7px solid ${INK}`, borderRadius: 60, padding: "16px 54px", fontFamily: FONT_HEAD, fontSize: 70, color: INK }}>노랑이 스킨랩</div>
+              </div>
+            ) : <Mascot s={s} start={start} dur={dur} />}
             <BeatSfx beats={beats} />
             {s.audio ? <Audio src={staticFile(s.audio)} /> : null}
           </Sequence>
         );
       })}
+      <AiLabel />
       <div style={{ position: "absolute", top: 36, left: 50, right: 50, height: 16, borderRadius: 8, background: "rgba(255,255,255,0.5)" }}>
         <div style={{ height: "100%", width: `${(frame / total) * 100}%`, borderRadius: 8, background: "#fff" }} />
       </div>

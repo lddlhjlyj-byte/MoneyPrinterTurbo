@@ -6,6 +6,7 @@ on:
     paths:
       - shorts-video/src/makeup.json
       - shorts-video/src/MakeupFix.tsx
+      - shorts-video/src/Subscribe.tsx
       - shorts-video/public/photos_makeup/**
       - shorts-video/scripts/tts_sync.py
       - .github/workflows/makeup.yml
@@ -41,7 +42,7 @@ jobs:
       - name: 검사·결과 보관
         working-directory: .
         run: |
-          NAME=afternoon-makeup-touchup-v2
+          NAME=afternoon-makeup-touchup-v3
           V=projects/$NAME/08_verify
           python3 pipeline/verify_video.py shorts-video/out/makeup.mp4 shorts-video/src/makeup.json --report $V/report.txt
           cp shorts-video/public/voice_makeup/summary.txt $V/voice_summary.txt
@@ -50,7 +51,7 @@ jobs:
           import json,subprocess
           d=json.load(open('shorts-video/src/makeup.json',encoding='utf-8'));t=0
           for i,s in enumerate(d['scenes']):
-              subprocess.run(['ffmpeg','-v','error','-y','-ss',f"{t+s['seconds']*0.85:.3f}",'-i','shorts-video/out/makeup.mp4','-frames:v','1','-vf','scale=360:-1',f'projects/afternoon-makeup-touchup-v2/08_verify/f_{i}.jpg'],check=True)
+              subprocess.run(['ffmpeg','-v','error','-y','-ss',f"{t+s['seconds']*0.85:.3f}",'-i','shorts-video/out/makeup.mp4','-frames:v','1','-vf','scale=360:-1',f'projects/afternoon-makeup-touchup-v3/08_verify/f_{i}.jpg'],check=True)
               t+=s['seconds']
           PY
           mkdir -p content/videos

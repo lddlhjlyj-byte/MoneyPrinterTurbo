@@ -1,6 +1,6 @@
 {
-  "name": "afternoon-makeup-touchup-v2",
-  "title": "오후에 화장이 갈라질 때, 덧바르기 전 3단계",
+  "name": "afternoon-makeup-touchup-v3",
+  "title": "오후에 화장이 갈라질 때, 수정 화장 3단계",
   "hashtags": [
     "#Shorts",
     "#수정화장",
@@ -62,7 +62,7 @@
         "티슈로",
         "살짝 꾹"
       ],
-      "bubble": "꾹꾹만!",
+      "bubble": "살짝만요!",
       "art": "tissue",
       "mood": "happy",
       "move": "pointForward",
@@ -77,13 +77,13 @@
         "더 도드라질 수 있어요."
       ],
       "title": [
-        "비비기는",
+        "문지르기는",
         "그만!"
       ],
-      "bubble": "살살요!",
+      "bubble": "문지르면 안 돼요!",
       "art": "rub",
       "mood": "sad",
-      "move": "thinking",
+      "move": "worry",
       "gesture": "pointL",
       "step": 0
     },
@@ -118,7 +118,7 @@
         "쿠션은",
         "얇게 톡톡"
       ],
-      "bubble": "기다렸다가!",
+      "bubble": "잠깐 기다려요!",
       "art": "cushion",
       "mood": "happy",
       "move": "nodYes",
@@ -175,11 +175,31 @@
         "3단계",
         "저장 꾹!"
       ],
-      "bubble": "안녕!",
+      "bubble": "저장 꾹!",
       "art": "save",
       "mood": "shine",
-      "move": "waveBoth",
-      "gesture": "wave",
+      "move": "present",
+      "gesture": "up",
+      "step": 0
+    },
+    {
+      "type": "subscribe",
+      "voice": "다음 피부 팁이 궁금하다면 구독을 눌러 노랑이를 키워주세요. 노랑이의 힘이 되어 주세요!",
+      "caps": [
+        "다음 피부 팁이 궁금하다면",
+        "구독을 눌러",
+        "노랑이를 키워주세요.",
+        "노랑이의 힘이 되어 주세요!"
+      ],
+      "title": [
+        "노랑이를",
+        "키워주세요"
+      ],
+      "bubble": "",
+      "art": "subscribe",
+      "mood": "shine",
+      "move": "love",
+      "gesture": "cheer",
       "step": 0
     }
   ]

@@ -52,6 +52,17 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={makeup as never}
         calculateMetadata={calcMakeup}
       />
+      {/* 자동 제작 사진 쇼츠: --props=<projects/이름/07_video/render.json> 으로 렌더링 */}
+      <Composition
+        id="PhotoShort"
+        component={MakeupFix}
+        durationInFrames={90}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={makeup as never}
+        calculateMetadata={calcMakeup}
+      />
       <Still
         id="MotionSheet"
         component={MotionSheet}
