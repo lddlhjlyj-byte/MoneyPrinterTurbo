@@ -1,0 +1,152 @@
+{
+  "name": "hand-care-dishwashing",
+  "title": "손가락 갈라짐 방지 설거지 팁",
+  "hashtags": [
+    "#Shorts",
+    "#설거지",
+    "#손가락",
+    "#피부관리",
+    "#미지근물",
+    "#핸드크림",
+    "#뷰티",
+    "#생활Tips"
+  ],
+  "rate": "+25%",
+  "synthetic": true,
+  "source": "pasted",
+  "person": "English. 28-year-old Korean woman, long black hair, wearing a white cotton shirt and blue jeans, standing in a bright modern kitchen with natural daylight.",
+  "scenes": [
+    {
+      "type": "hook",
+      "voice": "설거지하고 나면 손가락 마디가 갈라지나요?",
+      "caps": [
+        "설거지하고 나면",
+        "손가락 마디가 갈라지나요?"
+      ],
+      "title": [
+        "손가락 갈라짐",
+        "마디 갈라?"
+      ],
+      "bubble": "아프네?",
+      "art": "photo",
+      "mood": "sad",
+      "move": "worry",
+      "gesture": "shy",
+      "step": 0,
+      "prompt": "English. the woman washing dishes, water splashing, her hands visible, wearing a white shirt.",
+      "image": "photo/hand-care-dishwashing/01.jpg",
+      "seconds": 2.8666666666666667,
+      "audio": "voice_render/00.wav",
+      "capStarts": [
+        0.0,
+        0.95
+      ]
+    },
+    {
+      "type": "item",
+      "voice": "첫째, 면장갑을 끼고 그 위에 고무장갑을 껴요.",
+      "caps": [
+        "첫째, 면장갑을 끼고",
+        "그 위에 고무장갑을 껴요."
+      ],
+      "title": [
+        "면장갑 끼고",
+        "고무장갑"
+      ],
+      "bubble": "꾸며!",
+      "art": "photo",
+      "mood": "normal",
+      "move": "nodYes",
+      "gesture": "pointL",
+      "step": 1,
+      "prompt": "English. the woman puts on a white dish glove then a rubber glove, hands shown.",
+      "image": "photo/hand-care-dishwashing/02.jpg",
+      "seconds": 3.3,
+      "audio": "voice_render/01.wav",
+      "capStarts": [
+        0.0,
+        1.57
+      ]
+    },
+    {
+      "type": "item",
+      "voice": "둘째, 뜨거운 물 대신 미지근한 물로 헹궈요.",
+      "caps": [
+        "둘째, 뜨거운 물 대신",
+        "미지근한 물로 헹궈요."
+      ],
+      "title": [
+        "미지근 물",
+        "헹궈요"
+      ],
+      "bubble": "시원!",
+      "art": "photo",
+      "mood": "happy",
+      "move": "washFace",
+      "gesture": "both",
+      "step": 2,
+      "prompt": "English. the woman rinses dishes under lukewarm water, water flowing, hands visible.",
+      "image": "photo/hand-care-dishwashing/03.jpg",
+      "seconds": 3.066666666666667,
+      "audio": "voice_render/02.wav",
+      "capStarts": [
+        0.0,
+        1.55
+      ]
+    },
+    {
+      "type": "outro",
+      "voice": "설거지 끝나면 핸드크림! 저장해 두고 따라 해 보세요.",
+      "caps": [
+        "설거지 끝나면 핸드크림!",
+        "저장해 두고 따라 해 보세요."
+      ],
+      "title": [
+        "설거지 끝",
+        "핸드크림"
+      ],
+      "bubble": "촉촉!",
+      "art": "save",
+      "mood": "shine",
+      "move": "applyCream",
+      "gesture": "up",
+      "step": 0,
+      "prompt": "English. the woman applies hand cream after drying hands, bottle visible.",
+      "image": "photo/hand-care-dishwashing/04.jpg",
+      "seconds": 3.966666666666667,
+      "audio": "voice_render/03.wav",
+      "capStarts": [
+        0.0,
+        2.17
+      ]
+    },
+    {
+      "type": "subscribe",
+      "voice": "다음 피부 팁이 궁금하다면 구독을 눌러 노랑이를 키워주세요. 노랑이의 힘이 되어 주세요!",
+      "caps": [
+        "다음 피부 팁이 궁금하다면",
+        "구독을 눌러",
+        "노랑이를 키워주세요.",
+        "노랑이의 힘이 되어 주세요!"
+      ],
+      "title": [
+        "노랑이를",
+        "키워주세요"
+      ],
+      "bubble": "",
+      "art": "subscribe",
+      "mood": "shine",
+      "move": "love",
+      "gesture": "cheer",
+      "step": 0,
+      "seconds": 6.166666666666667,
+      "audio": "voice_render/04.wav",
+      "capStarts": [
+        0.0,
+        1.4,
+        2.19,
+        3.98
+      ]
+    }
+  ]
+}

@@ -33,7 +33,8 @@
       "move": "worry",
       "gesture": "shy",
       "step": 0,
-      "prompt": "English. the woman washing dishes, water splashing, her hands visible, wearing a white shirt."
+      "prompt": "English. the woman washing dishes, water splashing, her hands visible, wearing a white shirt.",
+      "image": "photo/hand-care-dishwashing/01.jpg"
     },
     {
       "type": "item",
@@ -52,7 +53,8 @@
       "move": "nodYes",
       "gesture": "pointL",
       "step": 1,
-      "prompt": "English. the woman puts on a white dish glove then a rubber glove, hands shown."
+      "prompt": "English. the woman puts on a white dish glove then a rubber glove, hands shown.",
+      "image": "photo/hand-care-dishwashing/02.jpg"
     },
     {
       "type": "item",
@@ -71,7 +73,8 @@
       "move": "washFace",
       "gesture": "both",
       "step": 2,
-      "prompt": "English. the woman rinses dishes under lukewarm water, water flowing, hands visible."
+      "prompt": "English. the woman rinses dishes under lukewarm water, water flowing, hands visible.",
+      "image": "photo/hand-care-dishwashing/03.jpg"
     },
     {
       "type": "outro",
@@ -90,7 +93,8 @@
       "move": "applyCream",
       "gesture": "up",
       "step": 0,
-      "prompt": "English. the woman applies hand cream after drying hands, bottle visible."
+      "prompt": "English. the woman applies hand cream after drying hands, bottle visible.",
+      "image": "photo/hand-care-dishwashing/04.jpg"
     },
     {
       "type": "subscribe",
