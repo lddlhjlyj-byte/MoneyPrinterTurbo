@@ -1,13 +1,14 @@
 name: photo-short
-# 사진 쇼츠 자동 제작. step=script: 아이디어 → 대본·그림 지시문 / step=video: 그림 → 음성 → 영상.
+# 사진 쇼츠 자동 제작. script.txt에 대본을 붙여넣고 커밋하면 paste 실행.
+# step=script: 아이디어 → 대본·그림 지시문 / step=video: 그림 → 음성 → 영상.
 # 유튜브 업로드·예약은 하지 않는다(대본·영상을 사람이 확인한 뒤 따로 예약).
 on:
   workflow_dispatch:
     inputs:
       step:
-        description: "script=대본 만들기, video=영상 만들기"
+        description: "script=대본 만들기, paste=script.txt 대본 처리, video=영상 만들기"
         type: choice
-        options: [script, video]
+        options: [script, paste, video]
         default: script
       idea:
         description: "아이디어 한 줄 (script일 때)"
@@ -16,7 +17,7 @@ on:
         description: "영상 이름 (video일 때)"
         type: string
   push:
-    paths: [pipeline/photo/request.json]
+    paths: [pipeline/photo/request.json, pipeline/photo/script.txt]
 permissions:
   contents: write
 concurrency:
@@ -29,6 +30,8 @@ jobs:
       NAME_FILE: /tmp/name.txt
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -39,27 +42,44 @@ jobs:
           IN_NAME: ${{ inputs.name }}
         run: |
           python3 - <<'PY'
-          import json,os,re
+          import json,os,re,subprocess
           if os.environ["GITHUB_EVENT_NAME"]=="push":
-              r=json.load(open("pipeline/photo/request.json",encoding="utf-8"))
+              changed=subprocess.run(["git","diff","--name-only","HEAD^","HEAD"],capture_output=True,text=True,check=True).stdout.split()
+              if "pipeline/photo/script.txt" in changed:
+                  body=[x for x in open("pipeline/photo/script.txt",encoding="utf-8") if x.strip() and not x.startswith("//")]
+                  r={"step":"paste" if body else "none"}
+              elif "pipeline/photo/request.json" in changed:
+                  r=json.load(open("pipeline/photo/request.json",encoding="utf-8"))
+              else:
+                  r={"step":"none"}
           else:
               r={"step":os.environ["IN_STEP"],"idea":os.environ["IN_IDEA"],"name":os.environ["IN_NAME"]}
           step=r.get("step","none"); name=(r.get("name") or "").strip(); idea=" ".join((r.get("idea") or "").split())
-          assert step in ("script","video","none"), "step 값 오류"
+          assert step in ("script","paste","video","none"), "step 값 오류"
           assert step!="video" or re.fullmatch(r"[a-z0-9][a-z0-9-]{2,49}",name), "name 값 오류"
           with open(os.environ["GITHUB_ENV"],"a",encoding="utf-8") as f:
               f.write(f"STEP={step}\nNAME={name}\nIDEA={idea}\n")
           PY
       - name: 대본 만들기
-        if: env.STEP == 'script'
+        if: env.STEP == 'script' || env.STEP == 'paste'
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
-          python3 pipeline/photo/make.py script "$IDEA"
+          if [ "$STEP" = paste ]; then
+            python3 pipeline/photo/make.py paste pipeline/photo/script.txt
+          else
+            python3 pipeline/photo/make.py script "$IDEA"
+          fi
           N=$(cat "$NAME_FILE")
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add "projects/$N"
+          if [ "$STEP" = paste ]; then
+            # 다음 대본을 바로 붙여넣도록 비운다(원문은 projects/<name>/05_narration/original.txt)
+            grep '^//' pipeline/photo/script.txt > /tmp/script.txt || true
+            cp /tmp/script.txt pipeline/photo/script.txt
+            git add pipeline/photo/script.txt
+          fi
           git commit -m "chore: $N 대본 자동 생성"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
