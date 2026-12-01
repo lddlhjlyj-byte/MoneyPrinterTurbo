@@ -1,0 +1,36 @@
+{
+  "name": "pillow-mark-morning-fix",
+  "scenes": [
+    {
+      "no": 1,
+      "type": "hook",
+      "voice": "아침마다 베개 자국이 얼굴에 오래 남나요?",
+      "chars": 23
+    },
+    {
+      "no": 2,
+      "type": "item",
+      "voice": "첫째, 베개 커버를 일주일에 한 번 갈아요.",
+      "chars": 24
+    },
+    {
+      "no": 3,
+      "type": "item",
+      "voice": "둘째, 옆으로 눕기보다 바로 누워서 자 보세요.",
+      "chars": 26
+    },
+    {
+      "no": 4,
+      "type": "outro",
+      "voice": "오늘 밤부터 해 보고 저장해 두세요.",
+      "chars": 20
+    },
+    {
+      "no": 5,
+      "type": "subscribe",
+      "voice": "다음 피부 팁이 궁금하다면 구독을 눌러 노랑이를 키워주세요. 노랑이의 힘이 되어 주세요!",
+      "chars": 49
+    }
+  ],
+  "total_chars": 142
+}

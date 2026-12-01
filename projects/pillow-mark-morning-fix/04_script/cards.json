@@ -1,0 +1,116 @@
+{
+  "name": "pillow-mark-morning-fix",
+  "title": "아침마다 남는 베개 자국, 오늘 밤부터 바꿔 보세요",
+  "hashtags": [
+    "#Shorts",
+    "#베개자국",
+    "#아침피부",
+    "#수면습관",
+    "#베개커버",
+    "#피부관리",
+    "#자세교정",
+    "#꿀팁"
+  ],
+  "rate": "+25%",
+  "synthetic": true,
+  "source": "pasted",
+  "person": "one Korean woman in her late 20s, shoulder-length dark hair tucked behind one ear, bare face with light moisturizer sheen, wearing a soft cream cotton pajama set, small tidy bedroom with white bedding and a wooden nightstand, soft morning window light from the left",
+  "scenes": [
+    {
+      "type": "hook",
+      "voice": "아침마다 베개 자국이 얼굴에 오래 남나요?",
+      "caps": [
+        "아침마다 베개 자국이",
+        "얼굴에 오래 남나요?"
+      ],
+      "title": [
+        "아침마다",
+        "베개 자국"
+      ],
+      "bubble": "자국이 남아요?",
+      "art": "photo",
+      "mood": "sad",
+      "move": "worry",
+      "gesture": "shy",
+      "step": 0,
+      "prompt": "that woman leaning close to a round mirror in soft morning light, faint pillow crease lines pressed across one cheek, unmade bed with white pillow behind her, no text"
+    },
+    {
+      "type": "item",
+      "voice": "첫째, 베개 커버를 일주일에 한 번 갈아요.",
+      "caps": [
+        "첫째, 베개 커버를",
+        "일주일에 한 번 갈아요."
+      ],
+      "title": [
+        "베개 커버",
+        "일주일마다"
+      ],
+      "bubble": "깨끗하게 해요!",
+      "art": "photo",
+      "mood": "normal",
+      "move": "nodYes",
+      "gesture": "pointL",
+      "step": 1,
+      "prompt": "that woman pulling a fresh white pillowcase over a pillow with both hands, folded clean covers and a small laundry basket on the bed, morning light, no text"
+    },
+    {
+      "type": "item",
+      "voice": "둘째, 옆으로 눕기보다 바로 누워서 자 보세요.",
+      "caps": [
+        "둘째, 옆으로 눕기보다",
+        "바로 누워서 자 보세요."
+      ],
+      "title": [
+        "옆으로 말고",
+        "반듯이 눕기"
+      ],
+      "bubble": "반듯하게 해요!",
+      "art": "photo",
+      "mood": "happy",
+      "move": "present",
+      "gesture": "both",
+      "step": 2,
+      "prompt": "that woman lying flat on her back on the white bed, arms relaxed at her sides, face upward and calm, ceiling and headboard visible, soft daylight, no text"
+    },
+    {
+      "type": "outro",
+      "voice": "오늘 밤부터 해 보고 저장해 두세요.",
+      "caps": [
+        "오늘 밤부터 해 보고",
+        "저장해 두세요."
+      ],
+      "title": [
+        "오늘 밤부터",
+        "저장해 두기"
+      ],
+      "bubble": "저장해요!",
+      "art": "save",
+      "mood": "shine",
+      "move": "nodYes",
+      "gesture": "up",
+      "step": 0,
+      "prompt": "that woman sitting up in bed at night holding her phone with one thumb on the screen, warm bedside lamp glow, blanket over her knees, no text"
+    },
+    {
+      "type": "subscribe",
+      "voice": "다음 피부 팁이 궁금하다면 구독을 눌러 노랑이를 키워주세요. 노랑이의 힘이 되어 주세요!",
+      "caps": [
+        "다음 피부 팁이 궁금하다면",
+        "구독을 눌러",
+        "노랑이를 키워주세요.",
+        "노랑이의 힘이 되어 주세요!"
+      ],
+      "title": [
+        "노랑이를",
+        "키워주세요"
+      ],
+      "bubble": "",
+      "art": "subscribe",
+      "mood": "shine",
+      "move": "love",
+      "gesture": "cheer",
+      "step": 0
+    }
+  ]
+}

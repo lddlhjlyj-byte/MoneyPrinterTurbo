@@ -1,0 +1,91 @@
+{
+  "name": "pillow-mark-morning-fix",
+  "title": "아침마다 남는 베개 자국, 오늘 밤부터 바꿔 보세요",
+  "scenes": [
+    {
+      "no": 1,
+      "type": "hook",
+      "n": null,
+      "screen": {
+        "title": [
+          "아침마다",
+          "베개 자국"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "worry",
+        "gesture": "shy",
+        "mood": "sad"
+      }
+    },
+    {
+      "no": 2,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "베개 커버",
+          "일주일마다"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "nodYes",
+        "gesture": "pointL",
+        "mood": "normal"
+      }
+    },
+    {
+      "no": 3,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "옆으로 말고",
+          "반듯이 눕기"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "present",
+        "gesture": "both",
+        "mood": "happy"
+      }
+    },
+    {
+      "no": 4,
+      "type": "outro",
+      "n": null,
+      "screen": {
+        "title": [
+          "오늘 밤부터",
+          "저장해 두기"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "nodYes",
+        "gesture": "up",
+        "mood": "shine"
+      }
+    },
+    {
+      "no": 5,
+      "type": "subscribe",
+      "n": null,
+      "screen": {
+        "title": [
+          "노랑이를",
+          "키워주세요"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "love",
+        "gesture": "cheer",
+        "mood": "shine"
+      }
+    }
+  ]
+}
