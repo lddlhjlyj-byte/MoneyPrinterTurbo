@@ -1,25 +1,40 @@
-# 사진 쇼츠 자동 제작 (아이디어 → 대본 → 그림 → 영상)
+# 사진 쇼츠 자동 제작 (대본 → 그림 → 영상)
 
 유튜브 업로드·예약은 하지 않는다. 대본과 영상을 확인한 뒤 따로 예약한다.
 
-## 쓰는 순서 (GitHub 웹)
-1. **대본**: 저장소 위 `Actions` → 왼쪽 `photo-short` → `Run workflow` → step `script`, idea에 한 줄 → 초록 `Run workflow`
-2. 끝난 실행을 눌러 Summary에서 대본과 '확인할 사실'을 읽는다. 영상 이름(name)이 나온다
-3. **그림** (둘 중 하나)
-   - 무료 자동: 저장소 Secrets에 `CF_ACCOUNT_ID`, `CF_API_TOKEN` 등록(최초 1회). 4번에서 자동 생성
-   - 직접: `projects/<name>/07_video/image_prompts.md`를 제미나이에 붙여넣고, 받은 그림을 `07_video/inbox/`에 `Add file → Upload files`로 올림(4칸 한 장 또는 1~4 네 장)
-4. **영상**: `Run workflow` → step `video`, name 입력 → `content/videos/<name>.mp4`
+## 방법 1: 완성한 대본 붙여넣기 (기본, 2026-12-01 사용자 선택)
+아이디어는 제미나이, 대본은 GPT에서 만들고 여기서부터 자동이다.
+
+1. [GPT지시문.md](GPT지시문.md)를 GPT에 붙여넣어 대본을 받는다(지시문 없이 대본만 있어도 된다)
+2. GitHub에서 `pipeline/photo/script.txt` → 연필(Edit) → 대본 붙여넣기 → 초록 `Commit changes`
+3. `Actions` → 방금 실행 → Summary에서 장면 표를 읽는다. 영상 이름(name)이 나온다. 처리되면 `script.txt`는 다시 비워진다
+4. 그림·영상은 아래 '그림과 영상'
+
+- 대사 문구는 바꾸지 않고 자막 줄만 나눈다. 금지어·길이는 알리기만 한다
+- 장면 나누기: `[장면]` 표시가 있으면 그것, 없으면 빈 줄. `[오프닝 / 0~5초]` 같은 제목 줄은 읽지 않는다
+- 지시문 형식이 아니면 화면 제목·말풍선·그림 설명(4장)을 무료 AI가 채운다
+- 대사에 '구독'이 없으면 마지막에 고정 구독 장면이 붙는다
+- 기존 영상과 중복이면 만들지 않고 어느 영상과 겹치는지 알려 준다
+
+## 방법 2: 아이디어 한 줄만 넣기
+`Actions` → `photo-short` → `Run workflow` → step `script`, idea에 한 줄. 대본까지 무료 AI가 쓴다(품질이 낮을 수 있음)
+
+## 그림과 영상
+- **그림** (둘 중 하나)
+  - 직접: `projects/<name>/07_video/image_prompts.md`를 제미나이에 붙여넣고, 받은 그림을 `projects/<name>/07_video/inbox/`에 `Add file → Upload files`로 올림(4장이면 4칸 한 장도 가능, 아니면 번호 파일)
+  - 무료 자동: 저장소 Secrets에 `CF_ACCOUNT_ID`, `CF_API_TOKEN` 등록(최초 1회)
+- **영상**: `Actions` → `photo-short` → `Run workflow` → step `video`, name 입력 → `content/videos/<name>.mp4`
 
 Claude에게 맡길 때는 `request.json`을 고쳐 push하면 같은 일이 실행된다.
 
 ## 자동으로 되는 것
-대본 형식·숫자·금지어·글자 수 검사, AI 검수 1회, 기존 영상 중복 점검, 캐릭터 표정·동작, 구독 장면, 'AI 이미지' 표시, 음성·자막 싱크, 소리·길이 검사
+자막 줄 나누기, 기존 영상 중복 점검, 캐릭터 표정·동작, 구독 장면, 'AI 이미지' 표시, 음성·자막 싱크, 소리·길이 검사
 
 ## 자동으로 안 되는 것 (사람이 확인)
-수치·효능의 사실 여부(AI가 적은 출처는 믿지 않는다), 말투의 자연스러움, 그림이 대사와 맞는지, 음성 발음
+수치·효능의 사실 여부, 말투의 자연스러움, 그림이 대사와 맞는지, 음성 발음
 
 ## 한도·라이선스
-- 대본: OpenRouter 무료 모델(품질이 실행마다 다름)
+- 무료 AI: OpenRouter 무료 모델(품질이 실행마다 다름)
 - 그림: Cloudflare Workers AI 무료 하루 10,000 Neurons, 넘으면 오류(유료 플랜 아니면 과금 없음). 계산상 영상 1편(그림 4장) 약 430 → 하루 약 20편. **실제 생성은 아직 시험 전**
 - 제미나이 API 이미지 생성은 무료 등급이 없음(2026-12-01 공식 가격표 확인)
 - 음성 edge-tts의 수익화 이용 허락은 미확인

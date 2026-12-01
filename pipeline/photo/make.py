@@ -2,6 +2,7 @@
 """사진 쇼츠 자동 제작: 아이디어 한 줄 → 대본 → 장면 이미지 → (워크플로가 음성·렌더링).
 사용:
   python3 pipeline/photo/make.py script "아이디어 한 줄"   대본·이미지 지시문 작성 → projects/<name>/
+  python3 pipeline/photo/make.py paste pipeline/photo/script.txt   붙여넣은 대본(대사 불변) → projects/<name>/
   python3 pipeline/photo/make.py images <name>             장면 이미지 준비(올려 둔 그림 → 없으면 Cloudflare 무료 생성)
   python3 pipeline/photo/make.py prepare <name>            렌더링용 JSON을 shorts-video/out/render.json 에 복사
 환경변수: OPENROUTER_API_KEY(대본), CF_ACCOUNT_ID·CF_API_TOKEN(이미지, 선택), LLM_MOCK_FILE(시험용)
@@ -25,7 +26,8 @@ CFG = generate.CFG
 MAX_CHARS = 170  # 공백 제외 대사 합계(CLAUDE.md 렌더링 전 게이트)
 CF_MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
 # 대사 내용 → 캐릭터 동작(앞쪽 우선). 맞는 단어가 없으면 설명 동작(present·nodYes)
-MOVE_WORDS = [(("타이머", "시간", "분만", "분 ", "분을", "초 ", "초만", "기다"), "checkWatch"), (("문지", "비비", "뜯"), "shakeNo"),
+TIME_WORDS = ("타이머", "시간", "기다", "흡수시", *[f"{d}{u}" for d in range(10) for u in ("분", "초")])  # '부분만'은 시간이 아님
+MOVE_WORDS = [(TIME_WORDS, "checkWatch"), (("문지", "비비", "뜯"), "shakeNo"),
               (("세안", "씻", "헹", "거품"), "washFace"), (("닦", "티슈", "화장솜"), "wipe"), (("두드", "톡톡", "토닥"), "patFace"),
               (("크림", "바르", "발라", "로션", "앰플"), "applyCream"), (("거울", "살펴", "확인"), "mirror"), (("물 ", "마시"), "drink")]
 SUB_CAPS = ["다음 피부 팁이 궁금하다면", "구독을 눌러", "노랑이를 키워주세요.", "노랑이의 힘이 되어 주세요!"]
@@ -154,13 +156,16 @@ def existing():
 
 def image_prompts(c):
     shots = [s for s in c["scenes"] if s.get("prompt")]
+    n = len(shots)
     base = f"Photorealistic photo. {c['person']} Same person and same room in every shot. No text, no captions, no logos."
     out = [f"# 장면 이미지 지시문 — {c['name']}", "",
-           f"필요한 그림 {len(shots)}장. 아래 둘 중 하나로 만들어 `projects/{c['name']}/07_video/inbox/` 에 올립니다.", "",
-           "## 방법 A: 한 장에 4칸 (지금까지 하던 방식)", "```", base,
-           "One image split into a 2x2 grid of 4 equal panels with no borders, order: top-left, top-right, bottom-left, bottom-right.",
-           *[f"Panel {i + 1}: {s['prompt']}" for i, s in enumerate(shots)], "```", "파일 1개만 올리면 자동으로 4칸을 자릅니다.", "",
-           "## 방법 B: 한 장씩 (화질이 더 좋음)", "파일 이름을 1, 2, 3, 4 로 올립니다.", ""]
+           f"필요한 그림 {n}장. `projects/{c['name']}/07_video/inbox/` 에 올립니다.", ""]
+    if n == 4:
+        out += ["## 방법 A: 한 장에 4칸 (지금까지 하던 방식)", "```", base,
+                "One image split into a 2x2 grid of 4 equal panels with no borders, order: top-left, top-right, bottom-left, bottom-right.",
+                *[f"Panel {i + 1}: {s['prompt']}" for i, s in enumerate(shots)], "```", "파일 1개만 올리면 자동으로 4칸을 자릅니다.", "",
+                "## 방법 B: 한 장씩 (화질이 더 좋음)"]
+    out += [f"파일 이름을 1부터 {n}까지 번호로 올립니다.", ""]
     for i, s in enumerate(shots):
         out += [f"### {i + 1}.png — {s['voice']}", "```", f"{base} {s['prompt']} Landscape 5:4.", "```", ""]
     return "\n".join(out)
@@ -321,6 +326,11 @@ def cmd_images(name):
             im = im.resize((2160, round(im.height * 2160 / im.width)))
         im.save(out / f"{i + 1:02d}.jpg", quality=92)
         s["image"] = f"photo/{name}/{i + 1:02d}.jpg"
+    last = None
+    for s in c["scenes"]:
+        if s.get("same") and last:
+            s["image"] = last
+        last = s.get("image") or last
     path.write_text(json.dumps(c, ensure_ascii=False, indent=2), "utf-8")
     (ROOT / f"projects/{name}/08_verify/license.md").write_text(
         f"# 라이선스 (자동 기록)\n- 그림: {source} / AI 생성 이미지(화면에 'AI 이미지' 표시, 업로드 때 '변경·합성 콘텐츠' 표시 필요)\n"
@@ -340,8 +350,14 @@ def cmd_prepare(name):
     return 0
 
 
+def cmd_paste(path):
+    import paste
+    return paste.run(path)
+
+
 if __name__ == "__main__":
-    cmd = {"script": cmd_script, "images": cmd_images, "prepare": cmd_prepare}.get(sys.argv[1] if len(sys.argv) > 2 else "")
+    sys.modules["make"] = sys.modules["__main__"]  # paste.py가 같은 모듈을 쓰도록
+    cmd = {"script": cmd_script, "paste": cmd_paste, "images": cmd_images, "prepare": cmd_prepare}.get(sys.argv[1] if len(sys.argv) > 2 else "")
     if not cmd:
         print(__doc__)
         sys.exit(2)
