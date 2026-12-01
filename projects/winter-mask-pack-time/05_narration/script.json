@@ -1,0 +1,36 @@
+{
+  "name": "winter-mask-pack-time",
+  "scenes": [
+    {
+      "no": 1,
+      "type": "hook",
+      "voice": "20분 넘게 붙이고 자나요? 15분 타이머부터 맞추세요",
+      "chars": 30
+    },
+    {
+      "no": 2,
+      "type": "item",
+      "voice": "팩 떼고 손바닥으로 3번 눌러요 크림 한 겹으로 마무리하세요",
+      "chars": 33
+    },
+    {
+      "no": 3,
+      "type": "item",
+      "voice": "매일 30분씩 붙이지 마세요 주 2회 15분으로 줄여보세요",
+      "chars": 32
+    },
+    {
+      "no": 4,
+      "type": "outro",
+      "voice": "저장해 두고 따라 해 보세요. 다음 편은 수면팩 순서!",
+      "chars": 30
+    },
+    {
+      "no": 5,
+      "type": "subscribe",
+      "voice": "다음 피부 팁이 궁금하다면 구독을 눌러 노랑이를 키워주세요. 노랑이의 힘이 되어 주세요!",
+      "chars": 49
+    }
+  ],
+  "total_chars": 174
+}
