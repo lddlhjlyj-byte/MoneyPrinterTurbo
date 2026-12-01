@@ -542,3 +542,21 @@ print(r.stderr[-3000:])
 - 문맥점검: 대본 원문 유지. 새 화면 글자 없음(v1의 제목·말풍선 재사용, 요약 칸 글자 동일)
 - 미확인: 음성 청취·전체 재생, 사진의 생성 도구·상업 이용 조건, edge-tts 수익화 이용 허락, 화장법 효과 출처
 - 업로드 대기열에 넣지 않음. AI 생성 실사 영상이면 유튜브 업로드 때 '변경·합성 콘텐츠' 공개 설정 필요(YouTube 도움말 14328491). 현재 `upload_youtube.py`에는 이 설정이 없음
+
+### 2026-12-01 AI 이미지 표시·노랑이 구독·자동화 (v3, main에 합침)
+- 요청: ①우측 하단에 작게 'AI 이미지' ②노랑이 구독 유도 문장 ③제미나이 아이디어→GPT 대본→제미나이 이미지 수작업 자동화. 이어서 "수정해"(알린 대사 2곳)
+- 사용자 진술: 장면 사진은 제미나이로 만든 AI 이미지
+- 결과: `content/videos/afternoon-makeup-touchup-v3.mp4`, 39.2초, 1080x1920, 평균 -17.9dB, verify 통과(소리·길이·장면 타이밍). 2주 실험 목표(30~35초)보다 김(사용자 대본+구독 장면). v1·v2·v3는 같은 영상의 판본이므로 v3만 사용
+- 추가: `src/Subscribe.tsx`(AI 이미지 26px 표시, 노랑이가 자라고 구독 버튼이 눌리는 장면, 동작 love·표정 shine), 4번 동작 thinking→worry, 저장 장면 waveBoth→present
+- 대사·화면 글자 수정 전→후와 별도 검수 결과: `projects/afternoon-makeup-touchup-v3/08_verify/script_review.md`
+- 장면 사진 확인(렌더 결과 약 2.5초 간격): 대사와 표정 맞음(문제 대사 sad, 해결 happy/shine), 글자 가림 없음. 장면 전환 직후 약간의 시간 동안 제목이 작게 나타나고 요약 장면은 흰 칸이 먼저 보임(등장 애니메이션)
+- 자동화: `pipeline/photo/make.py`, 워크플로 `photo-short.yml`(makeup.yml은 삭제·통합), 사용법 `pipeline/photo/README.md`. 업로드는 하지 않음
+  - 확인됨(Actions 실제 실행): step=script — OpenRouter 실제 호출로 `winter-mask-pack-time` 초안 생성(시험용, 미렌더링). step=video — v3 재렌더 성공
+  - 확인됨(로컬, 가짜 응답): 4칸 격자 그림 자르기, 그림 없을 때 중단, 형식 위반 대본 거절, 장면 사진 렌더
+  - 미확인: Cloudflare 이미지 생성(키 없음), 올린 그림으로 새 영상을 Actions에서 끝까지 만들기, 웹 'Run workflow' 버튼 실행
+  - 초안 품질 문제: AI가 확인 안 된 출처("대한피부과학회")를 적음 → 프롬프트에 금지 추가, 사실 목록에 [확인 전] 표시. 보강 후 재호출 시험은 안 함
+- `upload_youtube.py`: cards.json 또는 queue에 `synthetic`이면 `status.containsSyntheticMedia=true`. 실제 업로드로는 미확인
+- `dup_check.py`: 고정 구독 장면은 비교에서 제외
+- 조사(공식 문서): 제미나이 이미지 API 무료 등급 없음, Cloudflare Workers AI 하루 10,000 Neurons 무료, FLUX.2 klein 4B 모델 Apache 2.0
+- 미확인(영상): 음성 청취·전체 재생, edge-tts 수익화 허락, 화장법 효과 출처
+- 세션 12시간 초과(07:59~21시) → 임시 파일 정리, 작업 커밋 완료
