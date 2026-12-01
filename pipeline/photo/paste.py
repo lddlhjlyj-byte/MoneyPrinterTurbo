@@ -23,7 +23,21 @@ FILL = """너는 한국어 쇼츠 화면 연출가다. 번호가 붙은 장면 �
  "person": "English. one Korean woman: age, hair, clothes, room, light",
  "scenes": [ 장면 수만큼: {"title": ["8자 이하", "7자 이하"], "bubble": "9자 이하 짧은 감탄·행동 말"} ],
  "shots": [ 요청한 개수만큼: "English. that woman doing what those lines say, visible objects, no text" ]}
-규칙: 화면 제목과 말풍선은 그 장면 대사의 내용·감정과 맞춘다. 대사에 없는 효능·수치를 새로 쓰지 않는다."""
+규칙: 화면 제목과 말풍선은 그 장면 대사의 내용·감정과 맞춘다. 대사에 없는 효능·수치를 새로 쓰지 않는다.
+화면 제목은 대사의 핵심 명사+동작을 두 줄로 나눈 자연스러운 말이다. 같은 단어를 되풀이하지 않는다.
+말풍선은 그 장면의 노란 캐릭터가 하는 짧은 존댓말이나 감탄이다. 뜻이 안 통하는 말을 만들지 않는다.
+예) 대사 "세수하고 나면 볼이 당기나요?" → title ["세수 뒤에", "볼이 당겨요?"], bubble "따가워요!"
+예) 대사 "둘째, 수건으로 톡톡 눌러 닦아요." → title ["수건은", "톡톡 누르기"], bubble "살살요!"
+"""
+
+SCREEN_REVIEW = """너는 처음 보는 검수자다. JSON만 출력: {"issues": ["장면 번호: 문제와 고칠 말"]}.
+장면별 title(화면 제목)과 bubble(말풍선)만 검수한다. voice(대사)는 고칠 수 없으니 지적하지 않는다.
+지적 기준: 일상에서 안 쓰는 말, 뜻이 안 통함, 대사와 내용·감정이 다름. 문제가 없으면 빈 목록."""
+
+
+def clean(prompt):
+    """무료 AI가 지시문 앞에 따라 쓰는 'English.' 제거."""
+    return re.sub(r"^\s*English[.:,]\s*", "", prompt)
 
 
 def wrap(line):
@@ -123,10 +137,17 @@ def stop(msg, code):
     return code
 
 
+def screen_review(scenes):
+    rv = generate.extract_json(generate.chat([{"role": "system", "content": SCREEN_REVIEW},
+         {"role": "user", "content": json.dumps({"scenes": scenes}, ensure_ascii=False)}], 0.2))
+    return [str(x) for x in rv.get("issues") or []]
+
+
 def ai_fill(scenes, shots, groups, notes):
     listing = "\n".join(f"{i + 1}. {' '.join(s['lines'])}" for i, s in enumerate(scenes))
     ask = f"장면 {len(scenes)}개:\n{listing}\n\nshots {shots}개" + (f" (순서대로 다음 장면 묶음에 쓰는 사진: {groups})" if shots else " (필요 없음, 빈 목록)")
     msgs = [{"role": "system", "content": FILL}, {"role": "user", "content": ask}]
+    reviewed = False
     for attempt in range(1, make.CFG["max_attempts"] + 1):
         raw = generate.chat(msgs, 0.5)
         try:
@@ -134,8 +155,14 @@ def ai_fill(scenes, shots, groups, notes):
             errs = fill_errors(d, len(scenes), shots)
         except Exception as ex:  # noqa: BLE001
             d, errs = None, [f"형식 오류: {ex}"]
+        if not errs and attempt < make.CFG["max_attempts"] and not reviewed:
+            reviewed = True  # 화면 글자는 한 번 검수받아 지적이 있으면 다시 쓴다
+            try:
+                errs = screen_review([{"voice": " ".join(s["lines"]), **x} for s, x in zip(scenes, d["scenes"])])
+            except Exception as ex:  # noqa: BLE001
+                notes.append(f"화면 글자 AI 검수 호출 실패: {ex}")
         if not errs:
-            notes.append(f"화면 제목·말풍선·그림 지시문: AI 작성({attempt}차)")
+            notes.append(f"화면 제목·말풍선·그림 지시문: AI 작성({attempt}차) — 어색할 수 있으니 장면 표를 확인")
             return d
         print(f"[{attempt}차 실패] " + " / ".join(errs), file=sys.stderr)
         msgs += [{"role": "assistant", "content": raw}, {"role": "user", "content": "고쳐서 JSON만 다시:\n- " + "\n- ".join(errs)}]
@@ -189,7 +216,7 @@ def run(path):
         if given and s.get("image"):
             sc["prompt"] = s["image"]
         elif i in starts and shots_needed:
-            sc["prompt"] = d["shots"][starts.index(i)] if not given else d["shots"][0]
+            sc["prompt"] = clean(d["shots"][0 if given else starts.index(i)])
         else:
             sc["same"] = True  # 앞 장면 사진을 다시 사용
         out.append(sc)
@@ -199,7 +226,7 @@ def run(path):
                     "art": "subscribe", "mood": "shine", "move": "love", "gesture": "cheer", "step": 0})
         notes.append("마지막에 고정 구독 장면 추가")
     c = {"name": name, "title": title, "hashtags": tags, "rate": "+25%", "synthetic": True, "source": "pasted",
-         "person": meta.get("인물") or d["person"], "scenes": out}
+         "person": meta.get("인물") or clean(d["person"]), "scenes": out}
 
     warns = [f"금지어 '{w}' 있음" for w in make.banned() if w in everything]
     warns += [f"{i + 1}번 장면 화면 제목·말풍선이 길어 화면에서 넘칠 수 있음" for i, x in enumerate(out)
@@ -208,10 +235,9 @@ def run(path):
     sec = round(chars / 6.5)
     if sec > 40:
         warns.append(f"예상 길이 약 {sec}초(공백 제외 {chars}자): 목표 30~35초보다 김")
-    try:  # AI가 쓴 화면 글자까지 한 번 읽혀 본다(막지는 않음)
-        rv = generate.extract_json(generate.chat([{"role": "system", "content": make.REVIEW},
-              {"role": "user", "content": json.dumps({"scenes": [{k: x[k] for k in ("title", "voice", "bubble")} for x in out]}, ensure_ascii=False)}], 0.2))
-        notes.append("AI 검수 의견: " + (" / ".join(map(str, rv.get("issues") or [])) or "지적 없음"))
+    try:  # 화면 글자 검수(막지는 않고 알려 줌)
+        issues = screen_review([{k: x[k] for k in ("voice", "title", "bubble")} for x in out if x["type"] != "subscribe"])
+        notes.append("화면 글자 AI 검수 의견: " + (" / ".join(issues) or "지적 없음"))
     except Exception as ex:  # noqa: BLE001
         notes.append(f"AI 검수 호출 실패: {ex}")
 
