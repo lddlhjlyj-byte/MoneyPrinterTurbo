@@ -1,0 +1,36 @@
+{
+  "name": "hand-care-dishwashing",
+  "scenes": [
+    {
+      "no": 1,
+      "type": "hook",
+      "voice": "설거지하고 나면 손가락 마디가 갈라지나요?",
+      "chars": 23
+    },
+    {
+      "no": 2,
+      "type": "item",
+      "voice": "첫째, 면장갑을 끼고 그 위에 고무장갑을 껴요.",
+      "chars": 26
+    },
+    {
+      "no": 3,
+      "type": "item",
+      "voice": "둘째, 뜨거운 물 대신 미지근한 물로 헹궈요.",
+      "chars": 25
+    },
+    {
+      "no": 4,
+      "type": "outro",
+      "voice": "설거지 끝나면 핸드크림! 저장해 두고 따라 해 보세요.",
+      "chars": 30
+    },
+    {
+      "no": 5,
+      "type": "subscribe",
+      "voice": "다음 피부 팁이 궁금하다면 구독을 눌러 노랑이를 키워주세요. 노랑이의 힘이 되어 주세요!",
+      "chars": 49
+    }
+  ],
+  "total_chars": 153
+}

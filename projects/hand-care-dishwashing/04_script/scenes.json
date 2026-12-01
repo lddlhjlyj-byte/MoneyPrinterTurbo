@@ -1,0 +1,91 @@
+{
+  "name": "hand-care-dishwashing",
+  "title": "손가락 갈라짐 방지 설거지 팁",
+  "scenes": [
+    {
+      "no": 1,
+      "type": "hook",
+      "n": null,
+      "screen": {
+        "title": [
+          "손가락 갈라짐",
+          "마디 갈라?"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "worry",
+        "gesture": "shy",
+        "mood": "sad"
+      }
+    },
+    {
+      "no": 2,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "면장갑 끼고",
+          "고무장갑"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "nodYes",
+        "gesture": "pointL",
+        "mood": "normal"
+      }
+    },
+    {
+      "no": 3,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "미지근 물",
+          "헹궈요"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "washFace",
+        "gesture": "both",
+        "mood": "happy"
+      }
+    },
+    {
+      "no": 4,
+      "type": "outro",
+      "n": null,
+      "screen": {
+        "title": [
+          "설거지 끝",
+          "핸드크림"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "applyCream",
+        "gesture": "up",
+        "mood": "shine"
+      }
+    },
+    {
+      "no": 5,
+      "type": "subscribe",
+      "n": null,
+      "screen": {
+        "title": [
+          "노랑이를",
+          "키워주세요"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "love",
+        "gesture": "cheer",
+        "mood": "shine"
+      }
+    }
+  ]
+}
