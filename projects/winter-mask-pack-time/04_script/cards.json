@@ -66,7 +66,7 @@
       "bubble": "주 2회만",
       "art": "photo",
       "mood": "sad",
-      "move": "nodYes",
+      "move": "shakeNo",
       "gesture": "shy",
       "step": 2,
       "prompt": "woman marking calendar with red pen twice a week, holding sheet mask",
@@ -111,5 +111,6 @@
       "gesture": "cheer",
       "step": 0
     }
-  ]
+  ],
+  "synthetic": true
 }

@@ -40,13 +40,13 @@ PROMPT = """너는 한국어 피부·화장품 쇼츠 작가다. 아이디어를
  "items": [ 정확히 2개: {"title": ["8자 이하", "7자 이하"], "lines": ["...", "..."], "bubble": "9자 이하", "image": "English"} ],
  "outro_image": "English. same woman smiling after the routine",
  "next_topic": "다음 편 주제 10자 이하",
- "facts": ["대본의 수치·효능 주장 — 출처 이름 또는 미확인"]
+ "facts": ["대본의 수치·효능 주장 — 미확인"]
 }
 규칙
 - lines는 자막 한 화면씩이다. 한 줄 17자 이하, 말하듯 자연스러운 존댓말(~요). hook은 2줄, item은 2~3줄.
 - 모든 lines를 합쳐 공백 제외 100자 이하.
 - hook과 모든 item의 lines에 구체적 숫자(몇 초·몇 분·몇 번)를 1개 이상 넣는다. 확실하지 않은 의학 수치는 쓰지 않는다(횟수·시간 같은 행동 숫자만).
-- 효과 보장·단정 금지("~할 수 있어요"). 가상 인물 이야기 금지.
+- 효과 보장·단정 금지("~할 수 있어요"). 가상 인물 이야기 금지. 기관·논문 이름 같은 출처를 지어내지 않는다.
 - 눈에 보이는 명사·동사를 쓴다(손가락, 티슈, 거울, 크림).
 - image 설명에는 글자·로고·상표를 넣지 않는다."""
 
@@ -128,7 +128,8 @@ def build(d):
         caution = any(w in text for w in generate.CAUTION + ("마세요", "그만"))
         said = " ".join(s["lines"])
         prev = [x["move"] for x in scenes]
-        mv = next((m for words, m in MOVE_WORDS if m not in prev and any(w in said for w in words)), ("present", "nodYes")[k % 2])
+        mv = next((m for words, m in MOVE_WORDS if m not in prev and any(w in said for w in words)),
+                  "shakeNo" if caution else ("present", "nodYes")[k % 2])
         scenes.append(scene("item", s, "photo", "sad" if caution else ("happy", "normal")[k % 2], mv,
                             "shy" if caution else ("pointR", "pointL")[k % 2], k + 1, prompt=s["image"],
                             **({"mark": "no"} if caution else {})))
@@ -136,7 +137,7 @@ def build(d):
     scenes.append(scene("outro", outro, "save", "shine", "present", "up", prompt=d["outro_image"]))
     sub = {"lines": SUB_CAPS, "title": ["노랑이를", "키워주세요"], "bubble": ""}
     scenes.append(scene("subscribe", sub, "subscribe", "shine", "love", "cheer"))
-    return {"name": name, "title": d["title"], "hashtags": d["hashtags"], "rate": "+25%", "person": d["person"], "scenes": scenes}
+    return {"name": name, "title": d["title"], "hashtags": d["hashtags"], "rate": "+25%", "synthetic": True, "person": d["person"], "scenes": scenes}
 
 
 def existing():
@@ -205,7 +206,7 @@ def cmd_script(idea):
     project.from_cards(c["name"], c)
     cards = base / "04_script/cards.json"
     dup = subprocess.run([sys.executable, "pipeline/dup_check.py", str(cards)], cwd=ROOT, capture_output=True, text=True)
-    (base / "08_verify/facts.md").write_text("# 사실 확인 (AI가 적은 목록, 사람 확인 전)\n" + "\n".join(f"- {x}" for x in d["facts"]) + "\n", "utf-8")
+    (base / "08_verify/facts.md").write_text("# 사실 확인\nAI가 적은 목록입니다. 출처 이름도 AI가 지어냈을 수 있으니 확인 전에는 근거로 쓰지 않습니다.\n" + "\n".join(f"- [확인 전] {x}" for x in d["facts"]) + "\n", "utf-8")
     (base / "08_verify/script_review.md").write_text(f"# 대본 검수 (자동, {today:%Y-%m-%d %H:%M} KST)\n아이디어: {idea}\n"
         + "\n".join(f"- {n}" for n in notes) + f"\n\n## 중복 검토\n{dup.stdout}\n사람 확인: 전\n", "utf-8")
     if dup.returncode:
@@ -217,7 +218,7 @@ def cmd_script(idea):
     (base / "07_video/image_prompts.md").write_text(image_prompts(c), "utf-8")
     report = [f"## 대본 완성: {c['name']}", f"**제목:** {c['title']}", ""]
     report += [f"{i + 1}. [{s['title'][0]} {s['title'][1]}] {s['voice']}" for i, s in enumerate(c["scenes"])]
-    report += ["", "**확인할 사실:**", *[f"- {x}" for x in d["facts"]], "",
+    report += ["", "**확인할 사실(AI가 적은 것, 출처 포함 모두 확인 전):**", *[f"- {x}" for x in d["facts"]], "",
                f"다음: 대본을 확인한 뒤 step=video, name={c['name']} 로 실행"]
     summary(report)
     return 0

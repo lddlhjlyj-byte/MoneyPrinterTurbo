@@ -202,5 +202,6 @@
       "gesture": "cheer",
       "step": 0
     }
-  ]
+  ],
+  "synthetic": true
 }

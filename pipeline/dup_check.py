@@ -13,7 +13,7 @@ def grams(s, n=3):
     return {s[i:i + n] for i in range(len(s) - n + 1)}
 
 def norm(t): return re.sub(r"\s", "", t or "")
-nv = [s.get("voice", "") for s in new["scenes"]]
+nv = [s.get("voice", "") for s in new["scenes"] if s.get("type") != "subscribe"]  # 고정 구독 문장은 제외(맨 끝 장면)
 dup, part = [], []
 for p in sorted(glob.glob("projects/*/04_script/cards.json")):
     name = p.split("/")[1]
@@ -22,7 +22,7 @@ for p in sorted(glob.glob("projects/*/04_script/cards.json")):
     except Exception: continue
     if norm(old.get("title")) == norm(new.get("title")):
         dup.append(f"{name}: 제목 같음"); continue
-    ov = [s.get("voice", "") for s in old["scenes"]]
+    ov = [s.get("voice", "") for s in old["scenes"] if s.get("type") != "subscribe"]
     hit = []
     for i, v in enumerate(nv):
         g = grams(v)

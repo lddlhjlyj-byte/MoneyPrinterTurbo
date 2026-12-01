@@ -48,6 +48,9 @@ def main(name):
         pa = e.get("publishAt") or publish_at()
         meta = {"snippet": {"title": e["title"], "description": e["description"], "tags": e["tags"], "categoryId": "26", "defaultLanguage": "ko"},
                 "status": {"privacyStatus": "private", "publishAt": pa, "selfDeclaredMadeForKids": False}}
+        cards = ROOT / f"projects/{name}/04_script/cards.json"
+        if e.get("synthetic") or (cards.exists() and json.loads(cards.read_text("utf-8")).get("synthetic")):
+            meta["status"]["containsSyntheticMedia"] = True  # AI 사진 영상: '변경·합성 콘텐츠' 표시
         data = video.read_bytes()
         init = urllib.request.Request(
             "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
