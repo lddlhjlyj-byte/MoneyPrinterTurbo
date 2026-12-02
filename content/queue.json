@@ -380,10 +380,11 @@
    "노랑이스킨랩",
    "스킨케어팁"
   ],
-  "status": "rendered",
+  "status": "uploaded",
   "source": "사용자 대본(대사 불변), 제목·해시태그는 사용자 텍스트파일. 설명문은 Claude 작성",
   "publishAt": "2026-12-02T09:30:00Z",
   "created": "2026-12-02 17:40",
-  "synthetic": true
+  "synthetic": true,
+  "videoId": "jICugFgH_d4"
  }
 ]
