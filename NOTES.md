@@ -588,3 +588,4 @@ print(r.stderr[-3000:])
 - 2026-12-02 길이 단축(사용자 "시간을 줄이는 쪽"): 대사는 그대로 두고 음성 속도 +25%→+40%. 46.8초→42.1초(Actions, 소리·타이밍 통과, -18.3dB). 영상 장면 구성·그림 동일. 빨라진 음성의 알아듣기는 청취 확인 전. 같은 이름 파일을 덮어씀(이전 46.8초본은 git 이력에 있음)
 - 렌더링 2회 실패 원인(확인됨): Actions 서버 apt 미러 지연으로 ffmpeg 설치 실패. 워크플로가 GitHub 정적 ffmpeg 빌드를 먼저 받도록 변경해 성공
 - 10초 카운트다운: 사용자 문의에 설명함, 아직 넣지 않음(결정 대기)
+- 2026-12-02 시험용·폐기 정리(사용자 지시): 삭제 `projects/winter-mask-pack-time`(시험 초안), `afternoon-makeup-touchup`·`-v2`(v3로 대체된 이전 버전)와 해당 영상 파일, 원격 브랜치 `test/paste`·`feature/photo-paste`·`shorts/afternoon-makeup`(병합 완료). 유지: `afternoon-makeup-touchup-v3`(완성본, 중복 점검 기준), `content/queue.json`의 폐기·삭제 기록(업로드 이력). 삭제분은 git 이력에서 복구 가능

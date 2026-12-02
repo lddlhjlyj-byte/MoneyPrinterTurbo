@@ -1,4 +1,0 @@
-- 사진: 사용자가 채팅으로 제공한 4칸 이미지를 잘라 사용. 만든 도구·원출처·상업 이용 조건은 확인 못 함(미확인). AI 생성 여부 미확인
-- 확대: Real-ESRGAN x4plus 모델(ncnn)
-- 글꼴: Black Han Sans·Jua(OFL, 저장소 번들)
-- 음성: edge-tts ko-KR-SunHiNeural, 수익화 이용 허락 미확인
