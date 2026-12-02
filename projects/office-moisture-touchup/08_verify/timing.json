@@ -12,7 +12,7 @@
     "#노랑이스킨랩",
     "#스킨케어팁"
   ],
-  "rate": "+25%",
+  "rate": "+40%",
   "synthetic": true,
   "source": "pasted",
   "person": "One Korean office worker woman, late 20s, long wavy auburn-brown hair, cream knit cardigan, blue lanyard, bright open office with desks and monitors in the background, soft daylight",
@@ -38,13 +38,13 @@
       "step": 0,
       "prompt": "At her office desk she touches her cheek and checks her makeup for flaking in a small mirror, worried",
       "image": "photo/office-moisture-touchup/01.jpg",
-      "seconds": 6.5,
+      "seconds": 5.833333333333333,
       "audio": "voice_render/00.wav",
       "capStarts": [
         0.0,
-        1.31,
-        3.37,
-        4.74
+        1.17,
+        3.009,
+        4.232
       ]
     },
     {
@@ -69,14 +69,14 @@
       "step": 0,
       "prompt": "She gently presses a clean tissue on her nose and forehead (T-zone) at her office desk",
       "image": "photo/office-moisture-touchup/02.jpg",
-      "seconds": 8.9,
+      "seconds": 7.966666666666667,
       "audio": "voice_render/01.wav",
       "capStarts": [
         0.0,
-        1.29,
-        3.21,
-        4.81,
-        7.17
+        1.152,
+        2.866,
+        4.295,
+        6.402
       ]
     },
     {
@@ -99,12 +99,12 @@
       "step": 0,
       "prompt": "She taps a small amount of moisturizer onto her dry cheek with a fingertip at her office desk",
       "image": "photo/office-moisture-touchup/03.jpg",
-      "seconds": 3.966666666666667,
+      "seconds": 3.566666666666667,
       "audio": "voice_render/02.wav",
       "capStarts": [
         0.0,
-        1.82,
-        2.93
+        1.625,
+        2.616
       ]
     },
     {
@@ -128,13 +128,13 @@
       "step": 0,
       "prompt": "Close-up of her fingertip holding a tiny dab of cream, her face softly blurred behind",
       "image": "photo/office-moisture-touchup/04.jpg",
-      "seconds": 5.7,
+      "seconds": 5.1,
       "audio": "voice_render/03.wav",
       "capStarts": [
         0.0,
-        1.41,
-        3.07,
-        3.99
+        1.259,
+        2.741,
+        3.562
       ]
     },
     {
@@ -159,14 +159,14 @@
       "step": 0,
       "prompt": "She lightly pats the edge of her makeup with a clean puff at her office desk",
       "image": "photo/office-moisture-touchup/05.jpg",
-      "seconds": 7.466666666666667,
+      "seconds": 6.7,
       "audio": "voice_render/04.wav",
       "capStarts": [
         0.0,
-        1.31,
-        2.62,
-        4.79,
-        5.84
+        1.17,
+        2.339,
+        4.277,
+        5.214
       ]
     },
     {
@@ -192,15 +192,15 @@
       "step": 0,
       "prompt": "Her natural calm skin and a soft smile at her office desk",
       "image": "photo/office-moisture-touchup/06.jpg",
-      "seconds": 8.133333333333333,
+      "seconds": 7.3,
       "audio": "voice_render/05.wav",
       "capStarts": [
         0.0,
-        1.41,
-        2.98,
-        4.3,
-        5.81,
-        7.18
+        1.259,
+        2.661,
+        3.839,
+        5.188,
+        6.411
       ]
     },
     {
@@ -222,13 +222,13 @@
       "move": "love",
       "gesture": "cheer",
       "step": 0,
-      "seconds": 6.166666666666667,
+      "seconds": 5.6,
       "audio": "voice_render/06.wav",
       "capStarts": [
         0.0,
-        1.4,
-        2.19,
-        3.98
+        1.25,
+        1.955,
+        3.554
       ]
     }
   ]
