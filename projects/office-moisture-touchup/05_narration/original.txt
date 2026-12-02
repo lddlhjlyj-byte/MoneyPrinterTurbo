@@ -1,0 +1,48 @@
+// 사용자(2026-12-02)가 기존 영상(afternoon-makeup-touchup-v3)과 겹침을 알고 제작하라고 지시함. 중복 허용
+// 화면제목·그림 설명은 사용자 텍스트파일(장면별 영상 스크립트 표)의 '화면 자막'·'영상 연출'을 따름. 말풍선만 Claude가 씀
+이름: office-moisture-touchup
+제목: 오후 3시, 화장 들뜰 때 1분 응급 보습법
+해시태그: #Shorts #직장인피부관리 #속건조 #수정화장 #수분크림 #겨울철피부관리 #피부보습 #노랑이스킨랩 #스킨케어팁
+인물: One Korean office worker woman, late 20s, long wavy auburn-brown hair, cream knit cardigan, blue lanyard, bright open office with desks and monitors in the background, soft daylight
+
+[장면]
+화면제목: 오후 3시, / 화장이 왜 뜰까?
+말풍선: 볼이 당겨요!
+그림: At her office desk she touches her cheek and checks her makeup for flaking in a small mirror, worried
+대사:
+오후 3시만 되면 화장이 들뜨고 볼이 당기시나요? 이때 쿠션부터 덧바르면 오히려 더 뭉칠 수 있어요!
+
+[장면]
+화면제목: STEP 1. / 유분만 살짝 정리
+말풍선: 살짝만요!
+그림: She gently presses a clean tissue on her nose and forehead (T-zone) at her office desk
+대사:
+첫째, 번들거리는 부위부터 정리하세요. 깨끗한 티슈로 T존과 유분이 올라온 곳을 가볍게 눌러주세요. 문지르면 안 됩니다!
+
+[장면]
+화면제목: STEP 2. / 건조한 곳만 보습
+말풍선: 조금만요!
+그림: She taps a small amount of moisturizer onto her dry cheek with a fingertip at her office desk
+대사:
+둘째, 건조한 볼과 입가에 보습제를 아주 소량만 발라주세요.
+
+[장면]
+화면제목: 많이 바르지 / 말고 소량만
+말풍선: 이만큼만!
+그림: Close-up of her fingertip holding a tiny dab of cream, her face softly blurred behind
+대사:
+깨끗한 손끝으로 톡톡 눌러주면 됩니다. 화장 전체에 바르지 말고 건조한 부위만!
+
+[장면]
+화면제목: STEP 3. / 문지르지 말고 톡톡
+말풍선: 가볍게요!
+그림: She lightly pats the edge of her makeup with a clean puff at her office desk
+대사:
+셋째, 10초 정도 기다린 뒤 깨끗한 퍼프로 경계를 살짝 눌러주세요. 밀지 말고 가볍게 두드리는 게 포인트예요.
+
+[장면]
+화면제목: 사무실 1분 / 보습 루틴 저장!
+말풍선: 저장 꾹!
+그림: Her natural calm skin and a soft smile at her office desk
+대사:
+오후 수정 화장, 무조건 덧바르지 마세요! 유분은 정리하고 보습은 필요한 곳에만. 저장해 두고 사무실에서 활용하세요!

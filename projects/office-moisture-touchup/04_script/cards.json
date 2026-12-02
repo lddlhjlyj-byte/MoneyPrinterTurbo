@@ -1,0 +1,170 @@
+{
+  "name": "office-moisture-touchup",
+  "title": "오후 3시, 화장 들뜰 때 1분 응급 보습법",
+  "hashtags": [
+    "#Shorts",
+    "#직장인피부관리",
+    "#속건조",
+    "#수정화장",
+    "#수분크림",
+    "#겨울철피부관리",
+    "#피부보습",
+    "#노랑이스킨랩",
+    "#스킨케어팁"
+  ],
+  "rate": "+25%",
+  "synthetic": true,
+  "source": "pasted",
+  "person": "One Korean office worker woman, late 20s, long wavy auburn-brown hair, cream knit cardigan, blue lanyard, bright open office with desks and monitors in the background, soft daylight",
+  "scenes": [
+    {
+      "type": "hook",
+      "voice": "오후 3시만 되면 화장이 들뜨고 볼이 당기시나요? 이때 쿠션부터 덧바르면 오히려 더 뭉칠 수 있어요!",
+      "caps": [
+        "오후 3시만 되면 화장이",
+        "들뜨고 볼이 당기시나요?",
+        "이때 쿠션부터 덧바르면",
+        "오히려 더 뭉칠 수 있어요!"
+      ],
+      "title": [
+        "오후 3시,",
+        "화장이 왜 뜰까?"
+      ],
+      "bubble": "볼이 당겨요!",
+      "art": "photo",
+      "mood": "sad",
+      "move": "worry",
+      "gesture": "shy",
+      "step": 0,
+      "prompt": "At her office desk she touches her cheek and checks her makeup for flaking in a small mirror, worried"
+    },
+    {
+      "type": "item",
+      "voice": "첫째, 번들거리는 부위부터 정리하세요. 깨끗한 티슈로 T존과 유분이 올라온 곳을 가볍게 눌러주세요. 문지르면 안 됩니다!",
+      "caps": [
+        "첫째, 번들거리는",
+        "부위부터 정리하세요.",
+        "깨끗한 티슈로 T존과 유분이",
+        "올라온 곳을 가볍게 눌러주세요.",
+        "문지르면 안 됩니다!"
+      ],
+      "title": [
+        "STEP 1.",
+        "유분만 살짝 정리"
+      ],
+      "bubble": "살짝만요!",
+      "art": "photo",
+      "mood": "sad",
+      "move": "shakeNo",
+      "gesture": "shy",
+      "step": 0,
+      "prompt": "She gently presses a clean tissue on her nose and forehead (T-zone) at her office desk"
+    },
+    {
+      "type": "item",
+      "voice": "둘째, 건조한 볼과 입가에 보습제를 아주 소량만 발라주세요.",
+      "caps": [
+        "둘째, 건조한 볼과 입가에",
+        "보습제를 아주 소량만",
+        "발라주세요."
+      ],
+      "title": [
+        "STEP 2.",
+        "건조한 곳만 보습"
+      ],
+      "bubble": "조금만요!",
+      "art": "photo",
+      "mood": "happy",
+      "move": "applyCream",
+      "gesture": "both",
+      "step": 0,
+      "prompt": "She taps a small amount of moisturizer onto her dry cheek with a fingertip at her office desk"
+    },
+    {
+      "type": "item",
+      "voice": "깨끗한 손끝으로 톡톡 눌러주면 됩니다. 화장 전체에 바르지 말고 건조한 부위만!",
+      "caps": [
+        "깨끗한 손끝으로 톡톡",
+        "눌러주면 됩니다.",
+        "화장 전체에 바르지",
+        "말고 건조한 부위만!"
+      ],
+      "title": [
+        "많이 바르지",
+        "말고 소량만"
+      ],
+      "bubble": "이만큼만!",
+      "art": "photo",
+      "mood": "normal",
+      "move": "patFace",
+      "gesture": "pointR",
+      "step": 0,
+      "prompt": "Close-up of her fingertip holding a tiny dab of cream, her face softly blurred behind"
+    },
+    {
+      "type": "item",
+      "voice": "셋째, 10초 정도 기다린 뒤 깨끗한 퍼프로 경계를 살짝 눌러주세요. 밀지 말고 가볍게 두드리는 게 포인트예요.",
+      "caps": [
+        "셋째, 10초 정도",
+        "기다린 뒤 깨끗한 퍼프로",
+        "경계를 살짝 눌러주세요.",
+        "밀지 말고 가볍게",
+        "두드리는 게 포인트예요."
+      ],
+      "title": [
+        "STEP 3.",
+        "문지르지 말고 톡톡"
+      ],
+      "bubble": "가볍게요!",
+      "art": "photo",
+      "mood": "happy",
+      "move": "checkWatch",
+      "gesture": "pointL",
+      "step": 0,
+      "prompt": "She lightly pats the edge of her makeup with a clean puff at her office desk"
+    },
+    {
+      "type": "outro",
+      "voice": "오후 수정 화장, 무조건 덧바르지 마세요! 유분은 정리하고 보습은 필요한 곳에만. 저장해 두고 사무실에서 활용하세요!",
+      "caps": [
+        "오후 수정 화장, 무조건",
+        "덧바르지 마세요!",
+        "유분은 정리하고 보습은",
+        "필요한 곳에만.",
+        "저장해 두고 사무실에서",
+        "활용하세요!"
+      ],
+      "title": [
+        "사무실 1분",
+        "보습 루틴 저장!"
+      ],
+      "bubble": "저장 꾹!",
+      "art": "save",
+      "mood": "shine",
+      "move": "present",
+      "gesture": "up",
+      "step": 0,
+      "prompt": "Her natural calm skin and a soft smile at her office desk"
+    },
+    {
+      "type": "subscribe",
+      "voice": "다음 피부 팁이 궁금하다면 구독을 눌러 노랑이를 키워주세요. 노랑이의 힘이 되어 주세요!",
+      "caps": [
+        "다음 피부 팁이 궁금하다면",
+        "구독을 눌러",
+        "노랑이를 키워주세요.",
+        "노랑이의 힘이 되어 주세요!"
+      ],
+      "title": [
+        "노랑이를",
+        "키워주세요"
+      ],
+      "bubble": "",
+      "art": "subscribe",
+      "mood": "shine",
+      "move": "love",
+      "gesture": "cheer",
+      "step": 0
+    }
+  ]
+}
