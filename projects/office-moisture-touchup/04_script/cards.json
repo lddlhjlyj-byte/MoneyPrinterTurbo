@@ -36,7 +36,8 @@
       "move": "worry",
       "gesture": "shy",
       "step": 0,
-      "prompt": "At her office desk she touches her cheek and checks her makeup for flaking in a small mirror, worried"
+      "prompt": "At her office desk she touches her cheek and checks her makeup for flaking in a small mirror, worried",
+      "image": "photo/office-moisture-touchup/01.jpg"
     },
     {
       "type": "item",
@@ -58,7 +59,8 @@
       "move": "shakeNo",
       "gesture": "shy",
       "step": 0,
-      "prompt": "She gently presses a clean tissue on her nose and forehead (T-zone) at her office desk"
+      "prompt": "She gently presses a clean tissue on her nose and forehead (T-zone) at her office desk",
+      "image": "photo/office-moisture-touchup/02.jpg"
     },
     {
       "type": "item",
@@ -78,7 +80,8 @@
       "move": "applyCream",
       "gesture": "both",
       "step": 0,
-      "prompt": "She taps a small amount of moisturizer onto her dry cheek with a fingertip at her office desk"
+      "prompt": "She taps a small amount of moisturizer onto her dry cheek with a fingertip at her office desk",
+      "image": "photo/office-moisture-touchup/03.jpg"
     },
     {
       "type": "item",
@@ -99,7 +102,8 @@
       "move": "patFace",
       "gesture": "pointR",
       "step": 0,
-      "prompt": "Close-up of her fingertip holding a tiny dab of cream, her face softly blurred behind"
+      "prompt": "Close-up of her fingertip holding a tiny dab of cream, her face softly blurred behind",
+      "image": "photo/office-moisture-touchup/04.jpg"
     },
     {
       "type": "item",
@@ -121,7 +125,8 @@
       "move": "checkWatch",
       "gesture": "pointL",
       "step": 0,
-      "prompt": "She lightly pats the edge of her makeup with a clean puff at her office desk"
+      "prompt": "She lightly pats the edge of her makeup with a clean puff at her office desk",
+      "image": "photo/office-moisture-touchup/05.jpg"
     },
     {
       "type": "outro",
@@ -144,7 +149,8 @@
       "move": "present",
       "gesture": "up",
       "step": 0,
-      "prompt": "Her natural calm skin and a soft smile at her office desk"
+      "prompt": "Her natural calm skin and a soft smile at her office desk",
+      "image": "photo/office-moisture-touchup/06.jpg"
     },
     {
       "type": "subscribe",
