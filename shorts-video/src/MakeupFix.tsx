@@ -285,6 +285,9 @@ const BG: Record<string, PName> = {
 
 const outline = (w: number): React.CSSProperties => ({ WebkitTextStroke: `${w}px ${INK}`, paintOrder: "stroke fill" });
 
+// 긴 제목은 화면 폭(약 1000px)에 맞게 글자를 줄인다(한글 1칸, 영문·숫자·공백 0.55칸)
+const fit = (text: string, base: number) => Math.min(base, Math.floor(1000 / text.split("").reduce((a, ch) => a + (/[가-힣]/.test(ch) ? 1 : 0.55), 0)));
+
 const Title: React.FC<{ s: MScene }> = ({ s }) => {
   const f = useCurrentFrame();
   // 첫 장면은 첫 프레임(썸네일처럼 보이는 화면)부터 제목이 보이게 한다
@@ -295,9 +298,9 @@ const Title: React.FC<{ s: MScene }> = ({ s }) => {
       {s.step ? (
         <div style={{ position: "absolute", left: 52, top: 30, width: 150, height: 150, borderRadius: 75, background: RED, border: "10px solid #fff", color: "#fff", fontSize: 104, display: "flex", alignItems: "center", justifyContent: "center" }}>{s.step}</div>
       ) : null}
-      <div style={{ fontSize: 124, color: "#fff", ...outline(22) }}>{s.title[0]}</div>
+      <div style={{ fontSize: fit(s.title[0], 124), color: "#fff", ...outline(22) }}>{s.title[0]}</div>
       <div style={{ display: "inline-block" }}>
-        <div style={{ fontSize: 156, color: YELLOW, ...outline(24) }}>{s.title[1]}</div>
+        <div style={{ fontSize: fit(s.title[1], 156), color: YELLOW, ...outline(24) }}>{s.title[1]}</div>
         <div style={{ height: 22, width: `${line}%`, margin: "0 auto", background: RED, borderRadius: 11, border: "5px solid #fff" }} />
       </div>
     </div>

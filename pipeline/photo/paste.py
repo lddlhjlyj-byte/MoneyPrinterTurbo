@@ -14,7 +14,7 @@ from make import ROOT, generate, project
 
 CAP_MAX = 17  # 자막 한 화면 글자 수
 SHOTS = 4     # '그림:'이 없는 대본에 만들 사진 수(지금까지 쓰던 4칸)
-TAG = re.compile(r"^(제목|해시태그|인물|화면제목|말풍선|그림|대사)\s*[:：]\s*(.*)$")
+TAG = re.compile(r"^(이름|제목|해시태그|인물|화면제목|말풍선|그림|대사)\s*[:：]\s*(.*)$")
 HEAD = re.compile(r"^[\[【(]\s*(장면|오프닝|훅|도입|본문|마무리|아웃트로|엔딩|결론)[^\]】)]*[\]】)]$")
 BARE_HEAD = re.compile(r"^(장면 ?\d+|(오프닝|훅|도입|본문|마무리|아웃트로|엔딩)\s*([/(].*초\)?)?)\s*[:：]?$")  # 괄호 없는 제목 줄
 STEP = [("첫째", 1), ("둘째", 2), ("셋째", 3), ("넷째", 4), ("첫 번째", 1), ("두 번째", 2), ("세 번째", 3)]
@@ -87,7 +87,7 @@ def parse(text):
         m = TAG.match(x)
         if m:
             key, val = m.group(1), m.group(2).strip()
-            if key in ("제목", "해시태그", "인물"):
+            if key in ("이름", "제목", "해시태그", "인물"):
                 meta[key] = val
                 continue
             if cur is None:
@@ -198,7 +198,8 @@ def run(path):
     if complete:
         notes.append("화면 제목·말풍선·그림 지시문: 붙여넣은 대본의 것을 사용")
     today = datetime.datetime.now(generate.KST)
-    name = (d or {}).get("name") or f"script-{today:%m%d-%H%M}"
+    name = meta.get("이름") if re.fullmatch(r"[a-z0-9][a-z0-9-]{2,49}", meta.get("이름", "")) else None
+    name = name or (d or {}).get("name") or f"script-{today:%m%d-%H%M}"
     while name in used:
         name = f"{name}-2"
     title = meta.get("제목") or d["title"]
@@ -211,6 +212,8 @@ def run(path):
         said = " ".join(caps)
         kind = "hook" if i == 0 else "outro" if i == n - 1 else "item"
         step = next((v for w, v in STEP if said.startswith(w)), 0)
+        if "STEP" in " ".join(s.get("title") or []):
+            step = 0  # 화면 제목에 이미 STEP 번호가 있으면 번호 배지는 쓰지 않는다
         caution = any(w in said for w in generate.CAUTION + ("마세요", "그만", "지저분", "문지르"))
         worry = kind == "hook" and ("?" in said or caution)
         mood = "shine" if kind == "outro" else "sad" if worry or caution else ("happy", "normal")[i % 2]
@@ -238,8 +241,8 @@ def run(path):
          "person": meta.get("인물") or clean(d["person"]), "scenes": out}
 
     warns = [f"금지어 '{w}' 있음" for w in make.banned() if w in everything]
-    warns += [f"{i + 1}번 장면 화면 제목·말풍선이 길어 화면에서 넘칠 수 있음" for i, x in enumerate(out)
-              if x["type"] != "subscribe" and (len(x["title"][0]) > 9 or len(x["title"][1]) > 8 or len(x["bubble"]) > 11)]
+    warns += [f"{i + 1}번 장면 화면 제목·말풍선이 길어 너무 길어 글자가 작아질 수 있음" for i, x in enumerate(out)
+              if x["type"] != "subscribe" and (len(x["title"][0]) > 12 or len(x["title"][1]) > 12 or len(x["bubble"]) > 11)]
     chars = sum(make.nospace(x["voice"]) for x in out)
     sec = round(chars / 6.5)
     if sec > 40:
