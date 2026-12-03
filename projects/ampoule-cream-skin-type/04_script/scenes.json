@@ -1,0 +1,108 @@
+{
+  "name": "ampoule-cream-skin-type",
+  "title": "앰플·크림, 수부지와 악건성은 이렇게 다르게!",
+  "scenes": [
+    {
+      "no": 1,
+      "type": "hook",
+      "n": null,
+      "screen": {
+        "title": [
+          "앰플과 크림, 피부 타입별로",
+          "다르게 바르세요!"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "worry",
+        "gesture": "shy",
+        "mood": "sad"
+      }
+    },
+    {
+      "no": 2,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "STEP 1. 수부지 –",
+          "가벼운 앰플 + 얇은 크림"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "applyCream",
+        "gesture": "shy",
+        "mood": "sad"
+      }
+    },
+    {
+      "no": 3,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "STEP 2. 악건성 –",
+          "보습 앰플 + 장벽 크림"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "present",
+        "gesture": "both",
+        "mood": "happy"
+      }
+    },
+    {
+      "no": 4,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "STEP 3. 제품은 충분히",
+          "흡수시킨 후 다음 단계!"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "checkWatch",
+        "gesture": "pointR",
+        "mood": "normal"
+      }
+    },
+    {
+      "no": 5,
+      "type": "outro",
+      "n": null,
+      "screen": {
+        "title": [
+          "수부지: 가벼운 앰플 + 얇은 크림",
+          "악건성: 보습 앰플 + 장벽 크림"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "present",
+        "gesture": "up",
+        "mood": "shine"
+      }
+    },
+    {
+      "no": 6,
+      "type": "subscribe",
+      "n": null,
+      "screen": {
+        "title": [
+          "노랑이를",
+          "키워주세요"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "love",
+        "gesture": "cheer",
+        "mood": "shine"
+      }
+    }
+  ]
+}
