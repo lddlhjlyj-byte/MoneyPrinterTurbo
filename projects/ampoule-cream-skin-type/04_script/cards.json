@@ -36,7 +36,8 @@
       "move": "worry",
       "gesture": "shy",
       "step": 0,
-      "prompt": "A woman in a white robe touches her cheek with a worried face, one side of her skin shiny and the other side dry and flaky, bathroom with a gold mirror"
+      "prompt": "A woman in a white robe touches her cheek with a worried face, one side of her skin shiny and the other side dry and flaky, bathroom with a gold mirror",
+      "image": "photo/ampoule-cream-skin-type/01.jpg"
     },
     {
       "type": "item",
@@ -63,7 +64,8 @@
       "move": "applyCream",
       "gesture": "shy",
       "step": 0,
-      "prompt": "A woman with an oily T-zone and dry cheeks drops a watery dropper ampoule on her cheek, then applies a small amount of light cream"
+      "prompt": "A woman with an oily T-zone and dry cheeks drops a watery dropper ampoule on her cheek, then applies a small amount of light cream",
+      "image": "photo/ampoule-cream-skin-type/02.jpg"
     },
     {
       "type": "item",
@@ -89,7 +91,8 @@
       "move": "present",
       "gesture": "both",
       "step": 0,
-      "prompt": "Close-up of dry flaky cheeks after cleansing, she applies a moisturizing ampoule, spreads cream over the whole face and adds a bit more on cheeks and around the mouth"
+      "prompt": "Close-up of dry flaky cheeks after cleansing, she applies a moisturizing ampoule, spreads cream over the whole face and adds a bit more on cheeks and around the mouth",
+      "image": "photo/ampoule-cream-skin-type/03.jpg"
     },
     {
       "type": "item",
@@ -115,7 +118,8 @@
       "move": "checkWatch",
       "gesture": "pointR",
       "step": 0,
-      "prompt": "She presses both hands gently on her cheeks with eyes closed while the ampoule absorbs, then finishes by softly pressing cream"
+      "prompt": "She presses both hands gently on her cheeks with eyes closed while the ampoule absorbs, then finishes by softly pressing cream",
+      "image": "photo/ampoule-cream-skin-type/04.jpg"
     },
     {
       "type": "outro",
@@ -139,7 +143,8 @@
       "move": "present",
       "gesture": "up",
       "step": 0,
-      "prompt": "A dropper ampoule bottle and a white cream jar side by side on a marble table with a green plant, for a left-right comparison"
+      "prompt": "A dropper ampoule bottle and a white cream jar side by side on a marble table with a green plant, for a left-right comparison",
+      "image": "photo/ampoule-cream-skin-type/05.jpg"
     },
     {
       "type": "subscribe",
