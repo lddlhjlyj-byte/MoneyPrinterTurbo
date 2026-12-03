@@ -618,3 +618,4 @@ print(r.stderr[-3000:])
 ### 2026-12-04 ampoule-cream-skin-type 예약 (사용자 "이대로예약")
 - 사실: 썸네일 `content/thumbnails/ampoule-cream-skin-type.png`(1080x1920, 검은 한도 폰트 "앰플과 크림, / 수부지 vs 악건성!", 사진은 사용자 1번 그림 크롭)을 새로 만듦. 첫 시도에서 "·" 글자가 폰트에 없어 비고, 얼굴이 잘려 글자·크롭을 고쳐 다시 만든 것을 눈으로 확인
 - queue 등록: status rendered, publishAt 2026-12-04T09:30:00Z(12-04 18:30 KST), synthetic true. 제목·설명문·해시태그 7개는 Claude 작성(설명문은 대본 내용만 요약, 금지어 검사 통과). 업로드는 upload-short 워크플로 실행 결과를 확인한 뒤 아래에 기록
+- 업로드 결과(Actions 실제 실행, 12-04 00:07 KST): 성공, videoId `OzduNb6w0Ho`, 비공개+예약 공개 2026-12-04T09:30:00Z(18:30 KST), queue status uploaded. 확인 전: 유튜브 스튜디오에서 예약·썸네일 적용·'변경·합성 콘텐츠' 표시가 실제로 반영됐는지(로그·queue 기준만 확인)
