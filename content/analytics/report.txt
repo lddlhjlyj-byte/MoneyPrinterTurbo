@@ -1,48 +1,75 @@
-조회 기간: 2026-11-09 ~ 2026-11-21 (분석 데이터는 1~3일 지연될 수 있음)
+조회 기간: 2026-11-09 ~ 2026-12-04 (분석 데이터는 1~3일 지연될 수 있음)
 
 ## 영상별 지표
-- jISNX7riT5A: 조회 1221, 시청분 78, 평균 시청 23초, 평균 시청 비율 34.85%, 좋아요 2, 댓글 2, 공유 4, 구독 증가 0
-- JZgajzo6ZF8: 조회 457, 시청분 29, 평균 시청 32초, 평균 시청 비율 65.91%, 좋아요 2, 댓글 0, 공유 0, 구독 증가 0
-- unGaL2IUR8A: 조회 286, 시청분 16, 평균 시청 25초, 평균 시청 비율 47.43%, 좋아요 2, 댓글 1, 공유 3, 구독 증가 0
-- 7oB0cfyvFrw: 조회 244, 시청분 16, 평균 시청 29초, 평균 시청 비율 49.33%, 좋아요 4, 댓글 0, 공유 0, 구독 증가 0
-- AEULRp8uPnI: 조회 172, 시청분 13, 평균 시청 32초, 평균 시청 비율 45.07%, 좋아요 3, 댓글 0, 공유 2, 구독 증가 0
+- jISNX7riT5A: 조회 1233, 시청분 81, 평균 시청 23초, 평균 시청 비율 35.29%, 좋아요 3, 댓글 3, 공유 4, 구독 증가 0
+- akVDrhXQGR8: 조회 930, 시청분 114, 평균 시청 27초, 평균 시청 비율 39.21%, 좋아요 3, 댓글 0, 공유 0, 구독 증가 0
+- LhRibenhSbs: 조회 901, 시청분 124, 평균 시청 68초, 평균 시청 비율 105.54999999999998%, 좋아요 4, 댓글 0, 공유 0, 구독 증가 1
+- JZgajzo6ZF8: 조회 463, 시청분 29, 평균 시청 32초, 평균 시청 비율 65.91%, 좋아요 3, 댓글 0, 공유 0, 구독 증가 0
+- wJvB92Jb-kU: 조회 347, 시청분 22, 평균 시청 18초, 평균 시청 비율 40.75%, 좋아요 5, 댓글 1, 공유 0, 구독 증가 0
+- _i0FV5zmtiI: 조회 303, 시청분 39, 평균 시청 50초, 평균 시청 비율 83.15%, 좋아요 3, 댓글 0, 공유 0, 구독 증가 0
+- unGaL2IUR8A: 조회 290, 시청분 16, 평균 시청 24초, 평균 시청 비율 46.43%, 좋아요 3, 댓글 1, 공유 3, 구독 증가 0
+- 7oB0cfyvFrw: 조회 250, 시청분 17, 평균 시청 25초, 평균 시청 비율 42.72%, 좋아요 5, 댓글 0, 공유 0, 구독 증가 0
+- AEULRp8uPnI: 조회 177, 시청분 14, 평균 시청 32초, 평균 시청 비율 45.07%, 좋아요 4, 댓글 0, 공유 2, 구독 증가 0
+- mMxQU2KCrMI: 조회 173, 시청분 12, 평균 시청 21초, 평균 시청 비율 39.95%, 좋아요 5, 댓글 0, 공유 0, 구독 증가 0
+- nmCLihc_6xA: 조회 165, 시청분 7, 평균 시청 18초, 평균 시청 비율 58.69%, 좋아요 3, 댓글 0, 공유 0, 구독 증가 0
+- CX75iO5wRLQ: 조회 158, 시청분 17, 평균 시청 45초, 평균 시청 비율 63.35999999999999%, 좋아요 3, 댓글 0, 공유 0, 구독 증가 0
+- HJXPWFfZeiw: 조회 143, 시청분 6, 평균 시청 18초, 평균 시청 비율 32.99%, 좋아요 6, 댓글 0, 공유 0, 구독 증가 0
+- dUxXIOGzmJs: 조회 123, 시청분 22, 평균 시청 69초, 평균 시청 비율 114.60999999999999%, 좋아요 5, 댓글 0, 공유 0, 구독 증가 0
 - 9qxiu-3ge6s: 조회 98, 시청분 7, 평균 시청 18초, 평균 시청 비율 30.599999999999998%, 좋아요 2, 댓글 0, 공유 0, 구독 증가 0
-- 1PUp1xMnbTU: 조회 81, 시청분 9, 평균 시청 21초, 평균 시청 비율 40.95%, 좋아요 3, 댓글 0, 공유 0, 구독 증가 0
-- j-MwtrSxUS0: 조회 28, 시청분 5, 평균 시청 28초, 평균 시청 비율 41.13%, 좋아요 2, 댓글 0, 공유 0, 구독 증가 0
+- 1PUp1xMnbTU: 조회 89, 시청분 9, 평균 시청 21초, 평균 시청 비율 41.16%, 좋아요 4, 댓글 0, 공유 0, 구독 증가 0
+- j-MwtrSxUS0: 조회 34, 시청분 6, 평균 시청 28초, 평균 시청 비율 40.74%, 좋아요 3, 댓글 0, 공유 0, 구독 증가 0
 - CNz0--a6D6g: 조회 2, 시청분 0, 평균 시청 0초, 평균 시청 비율 0%, 좋아요 0, 댓글 0, 공유 0, 구독 증가 0
 
 ## 시청 유지율 (영상 길이 대비 지점별, 1.0=100%)
-- jISNX7riT5A: 5% 1.03, 10% 0.76, 25% 0.49, 50% 0.30, 75% 0.17, 95% 0.05
+- jISNX7riT5A: 5% 1.02, 10% 0.77, 25% 0.49, 50% 0.30, 75% 0.18, 95% 0.06
+- akVDrhXQGR8: 5% 1.04, 10% 0.67, 25% 0.50, 50% 0.35, 75% 0.28, 95% 0.14
+- LhRibenhSbs: 5% 1.71, 10% 1.46, 25% 1.17, 50% 1.00, 75% 0.94, 95% 0.80
 - JZgajzo6ZF8: 5% 1.29, 10% 1.17, 25% 0.76, 50% 0.57, 75% 0.52, 95% 0.43
-- unGaL2IUR8A: 5% 1.13, 10% 1.03, 25% 0.63, 50% 0.43, 75% 0.27, 95% 0.17
-- 7oB0cfyvFrw: 5% 1.11, 10% 0.89, 25% 0.54, 50% 0.54, 75% 0.39, 95% 0.18
+- wJvB92Jb-kU: 5% 0.96, 10% 0.93, 25% 0.50, 50% 0.41, 75% 0.27, 95% 0.11
+- _i0FV5zmtiI: 5% 1.45, 10% 1.26, 25% 0.95, 50% 0.81, 75% 0.71, 95% 0.48
+- unGaL2IUR8A: 5% 1.13, 10% 1.03, 25% 0.61, 50% 0.42, 75% 0.26, 95% 0.16
+- 7oB0cfyvFrw: 5% 1.06, 10% 0.85, 25% 0.47, 50% 0.44, 75% 0.32, 95% 0.15
 - AEULRp8uPnI: 5% 1.05, 10% 0.86, 25% 0.57, 50% 0.48, 75% 0.24, 95% 0.14
+- mMxQU2KCrMI: 5% 0.92, 10% 0.85, 25% 0.46, 50% 0.38, 75% 0.31, 95% 0.19
+- nmCLihc_6xA: 5% 1.00, 10% 1.00, 25% 0.75, 50% 0.56, 75% 0.50, 95% 0.12
+- CX75iO5wRLQ: 5% 1.40, 10% 1.05, 25% 0.80, 50% 0.50, 75% 0.45, 95% 0.40
+- HJXPWFfZeiw: 5% 0.93, 10% 0.80, 25% 0.40, 50% 0.27, 75% 0.13, 95% 0.07
+- dUxXIOGzmJs: 5% 1.61, 10% 1.56, 25% 1.33, 50% 1.17, 75% 1.00, 95% 0.78
 - 9qxiu-3ge6s: 5% 1.05, 10% 0.84, 25% 0.32, 50% 0.21, 75% 0.16, 95% 0.05
-- 1PUp1xMnbTU: 5% 1.14, 10% 1.05, 25% 0.52, 50% 0.38, 75% 0.24, 95% 0.19
-- j-MwtrSxUS0: 5% 0.90, 10% 1.00, 25% 0.60, 50% 0.30, 75% 0.20, 95% 0.10
+- 1PUp1xMnbTU: 5% 1.14, 10% 1.05, 25% 0.50, 50% 0.36, 75% 0.23, 95% 0.18
+- j-MwtrSxUS0: 5% 0.92, 10% 1.00, 25% 0.58, 50% 0.33, 75% 0.17, 95% 0.08
 - CNz0--a6D6g: 데이터 없음
 
 ## 유입 경로 (채널 전체)
-- SHORTS: 조회 2330, 시청분 134
-- YT_SEARCH: 조회 119, 시청분 9
-- YT_CHANNEL: 조회 66, 시청분 18
-- YT_OTHER_PAGE: 조회 46, 시청분 6
-- SUBSCRIBER: 조회 11, 시청분 3
-- NOTIFICATION: 조회 9, 시청분 0
-- PLAYLIST: 조회 8, 시청분 2
-- NO_LINK_OTHER: 조회 2, 시청분 0
-- EXT_URL: 조회 2, 시청분 1
+- SHORTS: 조회 5366, 시청분 483
+- YT_SEARCH: 조회 417, 시청분 42
+- YT_CHANNEL: 조회 145, 시청분 26
+- YT_OTHER_PAGE: 조회 71, 시청분 12
+- NOTIFICATION: 조회 34, 시청분 5
+- SUBSCRIBER: 조회 18, 시청분 5
+- PLAYLIST: 조회 11, 시청분 3
+- EXT_URL: 조회 7, 시청분 3
+- NO_LINK_OTHER: 조회 3, 시청분 0
 
 ## 콘텐츠 유형별 (쇼츠 등)
-- shorts: 조회 2605
+- shorts: 조회 6073
 
 ## 영상별 유입 경로
-- jISNX7riT5A: SHORTS 1136, YT_SEARCH 50, YT_CHANNEL 18, YT_OTHER_PAGE 13, SUBSCRIBER 1, EXT_URL 1, PLAYLIST 1, NOTIFICATION 1, NO_LINK_OTHER 0
-- JZgajzo6ZF8: SHORTS 418, YT_SEARCH 18, YT_CHANNEL 7, SUBSCRIBER 5, YT_OTHER_PAGE 5, PLAYLIST 2, NOTIFICATION 2, NO_LINK_OTHER 0
-- unGaL2IUR8A: SHORTS 247, YT_SEARCH 19, YT_CHANNEL 15, PLAYLIST 3, YT_OTHER_PAGE 2, NO_LINK_OTHER 0
-- 7oB0cfyvFrw: SHORTS 232, YT_SEARCH 6, YT_OTHER_PAGE 3, SUBSCRIBER 2, YT_CHANNEL 1, NO_LINK_OTHER 0
-- AEULRp8uPnI: SHORTS 147, YT_SEARCH 7, YT_CHANNEL 6, YT_OTHER_PAGE 6, NOTIFICATION 4, SUBSCRIBER 1, PLAYLIST 1, NO_LINK_OTHER 0
+- jISNX7riT5A: SHORTS 1137, YT_SEARCH 52, YT_CHANNEL 23, YT_OTHER_PAGE 13, EXT_URL 4, NO_LINK_OTHER 1, SUBSCRIBER 1, PLAYLIST 1, NOTIFICATION 1
+- akVDrhXQGR8: SHORTS 852, YT_SEARCH 63, YT_OTHER_PAGE 11, SUBSCRIBER 2, YT_CHANNEL 2, NO_LINK_OTHER 0
+- LhRibenhSbs: SHORTS 825, YT_SEARCH 64, YT_CHANNEL 4, YT_OTHER_PAGE 4, NOTIFICATION 3, EXT_URL 1, NO_LINK_OTHER 0
+- JZgajzo6ZF8: SHORTS 418, YT_SEARCH 18, YT_CHANNEL 13, SUBSCRIBER 5, YT_OTHER_PAGE 5, PLAYLIST 2, NOTIFICATION 2, NO_LINK_OTHER 0
+- wJvB92Jb-kU: SHORTS 291, YT_SEARCH 46, YT_CHANNEL 5, NOTIFICATION 3, YT_OTHER_PAGE 1, PLAYLIST 1, NO_LINK_OTHER 0
+- _i0FV5zmtiI: SHORTS 260, YT_SEARCH 31, NOTIFICATION 5, YT_OTHER_PAGE 4, YT_CHANNEL 3, NO_LINK_OTHER 0
+- unGaL2IUR8A: SHORTS 247, YT_SEARCH 19, YT_CHANNEL 18, PLAYLIST 3, YT_OTHER_PAGE 2, EXT_URL 1, NO_LINK_OTHER 0
+- 7oB0cfyvFrw: SHORTS 223, YT_SEARCH 10, YT_CHANNEL 7, SUBSCRIBER 3, YT_OTHER_PAGE 3, NOTIFICATION 3, PLAYLIST 1, NO_LINK_OTHER 0
+- AEULRp8uPnI: SHORTS 147, YT_CHANNEL 11, YT_SEARCH 7, YT_OTHER_PAGE 6, NOTIFICATION 4, SUBSCRIBER 1, PLAYLIST 1, NO_LINK_OTHER 0
+- mMxQU2KCrMI: SHORTS 151, YT_SEARCH 12, YT_CHANNEL 6, NOTIFICATION 3, YT_OTHER_PAGE 1, NO_LINK_OTHER 0
+- nmCLihc_6xA: SHORTS 151, YT_SEARCH 6, YT_CHANNEL 5, PLAYLIST 1, NOTIFICATION 1, NO_LINK_OTHER 0, YT_OTHER_PAGE 0
+- CX75iO5wRLQ: SHORTS 135, YT_SEARCH 19, YT_CHANNEL 2, SUBSCRIBER 1, NOTIFICATION 1, NO_LINK_OTHER 0
+- HJXPWFfZeiw: SHORTS 122, YT_SEARCH 13, YT_CHANNEL 4, YT_OTHER_PAGE 2, NOTIFICATION 2, NO_LINK_OTHER 0
+- dUxXIOGzmJs: SHORTS 99, YT_SEARCH 17, YT_CHANNEL 5, NOTIFICATION 2, NO_LINK_OTHER 0
 - 9qxiu-3ge6s: SHORTS 81, YT_CHANNEL 7, YT_SEARCH 5, YT_OTHER_PAGE 3, SUBSCRIBER 1, PLAYLIST 1, NO_LINK_OTHER 0
-- 1PUp1xMnbTU: SHORTS 64, YT_SEARCH 8, YT_CHANNEL 5, YT_OTHER_PAGE 3, NOTIFICATION 1, NO_LINK_OTHER 0
-- j-MwtrSxUS0: SHORTS 15, YT_SEARCH 7, YT_CHANNEL 2, SUBSCRIBER 1, YT_OTHER_PAGE 1, EXT_URL 1, NOTIFICATION 1, NO_LINK_OTHER 0
+- 1PUp1xMnbTU: SHORTS 64, YT_CHANNEL 11, YT_SEARCH 10, YT_OTHER_PAGE 3, NOTIFICATION 1, NO_LINK_OTHER 0
+- j-MwtrSxUS0: SHORTS 16, YT_SEARCH 8, YT_CHANNEL 6, SUBSCRIBER 1, YT_OTHER_PAGE 1, EXT_URL 1, NOTIFICATION 1, NO_LINK_OTHER 0
 - CNz0--a6D6g: YT_CHANNEL 2
