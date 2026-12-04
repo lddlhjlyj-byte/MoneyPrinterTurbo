@@ -116,6 +116,9 @@ jobs:
           npm ci
           python3 scripts/tts_sync.py out/render.json
           npx remotion render PhotoShort out/photo.mp4 --props=out/render.json
+          # 유튜브 전용: 같은 음성·자막, 실사 AI 사진 없이 노랑이 만화 화면
+          python3 -c "import json;d=json.load(open('out/render.json',encoding='utf-8'));d['variant']='youtube';json.dump(d,open('out/render.youtube.json','w',encoding='utf-8'),ensure_ascii=False)"
+          npx remotion render PhotoShort out/youtube.mp4 --props=out/render.youtube.json
       - name: 검사·결과 보관
         if: env.STEP == 'video'
         run: |
@@ -131,10 +134,19 @@ jobs:
               subprocess.run(['ffmpeg','-v','error','-y','-ss',f"{t+s['seconds']*0.85:.3f}",'-i','shorts-video/out/photo.mp4','-frames:v','1','-vf','scale=360:-1',f"projects/{os.environ['NAME']}/08_verify/f_{i}.jpg"],check=True)
               t+=s['seconds']
           PY
+          python3 pipeline/verify_video.py shorts-video/out/youtube.mp4 shorts-video/out/render.youtube.json --report "$V/report.youtube.txt"
+          python3 - <<'PY'
+          import json,os,subprocess
+          d=json.load(open('shorts-video/out/render.json',encoding='utf-8'));t=0
+          for i,s in enumerate(d['scenes']):
+              subprocess.run(['ffmpeg','-v','error','-y','-ss',f"{t+s['seconds']*0.85:.3f}",'-i','shorts-video/out/youtube.mp4','-frames:v','1','-vf','scale=360:-1',f"projects/{os.environ['NAME']}/08_verify/y_{i}.jpg"],check=True)
+              t+=s['seconds']
+          PY
           cp shorts-video/out/photo.mp4 "content/videos/$NAME.mp4"
+          cp shorts-video/out/youtube.mp4 "content/videos/$NAME.youtube.mp4"
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add "content/videos/$NAME.mp4" "projects/$NAME"
+          git add "content/videos/$NAME.mp4" "content/videos/$NAME.youtube.mp4" "projects/$NAME"
           if [ -d "shorts-video/public/photo/$NAME" ]; then git add "shorts-video/public/photo/$NAME"; fi
           git commit -m "chore: $NAME 렌더링 결과 보관"
           git pull --rebase --autostash origin "$GITHUB_REF_NAME"

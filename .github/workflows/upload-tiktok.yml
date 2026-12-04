@@ -1,0 +1,31 @@
+# content/tiktok_queue.json에 pending 항목을 넣고 push하면 Buffer를 거쳐 틱톡에 예약한다
+name: upload-tiktok
+on:
+  push:
+    paths: [content/tiktok_queue.json]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: upload-tiktok
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 틱톡 예약
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python3 pipeline/auto/upload_tiktok.py
+      - name: 결과 커밋
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add content/tiktok_queue.json
+          git commit -m "chore: 틱톡 예약 결과" || exit 0
+          git pull --rebase origin main; git push

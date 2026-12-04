@@ -15,7 +15,8 @@ export type MScene = {
   // 자동 제작(PhotoShort)용: 장면 사진 경로(public 기준), 목록 장면의 줄
   image?: string; mark?: "ok" | "no"; rows?: { image: string; label: string }[];
 };
-export type MProps = { scenes: MScene[] };
+// variant: 'youtube' = 실사 AI 사진 없이 노랑이 애니메이션만(만화 화면). 없으면 틱톡용 사진 화면
+export type MProps = { scenes: MScene[]; variant?: "youtube" | "tiktok" };
 
 const INK = "#1B1416";
 const RED = "#E5322D";
@@ -278,6 +279,28 @@ const GenericArt: React.FC<{ s: MScene; c: number[]; dur: number; n: number }> =
   );
 };
 
+/* ───────── 유튜브용: 사진 없이 큰 노랑이가 연기하는 만화 화면 ───────── */
+const TOONS = [["#FFF3B0", "#FFD84D"], ["#DDF3FF", "#9AD4F5"], ["#FFE3EC", "#FFB3C9"], ["#E4F8DF", "#AEE59F"]];
+const ToonArt: React.FC<{ s: MScene; c: number[]; dur: number; start: number; n: number }> = ({ s, c, dur, start, n }) => {
+  const f = useCurrentFrame();
+  const raw = (ff: number, D: number) => (isMotion(s.move) ? MOTIONS[s.move].fn(ff, D) : MOVES[s.move](ff, D));
+  const p = naturalize(raw)(f, dur);
+  const common = { gesture: s.gesture, offset: start, mood: s.mood, pose: { ...p, x: p.x * 0.3, y: p.y * 0.35, sink: 0 } };
+  const pop = spring({ frame: f - 6, fps: 30, config: { damping: 11 } });
+  const [a, b] = TOONS[n % TOONS.length];
+  return (
+    <div style={{ position: "relative", width: BOX_W, height: BOX_H, overflow: "hidden", background: `linear-gradient(${a}, ${b})` }}>
+      <div style={{ position: "absolute", left: 260, top: 230, width: 560, height: 597, scale: 1.02, transformOrigin: "50% 100%" }}>
+        {s.audio ? <CharacterTalking src={s.audio} {...common} /> : <CharacterSynthetic totalFrames={dur} {...common} />}
+      </div>
+      <div style={{ position: "absolute", left: 50, top: 50, scale: pop, transformOrigin: "0 50%", background: "#fff", border: `7px solid ${INK}`, borderRadius: 50, padding: "20px 42px", fontFamily: FONT_CAP, fontSize: 64, color: INK }}>{s.bubble}</div>
+      <svg width={BOX_W} height={BOX_H} style={{ position: "absolute", inset: 0 }}>
+        {s.mark ? <Mark x={930} y={200} ok={s.mark === "ok"} at={c[1] ?? 12} s={0.85} /> : null}
+      </svg>
+    </div>
+  );
+};
+
 // 흐린 배경에 쓸 사진
 const BG: Record<string, PName> = {
   hook: "worry", stack: "cushion", tissue: "tissue", rub: "worry", cream: "cream", cushion: "cushion", layers: "cushion", summary: "tissue", save: "cushion",
@@ -327,7 +350,8 @@ const Mascot: React.FC<{ s: MScene; start: number; dur: number }> = ({ s, start,
   );
 };
 
-export const MakeupFix: React.FC<MProps> = ({ scenes }) => {
+export const MakeupFix: React.FC<MProps> = ({ scenes, variant }) => {
+  const toon = variant === "youtube";
   const total = scenes.reduce((a, s) => a + Math.round(secs(s) * 30), 0);
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -348,11 +372,12 @@ export const MakeupFix: React.FC<MProps> = ({ scenes }) => {
         return (
           <Sequence key={i} from={start} durationInFrames={dur} layout="none">
             <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#222" }}>
-              {bgSrc ? <Img src={staticFile(bgSrc)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(34px) brightness(0.62)", scale: 1.15 }} /> : null}
+              {toon ? <AbsoluteFill style={{ background: "linear-gradient(#3A3350, #1B1416)" }} /> : bgSrc ? <Img src={staticFile(bgSrc)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(34px) brightness(0.62)", scale: 1.15 }} /> : null}
             </AbsoluteFill>
             <BeatPunch beats={beats}>
               <div style={{ position: "absolute", top: 488, left: 0, width: BOX_W, height: BOX_H, borderTop: "8px solid #fff", borderBottom: "8px solid #fff" }}>
                 {isSub ? <SubscribeArt c={c} dur={dur} start={start} mood={s.mood} move={s.move} gesture={s.gesture} audio={s.audio} />
+                  : toon ? <ToonArt s={s} c={c} dur={dur} start={start} n={i} />
                   : s.image || s.rows ? <GenericArt s={s} c={c} dur={dur} n={i} />
                   : <Art kind={s.art} c={c} dur={dur} />}
               </div>
@@ -363,13 +388,13 @@ export const MakeupFix: React.FC<MProps> = ({ scenes }) => {
               <div style={{ position: "absolute", top: 1600, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
                 <div style={{ background: "#fff", border: `7px solid ${INK}`, borderRadius: 60, padding: "16px 54px", fontFamily: FONT_HEAD, fontSize: 70, color: INK }}>노랑이 스킨랩</div>
               </div>
-            ) : <Mascot s={s} start={start} dur={dur} />}
+            ) : toon ? null : <Mascot s={s} start={start} dur={dur} />}
             <BeatSfx beats={beats} />
             {s.audio ? <Audio src={staticFile(s.audio)} /> : null}
           </Sequence>
         );
       })}
-      <AiLabel />
+      {toon ? null : <AiLabel />}
       <div style={{ position: "absolute", top: 36, left: 50, right: 50, height: 16, borderRadius: 8, background: "rgba(255,255,255,0.5)" }}>
         <div style={{ height: "100%", width: `${(frame / total) * 100}%`, borderRadius: 8, background: "#fff" }} />
       </div>

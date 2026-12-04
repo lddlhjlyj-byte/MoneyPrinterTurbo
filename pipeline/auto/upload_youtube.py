@@ -34,6 +34,9 @@ def main(name):
         return 0
     video = ROOT / f"content/videos/{name}.mp4"
     thumb = ROOT / f"content/thumbnails/{name}.png"
+    toon = ROOT / f"content/videos/{name}.youtube.mp4"
+    if toon.exists():  # 유튜브 전용 만화판(실사 AI 사진 없음). 사진 썸네일은 쓰지 않는다
+        video, thumb = toon, ROOT / f"content/thumbnails/{name}.youtube.png"
     if not video.exists():
         e["status"], e["error"] = "generated", "영상 파일 없음"
         QP.write_text(json.dumps(q, ensure_ascii=False, indent=1), "utf-8")
@@ -49,7 +52,7 @@ def main(name):
         meta = {"snippet": {"title": e["title"], "description": e["description"], "tags": e["tags"], "categoryId": "26", "defaultLanguage": "ko"},
                 "status": {"privacyStatus": "private", "publishAt": pa, "selfDeclaredMadeForKids": False}}
         cards = ROOT / f"projects/{name}/04_script/cards.json"
-        if e.get("synthetic") or (cards.exists() and json.loads(cards.read_text("utf-8")).get("synthetic")):
+        if video != toon and (e.get("synthetic") or (cards.exists() and json.loads(cards.read_text("utf-8")).get("synthetic"))):
             meta["status"]["containsSyntheticMedia"] = True  # AI 사진 영상: '변경·합성 콘텐츠' 표시
         data = video.read_bytes()
         init = urllib.request.Request(
