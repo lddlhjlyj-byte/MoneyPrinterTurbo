@@ -619,3 +619,12 @@ print(r.stderr[-3000:])
 - 사실: 썸네일 `content/thumbnails/ampoule-cream-skin-type.png`(1080x1920, 검은 한도 폰트 "앰플과 크림, / 수부지 vs 악건성!", 사진은 사용자 1번 그림 크롭)을 새로 만듦. 첫 시도에서 "·" 글자가 폰트에 없어 비고, 얼굴이 잘려 글자·크롭을 고쳐 다시 만든 것을 눈으로 확인
 - queue 등록: status rendered, publishAt 2026-12-04T09:30:00Z(12-04 18:30 KST), synthetic true. 제목·설명문·해시태그 7개는 Claude 작성(설명문은 대본 내용만 요약, 금지어 검사 통과). 업로드는 upload-short 워크플로 실행 결과를 확인한 뒤 아래에 기록
 - 업로드 결과(Actions 실제 실행, 12-04 00:07 KST): 성공, videoId `OzduNb6w0Ho`, 비공개+예약 공개 2026-12-04T09:30:00Z(18:30 KST), queue status uploaded. 확인 전: 유튜브 스튜디오에서 예약·썸네일 적용·'변경·합성 콘텐츠' 표시가 실제로 반영됐는지(로그·queue 기준만 확인)
+
+### 2026-12-04 조회수 급감 조사 (사용자 "알고리즘에서 배제된 것 아니냐", "합성 표시가 주원인 같다")
+- 방법: `analytics.yml`을 실제 실행(REST로 호출, 12-04 12:13·12:15)하고, `fetch_analytics.py`에 일별 조회수(채널·쇼츠 피드·queue 영상별)를 추가함. 결과는 `content/analytics/report.txt`·`latest.json`
+- 확인된 사실: 분석 API 데이터는 2026-12-01까지만 있음(1~3일 지연). 12-02 이후(사무실 영상 jICugFgH_d4, 앰플 영상)는 아직 API로 볼 수 없음(사용자가 스튜디오에서 본 값: 게시 38시간 16회)
+- 영상별 공개 첫 이틀 조회(API): 11-20 cleansing-oil 878, 11-21 night-moisture 920, 11-22 winter-redness 147, 11-23 blackhead 292, 11-24 heater-mist 124, 11-25 skincare-30sec 111, 11-26 toner-pad-bad 161, 11-27 toner-pad-3steps 333, 11-28 winter-skin-4-numbers 163
+- 확인된 사실: 11-29 공개 office-heater-direction-v2(euCP07XuV9s), 11-30 공개 vaseline-cheek-care-v2(8R6bZE4-A2o)·vaseline-face-check(BFwKTyVryss)는 12-01까지 일별 조회 0(원본 GfCqjFuuT7c·wbIlRBSi6qc도 0). 이 영상들은 합성 표시를 켜지 않았음(표시는 12-02 사무실 영상부터)
+- 결론(확인된 범위): 합성 표시가 조회수 급감의 시작 원인이라는 증거 없음(감소가 표시 이전에 시작). 표시를 켠 영상의 효과는 12-02 이후 데이터가 API에 반영돼야 판단 가능. 알고리즘 배제 여부는 확인 못 함(스튜디오 제한사항 표시 확인 필요, 미확인)
+- 원인 후보(추정, 미확인): 11-27~11-30 사이 같은 주제를 삭제 후 재업로드한 영상(교체본)을 연달아 올린 것 — 증명되지 않음. 11-29 이전 영상들도 첫 이틀 조회가 11-23 이후 줄어드는 경향
+- 유튜브 고객센터(확인): 화면 문구는 공개 방법으로 인정한다는 언급 없음, AI 사용 공개 설정이 공식 방법. 공개 자체는 시청자층·수익 창출 자격에 영향 없다고 명시. 계속 미공개 시 라벨 직접 적용·삭제·파트너 프로그램 정지 가능. 실제 사람처럼 보이는 AI 사진은 표시 유지
