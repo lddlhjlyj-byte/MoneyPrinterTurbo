@@ -192,17 +192,38 @@ const SFX = {
   ding: { file: "sfx/ding.wav", volume: 0.2, frames: 26 },
 } as const;
 
+/**
+ * 내용 맞춤 효과음(Kenney Interface Sounds, CC0 — public/sfx/LICENSE-Kenney-CC0.txt).
+ * 비트 글자에 키워드가 있으면 그 비트의 틱 대신 아래 소리를 낸다(위에서부터 먼저 맞는 것 하나).
+ */
+const KSFX: { re: RegExp; file: string; volume: number; frames: number }[] = [
+  { re: /하지 ?마|금지|피하|절대|주의|안 ?돼|위험|독/, file: "sfx/k_warn.wav", volume: 0.2, frames: 8 },
+  { re: /\?|왜|일까|맞나/, file: "sfx/k_ask.wav", volume: 0.18, frames: 16 },
+  { re: /저장|구독|팔로우|눌러/, file: "sfx/k_save.wav", volume: 0.22, frames: 6 },
+  { re: /방울|떨어|한 ?번 ?더|듬뿍/, file: "sfx/k_drop.wav", volume: 0.2, frames: 8 },
+  { re: /바르|발라|문지|펴|두드|흡수/, file: "sfx/k_rub.wav", volume: 0.18, frames: 8 },
+  { re: /촉촉|윤기|반짝|광|매끈|쫀쫀/, file: "sfx/k_shine.wav", volume: 0.18, frames: 10 },
+];
+const kSfx = (t: string) => KSFX.find((k) => k.re.test(t));
+
 /** 효과음: 장면 시작 휘익, 비트마다 틱, 숫자가 나오는 비트는 딩 */
 export const BeatSfx: React.FC<{ beats: Beat[] }> = ({ beats }) => (
   <>
     <Sequence from={0} durationInFrames={SFX.whoosh.frames} layout="none">
       <Audio src={staticFile(SFX.whoosh.file)} volume={SFX.whoosh.volume} />
     </Sequence>
-    {beats.slice(1).map((b, i) => (
-      <Sequence key={`t${i}`} from={b.from} durationInFrames={SFX.tick.frames} layout="none">
-        <Audio src={staticFile(SFX.tick.file)} volume={SFX.tick.volume} />
-      </Sequence>
-    ))}
+    {beats.slice(1).map((b, i) => {
+      const k = kSfx(b.text);
+      return k ? (
+        <Sequence key={`t${i}`} from={b.from} durationInFrames={k.frames} layout="none">
+          <Audio src={staticFile(k.file)} volume={k.volume} />
+        </Sequence>
+      ) : (
+        <Sequence key={`t${i}`} from={b.from} durationInFrames={SFX.tick.frames} layout="none">
+          <Audio src={staticFile(SFX.tick.file)} volume={SFX.tick.volume} />
+        </Sequence>
+      );
+    })}
     {beats.map((b, i) =>
       /\d/.test(b.text) ? (
         <Sequence key={`d${i}`} from={b.from + 3} durationInFrames={SFX.ding.frames} layout="none">
