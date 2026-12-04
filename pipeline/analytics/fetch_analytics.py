@@ -134,6 +134,21 @@ def main():
         r = raw["retention"][v]
         retention[v] = retention_at(rows(r["data"])) if r.get("ok") else {}
 
+    # 일별 조회수: 채널 전체와, queue에 업로드된 영상별(언제부터 노출이 줄었는지 보기 위함)
+    raw["daily_channel"] = safe("daily_channel", lambda: report(
+        token, dimensions="day", metrics="views,estimatedMinutesWatched", sort="day"))
+    raw["daily_shorts"] = safe("daily_shorts", lambda: report(
+        token, dimensions="day", metrics="views", filters="insightTrafficSourceType==SHORTS", sort="day"))
+    qpath = ROOT / "content/queue.json"
+    qitems = [e for e in json.loads(qpath.read_text("utf-8")) if e.get("videoId")] if qpath.exists() else []
+    raw["daily_video"], raw["queue_meta"] = {}, {}
+    for e in qitems:
+        v = e["videoId"]
+        raw["queue_meta"][v] = {"name": e.get("name"), "publishAt": e.get("publishAt"), "synthetic": bool(e.get("synthetic")),
+                                "status": e.get("status")}
+        raw["daily_video"][v] = safe(f"daily {v}", lambda v=v: report(
+            token, dimensions="day", metrics="views,estimatedMinutesWatched", filters=f"video=={v}", sort="day"))
+
     res = {"period": [START, END], "raw": raw, "retention": retention}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "latest.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf-8")
@@ -143,6 +158,24 @@ def main():
     for v, r in raw["traffic_video"].items():
         extra.append(f"- {v}: " + (", ".join(f"{x.get('insightTrafficSourceType')} {x.get('views')}" for x in rows(r["data"])) if r.get("ok") else "조회 실패"))
     text += "\n".join(extra) + "\n"
+    extra2 = ["", "## 일별 조회수 (채널 전체 / 쇼츠 피드 유입)"]
+    dc, ds = raw["daily_channel"], raw["daily_shorts"]
+    sh = {r["day"]: r["views"] for r in rows(ds["data"])} if ds.get("ok") else {}
+    if dc.get("ok"):
+        for r in rows(dc["data"]):
+            extra2.append(f"- {r['day']}: 전체 {r['views']}, 쇼츠피드 {sh.get(r['day'], 0)}")
+    else:
+        extra2.append(f"(조회 실패) {dc.get('error')}")
+    extra2 += ["", "## queue 업로드 영상별 일별 조회 (예약 공개 시각·합성표시 포함)"]
+    for v, r in raw["daily_video"].items():
+        m = raw["queue_meta"][v]
+        head = f"- {v} {m['name']} 공개 {m['publishAt']} 합성표시 {m['synthetic']}: "
+        if r.get("ok"):
+            rr = rows(r["data"])
+            extra2.append(head + (", ".join(f"{x['day'][5:]}={x['views']}" for x in rr) if rr else "데이터 없음"))
+        else:
+            extra2.append(head + "조회 실패 " + str(r.get("error"))[:160])
+    text += "\n".join(extra2) + "\n"
     (OUT / "report.txt").write_text(text, "utf-8")
     print(text)
     return 0
