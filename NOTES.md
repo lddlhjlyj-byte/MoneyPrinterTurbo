@@ -636,3 +636,10 @@ print(r.stderr[-3000:])
 - 효과음 확장(12-04 17:5x, 사용자 "상업용으로 쓸 수 있는 것들이야"): 조사 결과 — Kenney Interface Sounds는 GitHub 페이지에 CC0 1.0 명시·저장소 LICENSE.txt 확인(상업 가능은 CC0 문구 기준, 유튜브 수익화 사례는 미확인). Remotion @remotion/sfx는 파일이 remotion.media 주소(샌드박스 403)이고 개별 소리 라이선스가 따로라 보류, Pixabay는 다운로드 불가·전체 약관 미확인으로 보류, ElevenLabs 무료 플랜은 상업 불가라 제외
 - 적용: Kenney 8개를 `shorts-video/public/sfx/k_*.wav`로 복사(+`LICENSE-Kenney-CC0.txt`). `Beats.tsx`의 `KSFX` 표가 비트 글자 키워드(금지/질문/저장/한 번 더/바르기/촉촉)에 맞는 소리를 틱 대신 낸다. 기존 휘익·틱·딩 3개는 코드 합성(`scripts/make_sfx.py`)이라 저작권 없음. 옛 `projects/*/08_verify/license.md`의 "효과음 출처 미확인"은 이 사실로 정정 대상
 - 미확인: 렌더링·소리 크기(대사 묻힘)·실제 청감 — 렌더링하지 않았음(사용자 요청 전). tsc는 기존 미사용 변수 FONT 경고 1건 외 새 오류 없음 확인
+
+### 2026-12-05 유튜브/틱톡 분리 렌더링 + 틱톡 자동화 (사용자 지시)
+- 구현: `MakeupFix.tsx`에 `variant: youtube`(사진 대신 노랑이 만화 화면, 'AI 이미지' 표시 없음), `photo-short.yml`이 2개 렌더링, `upload_youtube.py`는 `.youtube.mp4` 우선(합성 표시 끔, 사진 썸네일 미사용), `upload_tiktok.py`+`upload-tiktok.yml`+`content/tiktok_queue.json`
+- 확인됨(Actions 실제 실행): ampoule-cream-skin-type 2개 렌더링 성공, 유튜브판 55.4초·-17.8dB·verify 통과, 장면 사진 6장 확인(글자 깨짐 없음, 사진 없음). 이미 유튜브에 예약된 OzduNb6w0Ho는 건드리지 않음
+- 확인됨: Buffer 커넥터로 틱톡 초안 생성 성공(postId 6b135064440ea3142941d6d9, isAiGenerated true, 발행 안 함). Buffer 틱톡 게시 이력 sent 14건(조회 시점)
+- 미확인: `upload_tiktok.py`의 실제 API 전송(BUFFER_API_KEY 없음, dry·입력 생성만), 무료 플랜 API 키 발급, 초안의 실제 틱톡 발행, 유튜브판 업로드, 음성 청취
+- 조사: 유튜브 고객센터(answer/14328491)는 애니메이션·비현실 콘텐츠는 공개 의무 없음, 공개만으로 시청자층 제한 없다고 명시. 일반 AI 음성의 공개 의무는 해당 페이지에 명시 없음(미확인). 틱톡 한국 크리에이터 리워드(제3자 글 socialcrawl): 팔로워 1만·30일 조회 10만·1분 이상(공식 확인 못 함)
