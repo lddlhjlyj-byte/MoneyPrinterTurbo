@@ -1,0 +1,47 @@
+name: retinal-voice
+# 레티놀 vs 레티날 2부작: SunHi 음성 + 렌더링. 업로드·예약은 하지 않는다.
+on:
+  workflow_dispatch:
+  push:
+    branches: [shorts/retinol-retinal]
+    paths: [.github/workflows/retinal-voice.yml, shorts-video/src/retinal*.json, shorts-video/src/Retinal.tsx]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 음성·렌더링
+        working-directory: shorts-video
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            mkdir -p "$HOME/ffbin"
+            curl -fsSL --retry 3 --max-time 240 -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz
+            tar -xJf /tmp/ff.tar.xz -C "$HOME/ffbin" --strip-components=2 --wildcards '*/bin/ffmpeg' '*/bin/ffprobe'
+            export PATH="$HOME/ffbin:$PATH"
+          fi
+          pip install -q "edge-tts==7.2.3"
+          npm ci
+          mkdir -p ../content/videos
+          for n in 1 2; do
+            python3 scripts/tts_sync.py src/retinal$n.json
+            npx remotion render Retinal ../content/videos/retinol-retinal-$n.mp4 --props=src/retinal$n.json
+            ffprobe -v error -show_entries format=duration -of csv=p=0 ../content/videos/retinol-retinal-$n.mp4
+            ffmpeg -i ../content/videos/retinol-retinal-$n.mp4 -af volumedetect -vn -f null - 2>&1 | grep mean_volume
+          done
+      - name: 결과 보관
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add content/videos/retinol-retinal-*.mp4
+          git commit -m "chore: retinol-retinal 렌더링 결과 보관"
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
