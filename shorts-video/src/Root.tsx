@@ -1,5 +1,7 @@
 import { Composition, Still } from "remotion";
 import { Banner, Profile, Thumbnail } from "./Assets";
+import { Retinal, calcRetinal } from "./Retinal";
+import retinal1 from "./retinal1.json";
 import script from "./script.json";
 import cards from "./cards.json";
 import makeup from "./makeup.json";
@@ -12,6 +14,7 @@ import { calculateShortsMetadata, FPS, Shorts } from "./Shorts";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="Retinal" component={Retinal} durationInFrames={90} fps={30} width={1080} height={1920} defaultProps={retinal1 as never} calculateMetadata={calcRetinal} />
       <Composition
         id="Shorts"
         component={Shorts}
