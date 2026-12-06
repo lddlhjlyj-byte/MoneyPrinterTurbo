@@ -1,6 +1,6 @@
-// 레티놀 vs 레티날 2부작. 실사·사람 사진 없이 노랑이와 일러스트만 쓴다.
+// 레티놀 vs 레티날 2부작. 실사·AI 그림 없이 노랑이와 코드로 그린 일러스트만 쓴다.
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
 import { Beat, BeatCaptions, BeatPunch, BeatSfx } from "./Beats";
 import { CharacterSynthetic, CharacterTalking, Gesture, Mood } from "./Character";
 import { MOVES, MoveName, naturalize } from "./choreo";
@@ -38,63 +38,68 @@ const Mascot: React.FC<{ s: RScene; start: number; dur: number; box: React.CSSPr
   const common = { gesture: s.gesture, offset: start, mood: s.mood, pose: { ...p, x: p.x * 0.2, y: p.y * 0.25, sink: 0 } };
   return <div style={{ position: "absolute", width: 560, height: 597, transformOrigin: "50% 100%", ...box }}>{s.audio ? <CharacterTalking src={s.audio} {...common} /> : <CharacterSynthetic totalFrames={dur} {...common} />}</div>;
 };
-const Pic: React.FC<{ n: string; dur: number }> = ({ n, dur }) => {
-  const f = useCurrentFrame();
-  return <Img src={staticFile(`retinal/${n}.jpg`)} style={{ width: W, height: H, objectFit: "cover", scale: interpolate(f, [0, dur], [1, 1.07]) }} />;
-};
+const Big: React.FC<{ at: number; top: number; t: string; size?: number; color?: string; left?: number; w?: number }> = ({ at, top, t, size = 200, color = "#E5322D", left = 0, w = W }) => (
+  <Pop at={at} style={{ left, top, width: w, textAlign: "center" }}><div style={{ fontFamily: FONT_HEAD, fontSize: size, lineHeight: 1.1, color, WebkitTextStroke: "14px #fff", paintOrder: "stroke fill" }}>{t}</div></Pop>
+);
+const Card: React.FC<{ at: number; left: number; top: number; w: number; num: string; label: string; bg?: string }> = ({ at, left, top, w, num, label, bg = "#fff" }) => (
+  <Pop at={at} style={{ left, top, width: w }}>
+    <div style={{ background: bg, border: `7px solid ${INK}`, borderRadius: 40, padding: "14px 0 18px", textAlign: "center", color: INK }}>
+      <div style={{ fontFamily: FONT_HEAD, fontSize: 112, lineHeight: 1.1 }}>{num}</div>
+      <div style={{ fontFamily: FONT_CAP, fontSize: 44 }}>{label}</div>
+    </div>
+  </Pop>
+);
+const Source: React.FC<{ t: string }> = ({ t }) => <div style={{ position: "absolute", left: 0, bottom: 0, width: W, padding: "6px 0", background: "#fff", textAlign: "center", fontFamily: FONT_CAP, fontSize: 32, color: INK, zIndex: 5 }}>{t}</div>;
 
 const Art: React.FC<{ s: RScene; c: number[]; start: number; dur: number }> = ({ s, c, start, dur }) => {
   const at = (i: number) => c[Math.min(i, c.length - 1)];
-  const mid = (r: number) => Math.round(dur * r);
   const bg = (a: string, b: string) => ({ width: W, height: H, position: "relative" as const, overflow: "hidden", background: `linear-gradient(${a}, ${b})` });
-  if (s.art === "bottles") return (
-    <div style={bg("#FFF6C9", "#FFD84D")}>
-      <Mascot s={s} start={start} dur={dur} box={{ left: 260, top: 260 }} />
-      <Pop at={4} style={{ left: 40, top: 380 }}><Bottle t="레티놀" c="#FFC85C" /></Pop>
-      <Pop at={at(1)} style={{ left: 790, top: 380 }}><Bottle t="레티날" c="#FF9F6B" /></Pop>
-      <Pop at={12} style={{ left: 470, top: 20 }}><div style={{ fontFamily: FONT_HEAD, fontSize: 230, color: "#E5322D", WebkitTextStroke: "8px #fff" }}>?</div></Pop>
-    </div>
-  );
-  if (s.art === "steps") return (
-    <div style={bg("#EAF4FF", "#FFEFF4")}>
-      <Pop at={0} style={{ left: 40, top: 40 }}><Chip t="레티놀" bg="#FFC85C" w={290} size={58} /></Pop>
-      <Pop at={mid(0.16)} style={{ left: 40, top: 250 }}><Chip t="레티날" bg="#FF9F6B" w={290} size={58} /></Pop>
-      <Pop at={mid(0.32)} style={{ left: 40, top: 460 }}><Chip t="레티노산" bg="#FFE14D" w={290} size={58} /></Pop>
-      <Pop at={mid(0.16)} style={{ left: 145, top: 163 }}><div style={{ fontFamily: FONT_HEAD, fontSize: 64 }}>↓</div></Pop>
-      <Pop at={mid(0.32)} style={{ left: 145, top: 373 }}><div style={{ fontFamily: FONT_HEAD, fontSize: 64 }}>↓</div></Pop>
-      <Pop at={mid(0.52)} style={{ left: 400, top: 90 }}><Chip t="레티놀 2단계" bg="#fff" w={620} /></Pop>
-      <Pop at={mid(0.68)} style={{ left: 400, top: 280 }}><Chip t="레티날 1단계" bg="#fff" w={620} /></Pop>
-      <Mascot s={s} start={start} dur={dur} box={{ left: 420, top: 340, scale: 0.78 }} />
-    </div>
-  );
-  if (s.art === "next") return (
-    <div style={bg("#E4F8DF", "#AEE59F")}>
-      <Mascot s={s} start={start} dur={dur} box={{ left: 260, top: 270 }} />
-      <Pop at={4} style={{ left: 40, top: 420 }}><Bottle t="레티놀" c="#FFC85C" /></Pop>
-      <Pop at={8} style={{ left: 790, top: 420 }}><Bottle t="레티날" c="#FF9F6B" /></Pop>
-      <Pop at={at(1)} style={{ left: 200, top: 60 }}><Chip t={s.bubble} bg="#fff" w={660} /></Pop>
-    </div>
-  );
-  if (s.art === "table") return (
-    <div style={bg("#FFF3F8", "#E9ECFF")}>
-      {[["", "레티놀", "레티날"], ["전환", "2단계", "1단계"], ["효능", "제품·농도 따라 차이", ""], ["자극", "피부 상태 따라 차이", ""]].map((r, i) => (
-        <Pop key={i} at={i < 2 ? i * 8 : at(i - 1)} style={{ left: 40, top: 30 + i * 135, display: "flex", gap: 14 }}>
-          <Chip t={r[0] || "구분"} bg="#fff" w={200} size={50} />
-          {r[2] ? <><Chip t={r[1]} bg={i ? "#fff" : "#FFC85C"} w={372} size={54} /><Chip t={r[2]} bg={i ? "#fff" : "#FF9F6B"} w={372} size={54} /></> : <Chip t={r[1]} bg="#FFE14D" w={772} size={54} />}
-        </Pop>
-      ))}
-      <Mascot s={s} start={start} dur={dur} box={{ left: 260, top: 300, scale: 0.55 }} />
-    </div>
-  );
-  // skin: 효능과 자극
-  return (
-    <div style={bg("#fff", "#fff")}>
-      <Pic n="skin" dur={dur} />
-      <Pop at={at(1)} style={{ left: 40, top: 30 }}><Chip t="레티놀: 입문용" bg="#FFC85C" w={480} size={54} /></Pop>
-      <Pop at={at(2)} style={{ left: 560, top: 30 }}><Chip t="레티날: 1단계" bg="#FF9F6B" w={480} size={54} /></Pop>
-      <Mascot s={s} start={start} dur={dur} box={{ left: 540, top: 280, scale: 0.65 }} />
-    </div>
-  );
+  const m = (left: number, top: number, scale: number) => <Mascot s={s} start={start} dur={dur} box={{ left, top, scale }} />;
+  const bottles = (<>
+    <Pop at={0} style={{ left: 35, top: 430 }}><Bottle t="레티놀" c="#FFC85C" /></Pop>
+    <Pop at={4} style={{ left: 795, top: 430 }}><Bottle t="레티날" c="#FF9F6B" /></Pop>
+  </>);
+  if (s.art === "hook") return (<div style={bg("#FFF6C9", "#FFD84D")}>{m(260, 330, 0.8)}{bottles}
+    <Big at={0} top={30} t="2번 vs 1번" size={180} />
+    <Pop at={at(2)} style={{ left: 190, top: 260 }}><Chip t="바뀌는 횟수" bg="#fff" w={700} /></Pop></div>);
+  if (s.art === "steps") return (<div style={bg("#EAF4FF", "#FFEFF4")}>
+    <Pop at={at(2)} style={{ left: 40, top: 50 }}><Chip t="레티놀" bg="#FFC85C" w={380} /></Pop>
+    <Pop at={at(3)} style={{ left: 40, top: 250 }}><Chip t="레티날" bg="#FF9F6B" w={380} /></Pop>
+    <Pop at={at(1)} style={{ left: 40, top: 450 }}><Chip t="레티노산" bg="#FFE14D" w={380} /></Pop>
+    <Pop at={at(2)} style={{ left: 190, top: 160 }}><div style={{ fontFamily: FONT_HEAD, fontSize: 64 }}>↓</div></Pop>
+    <Pop at={at(3)} style={{ left: 190, top: 360 }}><div style={{ fontFamily: FONT_HEAD, fontSize: 64 }}>↓</div></Pop>
+    <Big at={at(2)} left={470} w={570} top={50} t="2번" />
+    <Big at={at(3)} left={470} w={570} top={270} t="1번" />
+    {m(430, 340, 0.72)}</div>);
+  if (s.art === "study1") return (<div style={bg("#FFF3E0", "#FFE0B2")}>
+    <Card at={0} left={40} top={30} w={480} num="36명" label="평균 87세 참여" />
+    <Card at={at(1)} left={560} top={30} w={480} num="23명" label="끝까지 완료" />
+    <Card at={at(2)} left={40} top={265} w={480} num="0.4%" label="레티놀, 팔 안쪽" bg="#FFC85C" />
+    <Card at={at(3)} left={560} top={265} w={480} num="24주" label="주 최대 3회" />
+    <Pop at={at(5)} style={{ left: 40, top: 510 }}><Chip t="잔주름 감소 ↓" bg="#FFE14D" w={640} /></Pop>
+    {m(590, 320, 0.55)}<Source t="출처: Kafi 외, 2007 (연구 소개 기사)" /></div>);
+  if (s.art === "cliff") return (<div style={bg("#E4F8DF", "#AEE59F")}>{m(260, 330, 0.8)}{bottles}
+    <Big at={at(1)} top={20} t="125명" />
+    <Pop at={at(2)} style={{ left: 140, top: 270 }}><Chip t="2편에서 공개 ▶" bg="#FFE14D" w={800} /></Pop></div>);
+  if (s.art === "hook2") return (<div style={bg("#FFF6C9", "#FFD84D")}>{m(260, 330, 0.8)}{bottles}
+    <Big at={0} top={20} t="125명" />
+    <Pop at={at(2)} style={{ left: 90, top: 270 }}><Chip t="지난 1편: 2번 vs 1번" bg="#fff" w={900} /></Pop></div>);
+  if (s.art === "study2") return (<div style={bg("#EAF4FF", "#E9ECFF")}>
+    <Card at={at(1)} left={290} top={30} w={500} num="125명" label="리뷰 논문 인용 시험" />
+    <Card at={at(2)} left={30} top={280} w={460} num="0.05%" label="레티날" bg="#FF9F6B" />
+    <Big at={at(3)} left={480} w={120} top={320} t="vs" size={80} />
+    <Card at={at(3)} left={590} top={280} w={460} num="0.05%" label="레티노산(처방 성분)" bg="#FFE14D" />
+    {m(260, 270, 0.6)}<Source t="출처: Creidi 외, 1998 (2006 리뷰 논문 인용)" /></div>);
+  if (s.art === "result") return (<div style={bg("#FFF3F8", "#FFE3EC")}>
+    <Card at={0} left={40} top={50} w={1000} num="주름·거칠기" label="개선 정도: 레티날 ≒ 레티노산" />
+    <Card at={at(2)} left={40} top={310} w={1000} num="자극 ↓" label="레티날이 레티노산보다 덜함" bg="#FFE14D" />
+    {m(260, 300, 0.55)}<Source t="출처: Creidi 외, 1998 (2006 리뷰 논문 인용)" /></div>);
+  if (s.art === "warn") return (<div style={bg("#F2F2F7", "#D9DCEB")}>{m(260, 330, 0.8)}{bottles}
+    <Big at={at(1)} top={30} t="직접 비교 ✕" size={150} />
+    <Pop at={at(2)} style={{ left: 140, top: 260 }}><Chip t="레티날 vs 레티놀" bg="#fff" w={800} /></Pop></div>);
+  return (<div style={bg("#E4F8DF", "#AEE59F")}>{m(260, 330, 0.8)}{bottles}
+    <Pop at={at(1)} style={{ left: 140, top: 50 }}><Chip t="✔ 성분 이름" bg="#fff" w={800} size={80} /></Pop>
+    <Pop at={at(2)} style={{ left: 140, top: 220 }}><Chip t="✔ 함량(%)" bg="#FFE14D" w={800} size={80} /></Pop></div>);
 };
 
 export const Retinal: React.FC<RProps> = ({ part, scenes }) => {
@@ -110,12 +115,12 @@ export const Retinal: React.FC<RProps> = ({ part, scenes }) => {
         const beats: Beat[] = s.caps.map((text, k) => ({ text, from: c[k], to: k + 1 < c.length ? c[k + 1] : dur }));
         return (
           <Sequence key={i} from={start} durationInFrames={dur} layout="none">
-            <div style={{ position: "absolute", top: 130, width: W, textAlign: "center", fontFamily: FONT_HEAD, lineHeight: 1.2 }}>
+            <div style={{ position: "absolute", top: 190, width: W, textAlign: "center", fontFamily: FONT_HEAD, lineHeight: 1.2 }}>
               <div style={{ fontSize: 100, color: "#fff" }}>{s.title[0]}</div>
               <div style={{ fontSize: 112, color: "#FFE14D" }}>{s.title[1]}</div>
             </div>
             <BeatPunch beats={beats}>
-              <div style={{ position: "absolute", top: 450, width: W, height: H, borderTop: "8px solid #fff", borderBottom: "8px solid #fff" }}><Art s={s} c={c} start={start} dur={dur} /></div>
+              <div style={{ position: "absolute", top: 470, width: W, height: H, borderTop: "8px solid #fff", borderBottom: "8px solid #fff" }}><Art s={s} c={c} start={start} dur={dur} /></div>
             </BeatPunch>
             <BeatCaptions beats={beats} top={1430} size={70} box />
             <BeatSfx beats={beats} />
@@ -124,8 +129,10 @@ export const Retinal: React.FC<RProps> = ({ part, scenes }) => {
           </Sequence>
         );
       })}
-      <div style={{ position: "absolute", right: 36, top: 70, fontFamily: FONT_CAP, fontSize: 40, color: "#fff" }}>{part}편 / 2편</div>
-      <div style={{ position: "absolute", right: 28, bottom: 28, fontFamily: FONT_CAP, fontSize: 26, color: "#fff", opacity: 0.8 }}>AI 이미지</div>
+      <div style={{ position: "absolute", top: 74, left: 40, right: 40, display: "flex", justifyContent: "center", alignItems: "center", gap: 18, fontFamily: FONT_HEAD }}>
+        <div style={{ background: "#fff", color: INK, borderRadius: 40, padding: "10px 30px", fontSize: 46 }}>레티놀 vs 레티날 차이</div>
+        <div style={{ background: "#E5322D", color: "#fff", border: "6px solid #fff", borderRadius: 40, padding: "6px 34px", fontSize: 54 }}>{part}편</div>
+      </div>
       <div style={{ position: "absolute", top: 36, left: 50, height: 16, borderRadius: 8, background: "#fff", width: (frame / total) * 980 }} />
     </AbsoluteFill>
   );
