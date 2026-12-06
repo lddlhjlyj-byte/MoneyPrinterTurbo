@@ -657,3 +657,4 @@ print(r.stderr[-3000:])
 - 동작/표정: 1편 worry sad, present normal, checkWatch happy, hello shine / 2편 shakeNo sad, present normal, patFace happy, shakeNo normal, bow shine
 - 근거: Kafi 2007(ScienceDaily 소개 기사만 확인, 원문 미확인), Creidi 1998(PMC2699641 리뷰 인용, 원문 미확인). 레티놀-레티날 직접 비교 근거 없음
 - 장면 정지 화면 9장 확인(렌더 전), 가림 수정
+- v2 음성 렌더링 성공: 1편 29.2초, 2편 29.4초, 평균 -17.3dB, 완성 영상 장면 8장 확인. 음성 청취·발음·싱크·전체 재생 확인 전, dup_check·verify_video 미실행, 업로드·예약 없음
