@@ -90,8 +90,8 @@ const Art: React.FC<{ s: RScene; c: number[]; start: number; dur: number }> = ({
     <Pop at={at(5)} style={{ left: 40, top: 510 }}><Chip t="잔주름 감소 ↓" bg="#FFE14D" w={640} /></Pop>
     {m(590, 320, 0.55)}<Source t="출처: Kafi 외, 2007 (연구 소개 기사)" /></div>);
   if (s.art === "cliff") return (<div style={bg("#E4F8DF", "#AEE59F")}>{m(260, 330, 0.8)}{bottles}
-    <Big at={at(1)} top={20} t="125명" />
-    <Pop at={at(2)} style={{ left: 140, top: 270 }}><Chip t="2편에서 공개 ▶" bg="#FFE14D" w={800} /></Pop></div>);
+    <Big at={at(3)} top={20} t="125명" />
+    <Pop at={at(3)} style={{ left: 140, top: 270 }}><Chip t="2편에서 공개 ▶" bg="#FFE14D" w={800} /></Pop></div>);
   if (s.art === "hook2") return (<div style={bg("#FFF6C9", "#FFD84D")}>{m(260, 330, 0.8)}{bottles}
     <Big at={0} top={20} t="125명" />
     <Pop at={at(1)} style={{ left: 90, top: 270 }}><Chip t="주름 개선은 어땠을까?" bg="#FFE14D" w={900} /></Pop>
