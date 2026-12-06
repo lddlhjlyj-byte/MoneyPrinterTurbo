@@ -49,7 +49,7 @@ def main(name):
     try:
         tok = access_token()
         pa = e.get("publishAt") or publish_at()
-        meta = {"snippet": {"title": e["title"], "description": e["description"], "tags": e["tags"], "categoryId": "26", "defaultLanguage": "ko"},
+        meta = {"snippet": {"title": e["title"], "description": e["description"], "tags": e["tags"], "categoryId": "26", "defaultLanguage": "ko", "defaultAudioLanguage": "ko"},
                 "status": {"privacyStatus": "private", "publishAt": pa, "selfDeclaredMadeForKids": False}}
         cards = ROOT / f"projects/{name}/04_script/cards.json"
         if video != toon and (e.get("synthetic") or (cards.exists() and json.loads(cards.read_text("utf-8")).get("synthetic"))):
