@@ -68,9 +68,12 @@ const Art: React.FC<{ s: RScene; c: number[]; start: number; dur: number }> = ({
   </>);
   if (s.art === "hook") return (<div style={bg("#FFF6C9", "#FFD84D")}>{m(260, 330, 0.8)}{bottles}
     <Big at={0} top={30} t="2번 vs 1번" size={180} />
-    <Pop at={at(1)} style={{ left: 190, top: 260 }}><Chip t="놀 vs 날, 한 글자" bg="#fff" w={700} /></Pop>
-    <Pop at={at(2)} style={{ left: 190, top: 260 }}><Chip t="피부에서 거치는 단계" bg="#FFE14D" w={700} /></Pop></div>);
+    <Pop at={at(1)} style={{ left: 190, top: 230 }}><Chip t="놀 vs 날, 한 글자" bg="#fff" w={700} /></Pop>
+    <Pop at={at(2)} style={{ left: 190, top: 230 }}><Chip t="피부에서 거치는 단계" bg="#FFE14D" w={700} /></Pop></div>);
   if (s.art === "steps") return (<div style={bg("#EAF4FF", "#FFEFF4")}>
+    <div style={{ position: "absolute", left: 40, top: 50, opacity: 0.25 }}><Chip t="레티놀" bg="#FFC85C" w={380} /></div>
+    <div style={{ position: "absolute", left: 40, top: 250, opacity: 0.25 }}><Chip t="레티날" bg="#FF9F6B" w={380} /></div>
+    <div style={{ position: "absolute", left: 40, top: 450, opacity: 0.25 }}><Chip t="레티노산" bg="#FFE14D" w={380} /></div>
     <Pop at={at(2)} style={{ left: 40, top: 50 }}><Chip t="레티놀" bg="#FFC85C" w={380} /></Pop>
     <Pop at={at(3)} style={{ left: 40, top: 250 }}><Chip t="레티날" bg="#FF9F6B" w={380} /></Pop>
     <Pop at={at(1)} style={{ left: 40, top: 450 }}><Chip t="레티노산" bg="#FFE14D" w={380} /></Pop>
