@@ -421,11 +421,12 @@
    "스킨케어",
    "노랑이스킨랩"
   ],
-  "status": "rendered",
+  "status": "uploaded",
   "source": "사용자 ChatGPT 대본(12-05)을 2부작으로 Claude가 재구성·검수 반영. 일러스트만(실사 AI 사진 없음) → AI 표시 끔",
   "publishAt": "2026-12-07T09:30:00Z",
   "created": "2026-12-06 18:50",
-  "playlist": "레티놀 vs 레티날"
+  "playlist": "레티놀 vs 레티날",
+  "videoId": "xyUQ1uVXm6U"
  },
  {
   "name": "retinol-retinal-2",
