@@ -41,15 +41,22 @@ const Mascot: React.FC<{ s: RScene; start: number; dur: number; box: React.CSSPr
 const Big: React.FC<{ at: number; top: number; t: string; size?: number; color?: string; left?: number; w?: number }> = ({ at, top, t, size = 200, color = "#E5322D", left = 0, w = W }) => (
   <Pop at={at} style={{ left, top, width: w, textAlign: "center" }}><div style={{ fontFamily: FONT_HEAD, fontSize: size, lineHeight: 1.1, color, WebkitTextStroke: "14px #fff", paintOrder: "stroke fill" }}>{t}</div></Pop>
 );
-const Card: React.FC<{ at: number; left: number; top: number; w: number; num: string; label: string; bg?: string }> = ({ at, left, top, w, num, label, bg = "#fff" }) => (
-  <Pop at={at} style={{ left, top, width: w }}>
-    <div style={{ background: bg, border: `7px solid ${INK}`, borderRadius: 40, padding: "14px 0 18px", textAlign: "center", color: INK }}>
-      <div style={{ fontFamily: FONT_HEAD, fontSize: 112, lineHeight: 1.1 }}>{num}</div>
-      <div style={{ fontFamily: FONT_CAP, fontSize: 44 }}>{label}</div>
+const Card: React.FC<{ at: number; left: number; top: number; w: number; num: string; label: string; bg?: string }> = ({ at, left, top, w, num, label, bg = "#fff" }) => {
+  const f = useCurrentFrame();
+  const k = spring({ frame: f - at, fps: 30, config: { damping: 9, stiffness: 170 } });
+  const on = f >= at;
+  return (
+    <div style={{ position: "absolute", left, top, width: w, opacity: on ? 1 : 0.28, scale: on ? 0.85 + 0.15 * k : 0.85 }}>
+      <div style={{ background: bg, border: `7px solid ${on ? "#E5322D" : INK}`, borderRadius: 40, padding: "14px 0 18px", textAlign: "center", color: INK }}>
+        <div style={{ fontFamily: FONT_HEAD, fontSize: 112, lineHeight: 1.1 }}>{num}</div>
+        <div style={{ fontFamily: FONT_CAP, fontSize: 44 }}>{label}</div>
+      </div>
     </div>
-  </Pop>
-);
+  );
+};
 const Source: React.FC<{ t: string }> = ({ t }) => <div style={{ position: "absolute", left: 0, bottom: 0, width: W, padding: "6px 0", background: "#fff", textAlign: "center", fontFamily: FONT_CAP, fontSize: 32, color: INK, zIndex: 5 }}>{t}</div>;
+
+const WarnTitle: React.FC<{ at: number }> = ({ at }) => (useCurrentFrame() < at ? <Big at={0} top={30} t="잠깐!" size={150} /> : <Big at={at} top={30} t="직접 비교 ✕" size={150} />);
 
 const Art: React.FC<{ s: RScene; c: number[]; start: number; dur: number }> = ({ s, c, start, dur }) => {
   const at = (i: number) => c[Math.min(i, c.length - 1)];
@@ -61,7 +68,8 @@ const Art: React.FC<{ s: RScene; c: number[]; start: number; dur: number }> = ({
   </>);
   if (s.art === "hook") return (<div style={bg("#FFF6C9", "#FFD84D")}>{m(260, 330, 0.8)}{bottles}
     <Big at={0} top={30} t="2번 vs 1번" size={180} />
-    <Pop at={at(2)} style={{ left: 190, top: 260 }}><Chip t="바뀌는 횟수" bg="#fff" w={700} /></Pop></div>);
+    <Pop at={at(1)} style={{ left: 190, top: 260 }}><Chip t="놀 vs 날, 한 글자" bg="#fff" w={700} /></Pop>
+    <Pop at={at(2)} style={{ left: 190, top: 260 }}><Chip t="피부에서 거치는 단계" bg="#FFE14D" w={700} /></Pop></div>);
   if (s.art === "steps") return (<div style={bg("#EAF4FF", "#FFEFF4")}>
     <Pop at={at(2)} style={{ left: 40, top: 50 }}><Chip t="레티놀" bg="#FFC85C" w={380} /></Pop>
     <Pop at={at(3)} style={{ left: 40, top: 250 }}><Chip t="레티날" bg="#FF9F6B" w={380} /></Pop>
@@ -83,6 +91,7 @@ const Art: React.FC<{ s: RScene; c: number[]; start: number; dur: number }> = ({
     <Pop at={at(2)} style={{ left: 140, top: 270 }}><Chip t="2편에서 공개 ▶" bg="#FFE14D" w={800} /></Pop></div>);
   if (s.art === "hook2") return (<div style={bg("#FFF6C9", "#FFD84D")}>{m(260, 330, 0.8)}{bottles}
     <Big at={0} top={20} t="125명" />
+    <Pop at={at(1)} style={{ left: 90, top: 270 }}><Chip t="주름 개선은 어땠을까?" bg="#FFE14D" w={900} /></Pop>
     <Pop at={at(2)} style={{ left: 90, top: 270 }}><Chip t="지난 1편: 2번 vs 1번" bg="#fff" w={900} /></Pop></div>);
   if (s.art === "study2") return (<div style={bg("#EAF4FF", "#E9ECFF")}>
     <Card at={at(1)} left={290} top={30} w={500} num="125명" label="리뷰 논문 인용 시험" />
@@ -95,7 +104,7 @@ const Art: React.FC<{ s: RScene; c: number[]; start: number; dur: number }> = ({
     <Card at={at(2)} left={40} top={310} w={1000} num="자극 ↓" label="레티날이 레티노산보다 덜함" bg="#FFE14D" />
     {m(260, 300, 0.55)}<Source t="출처: Creidi 외, 1998 (2006 리뷰 논문 인용)" /></div>);
   if (s.art === "warn") return (<div style={bg("#F2F2F7", "#D9DCEB")}>{m(260, 330, 0.8)}{bottles}
-    <Big at={at(1)} top={30} t="직접 비교 ✕" size={150} />
+    <WarnTitle at={at(1)} />
     <Pop at={at(2)} style={{ left: 140, top: 260 }}><Chip t="레티날 vs 레티놀" bg="#fff" w={800} /></Pop></div>);
   return (<div style={bg("#E4F8DF", "#AEE59F")}>{m(260, 330, 0.8)}{bottles}
     <Pop at={at(1)} style={{ left: 140, top: 50 }}><Chip t="✔ 성분 이름" bg="#fff" w={800} size={80} /></Pop>
