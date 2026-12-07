@@ -685,3 +685,9 @@ print(r.stderr[-3000:])
 - 검수 지적 반영 후 재렌더링(1편 32.5초, 2편 30.3초). 반영: "가짜약"→"성분 없는 로션", "고령자" 명시, 1편 예고를 "처방 성분과 비교한 시험"으로, 2편 "(처방 성분)", 훅 표정·동작·제목 중복 수정, 제목 변경(1편 "변신 2단계 vs 1단계", 2편 "레티날 vs 처방 성분…"). 미반영: 1편 3번 문장 분리(타이밍 때문에 보류).
 - 업로드(Actions upload-short): 1편 xyUQ1uVXm6U 공개 예약 2026-12-07 18:30 KST, 2편 sfIpure0Oj8 2026-12-08 18:30 KST. AI 합성 표시(containsSyntheticMedia) 지정 안 함(일러스트만 사용, 사용자 지시). 재생목록 "레티놀 vs 레티날"은 자동 지정 기능 없음 → 스튜디오에서 수동 지정 필요(미확인 상태).
 - upload-short 1회 실패(커밋 단계 rebase 충돌, 업로드 자체는 성공) → 워크플로가 현재 브랜치로 push하도록 수정. 스튜디오에서 실제 예약·AI 표시 꺼짐 여부는 직접 확인 못 함.
+
+### 2026-12-08 대본 모음·영어 폴더
+- `pipeline/export_scripts.py` 신설 → `scripts/final/` 19편 + `scripts/INDEX.md`(올린/렌더링 완료 영상). `scripts/drafts/`에 사용자 신규 대본(레티놀 처음 2편 분할본, 4단계 통합본은 superseded).
+- 발견한 오류: `projects/vaseline-cheek-care-v2/04_script/cards.json`이 사무실 히터 영상(office-heater-direction-v2) 대본으로 backfill되어 실제 대본 확인 불가("확인 필요"로 표기, 미수정). 설명문은 v1 바셀린 영상과 같은 내용.
+- `english/` 신설: 영상별 HTML 20개(한국어 원문 | 영어 번역 나란히), index.html, template.html, translations.json. 영어 번역은 Claude 작성·원어민 검수 전. 영어 음성·폰트 라이선스 미정.
+- 12-07 사용자가 준 "레티놀 처음이라면" 2편 분할 대본은 `pasted/`와 `scripts/drafts/`에 저장만 함. dup_check·검수·제작 전. 12-07 스튜디오 "게시됨" 문의는 스크린샷 대기.

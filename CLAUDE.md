@@ -86,3 +86,7 @@
 - 영상, 썸네일(`content/thumbnails/<name>.png`, 눈 뜬 장면인지 눈으로 확인), 제목(해시태그 없이), 설명(요약·출처·상담 안내), 해시태그, 태그, 재생목록 이름(시리즈)
 - 메타데이터는 `content/metadata/<name>.json` 또는 `content/queue.json`에 둔다. 완료 보고·업로드 전에 `python3 pipeline/meta_check.py <name>`을 통과시킨다
 - 사용자에게 완료를 보고할 때 영상과 함께 썸네일·제목·설명·태그를 같이 전달한다
+
+## 대본 모음·영어 폴더 (2026-12-08, 사용자 지시)
+- 대본을 확정하거나 영상을 올릴 때마다 `python3 pipeline/export_scripts.py`로 `scripts/final/`·`scripts/INDEX.md`를 갱신하고 커밋한다. 아직 안 만든 사용자 대본은 `scripts/drafts/`에 원문 그대로 둔다(원문 보관 규칙은 그대로 `pasted/`)
+- 영어 제작용 HTML은 `english/`에 둔다. 번역은 `english/translations.json`에서 고치고 `python3 pipeline/export_english.py`로 HTML을 다시 만든다. 영어 음성·폰트 라이선스는 정하기 전까지 "미확인"
