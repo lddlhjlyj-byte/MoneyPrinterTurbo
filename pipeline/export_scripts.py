@@ -68,6 +68,13 @@ def main():
         c = write(n, x["title"], rows, src, f'- 공개 예약: {x.get("publishAt","")}' if x.get("publishAt") else "")
         index.append(f'| {n} | {x["title"]} | {x["status"]} | {c} | [{n}.md](final/{n}.md) |')
     if miss: index += ["", "대본 원본을 찾지 못한 영상(미수집): " + ", ".join(miss)]
+    # 예약·렌더링에 들어간 영상의 사용자 원문(drafts/<name>.txt)은 final/<name>.original.txt 로 자동 이동
+    dd = os.path.join(ROOT, "scripts", "drafts")
+    names = {x["name"] for x in done}
+    for fn in sorted(os.listdir(dd)) if os.path.isdir(dd) else []:
+        if fn.endswith(".txt") and fn[:-4] in names:
+            os.replace(os.path.join(dd, fn), os.path.join(OUT, fn[:-4] + ".original.txt"))
+            print("drafts → final 이동:", fn)
     with open(os.path.join(ROOT, "scripts", "INDEX.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(index) + "\n")
     print("완료", len(done) - len(miss), "개, 미수집", miss)

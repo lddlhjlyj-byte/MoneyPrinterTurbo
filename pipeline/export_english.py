@@ -15,7 +15,7 @@ def parse(md):
     rows = re.findall(r"## 장면 (\d+) \((\w+)\)\n- 화면 글자: (.*)\n- 대사: (.*)", md)
     return title, rows
 idx = []
-for f in sorted(os.listdir(S)):
+for f in sorted(x for x in os.listdir(S) if x.endswith(".md")):
     n = f[:-3]; title, rows = parse(open(os.path.join(S, f), encoding="utf-8").read())
     tr = T.get(n)
     body = [f"<h1>{html.escape(title)}</h1><p class='meta'>name: <code>{n}</code> · Korean source: scripts/final/{n}.md</p>"]

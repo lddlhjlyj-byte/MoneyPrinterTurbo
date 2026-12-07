@@ -691,3 +691,8 @@ print(r.stderr[-3000:])
 - 발견한 오류: `projects/vaseline-cheek-care-v2/04_script/cards.json`이 사무실 히터 영상(office-heater-direction-v2) 대본으로 backfill되어 실제 대본 확인 불가("확인 필요"로 표기, 미수정). 설명문은 v1 바셀린 영상과 같은 내용.
 - `english/` 신설: 영상별 HTML 20개(한국어 원문 | 영어 번역 나란히), index.html, template.html, translations.json. 영어 번역은 Claude 작성·원어민 검수 전. 영어 음성·폰트 라이선스 미정.
 - 12-07 사용자가 준 "레티놀 처음이라면" 2편 분할 대본은 `pasted/`와 `scripts/drafts/`에 저장만 함. dup_check·검수·제작 전. 12-07 스튜디오 "게시됨" 문의는 스크린샷 대기.
+
+### 2026-12-08 대본·영어 자동 갱신
+- `upload-short.yml`에 단계 추가(continue-on-error): export_scripts → translate_en → export_english → scripts/·english/ 커밋. `drafts/<name>.txt`는 해당 영상이 queue에 들어가면 `final/<name>.original.txt`로 자동 이동.
+- 시험: 가짜 영상(zz-test)·가짜 LLM 응답으로 이동·번역·HTML 생성 확인 후 원복. 실제 Actions·실제 LLM(OpenRouter) 호출은 미확인. 아직 업로드 후 자동 실행을 한 번도 돌려보지 않음.
+- 한계: 업로드 워크플로 때만 자동 실행. 렌더링만 한 영상은 수동 실행 필요.
