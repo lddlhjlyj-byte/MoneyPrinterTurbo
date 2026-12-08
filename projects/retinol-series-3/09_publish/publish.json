@@ -1,3 +1,10 @@
 {
-  "status": "pending"
+  "status": "pending",
+  "title": "레티놀 처음이라면? 바를 때 꼭 지킬 2가지 (레티놀 3편)",
+  "description": null,
+  "tags": null,
+  "thumbnail": "content/thumbnails/retinol-series-3.png",
+  "queue_status": null,
+  "publishAt": null,
+  "sources": "08_verify/facts.md 참고(출처 URL 확인 전이면 게시 설명에 쓰지 않음)"
 }
