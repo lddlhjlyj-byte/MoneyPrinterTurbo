@@ -12,7 +12,7 @@
 - 자동 제작: `daily-shorts.yml` 월·수·금 06:30 KST(2026-11-23부터 예정이나, 2026-11-19 사용자 지시로 `pipeline/auto/PAUSE` 파일이 있어 지금은 생성하지 않음. 사용자가 재개를 지시하면 PAUSE 삭제). 주제 선정→대본→검사→렌더링→`content/queue.json` 기록. LLM은 OpenRouter 무료 라우터(`OPENROUTER_API_KEY` Secret)
 - 업로드: 유튜브 직접 업로드(`pipeline/auto/upload_youtube.py`, Secret `YT_CLIENT_ID`·`YT_CLIENT_SECRET`·`YT_REFRESH_TOKEN`). 업로더는 `content/queue.json`의 대기 항목만 처리하므로, 사용자 대본 영상도 queue에 항목(publishAt 포함)을 넣어야 올라간다. Metricool은 월 20개 한도(무료) 때문에 쓰지 않는다
 - 틱톡: `content/tiktok_queue.json`에 pending 항목 push → `upload-tiktok.yml` → Buffer(@noranglab, AI 생성 표시 켬). Secret `BUFFER_API_KEY` 필요(없으면 Claude가 Buffer 커넥터로 등록). 릴스는 미구성
-- 분리 렌더링(2026-12-05): 사진 쇼츠는 `<name>.mp4`(틱톡용, AI 사진+'AI 이미지' 표시)와 `<name>.youtube.mp4`(유튜브용, 사진 없는 노랑이 만화판) 2개를 만든다. 유튜브 업로더는 만화판이 있으면 그것을 올리고 합성 표시를 켜지 않는다. 실사 AI 사진이 든 영상은 어느 플랫폼이든 표시를 끄지 않는다
+- 분리 렌더링(2026-12-05): 사진 쇼츠는 `<name>.mp4`(틱톡용, AI 사진+'AI 이미지' 표시)와 `<name>.youtube.mp4`(유튜브용, 사진 없는 노랑이 만화판) 2개를 만든다. 유튜브 업로더는 만화판이 있으면 그것을 올리고 합성 표시를 켜지 않는다. 화면의 'AI 이미지' 글자는 실제 사람 사진과 혼동될 때만 넣는다. 일러스트·만화풍 그림(사용자 그림 파일 포함)은 화면 표시도, 유튜브 '변경·합성 콘텐츠' 표시도 하지 않는다(2026-12-09 사용자 지시, cards.json `synthetic:false`). 두 표시는 서로 다른 것이다. 실제 사람으로 오인될 사진일 때만 둘 다 켠다
 
 ## 영상 연출 규칙 (사용자 요청, 반드시 지킨다)
 - 장면 내용에 맞춰 캐릭터의 움직임(`move`·`gesture`)과 표정(`mood`)을 장면마다 다르게 지정한다. 같은 동작을 영상마다·장면마다 반복하지 않는다
