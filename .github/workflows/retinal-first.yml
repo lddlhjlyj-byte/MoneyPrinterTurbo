@@ -1,0 +1,49 @@
+name: retinal-first
+# 레티놀 처음이라면 3·4편(레티놀 1편 형식: 배경 그림 + 노랑이 설명). 음성(edge-tts SunHi)+렌더링. 업로드는 하지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: "렌더링할 편 번호(공백 구분)"
+        default: "3 4"
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 음성·렌더링
+        working-directory: shorts-video
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            mkdir -p "$HOME/ffbin"
+            curl -fsSL --retry 3 --max-time 240 -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz
+            tar -xJf /tmp/ff.tar.xz -C "$HOME/ffbin" --strip-components=2 --wildcards '*/bin/ffmpeg' '*/bin/ffprobe'
+            export PATH="$HOME/ffbin:$PATH"
+          fi
+          pip install -q "edge-tts==7.2.3"
+          npm ci
+          mkdir -p ../content/videos ../content/thumbnails
+          for n in ${{ github.event.inputs.parts }}; do
+            python3 scripts/tts_sync.py src/retinal-first-$n.json
+            npx remotion render Retinal ../content/videos/retinol-first-$n.mp4 --props=src/retinal-first-$n.json
+            ffprobe -v error -show_entries format=duration -of csv=p=0 ../content/videos/retinol-first-$n.mp4
+            ffmpeg -i ../content/videos/retinol-first-$n.mp4 -af volumedetect -vn -f null - 2>&1 | grep mean_volume
+            ffmpeg -y -v error -ss 1.2 -i ../content/videos/retinol-first-$n.mp4 -frames:v 1 ../content/thumbnails/retinol-first-$n.png
+          done
+      - name: 결과 보관
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add content/videos/retinol-first-*.mp4 content/thumbnails/retinol-first-*.png shorts-video/src/retinal-first-*.json shorts-video/public
+          git commit -m "chore: 레티놀 처음이라면 렌더링 결과 보관" || exit 0
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

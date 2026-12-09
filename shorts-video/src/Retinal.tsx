@@ -1,14 +1,14 @@
 // 레티놀 vs 레티날 2부작. 실사·AI 그림 없이 노랑이와 코드로 그린 일러스트만 쓴다.
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
 import { Beat, BeatCaptions, BeatPunch, BeatSfx } from "./Beats";
 import { CharacterSynthetic, CharacterTalking, Gesture, Mood } from "./Character";
 import { MOVES, MoveName, naturalize } from "./choreo";
 import { FONT_CAP, FONT_HEAD } from "./fonts";
 import { MOTIONS, MotionName, isMotion } from "./motions";
 
-export type RScene = { art: string; voice: string; caps: string[]; title: string[]; bubble: string; mood: Mood; move: MoveName | MotionName; gesture: Gesture; seconds?: number; audio?: string; capStarts?: number[] };
-export type RProps = { part: number; scenes: RScene[] };
+export type RScene = { art: string; voice: string; caps: string[]; title: string[]; bubble: string; image?: string; chip?: string; num?: string; mood: Mood; move: MoveName | MotionName; gesture: Gesture; seconds?: number; audio?: string; capStarts?: number[] };
+export type RProps = { part: number; series?: string; scenes: RScene[] };
 const secs = (s: RScene) => s.seconds ?? 3;
 export const calcRetinal = ({ props }: { props: RProps }) => ({ durationInFrames: props.scenes.reduce((a, s) => a + Math.round(secs(s) * 30), 0) });
 const INK = "#1B1416";
@@ -66,6 +66,12 @@ const Art: React.FC<{ s: RScene; c: number[]; start: number; dur: number }> = ({
     <Pop at={0} style={{ left: 35, top: 430 }}><Bottle t="레티놀" c="#FFC85C" /></Pop>
     <Pop at={4} style={{ left: 795, top: 430 }}><Bottle t="레티날" c="#FF9F6B" /></Pop>
   </>);
+  if (s.art === "pic" && s.image) return (<div style={bg("#FFF6C9", "#FFD84D")}>
+    <Img src={staticFile(s.image)} style={{ position: "absolute", inset: 0, width: W, height: H, objectFit: "cover", filter: "blur(28px) brightness(0.8)", transform: "scale(1.2)" }} />
+    <Pop at={0} style={{ left: 0, top: 30 }}><Img src={staticFile(s.image)} style={{ width: W, borderTop: "6px solid #fff", borderBottom: "6px solid #fff", display: "block" }} /></Pop>
+    {s.num ? <Pop at={0} style={{ left: 28, top: 52 }}><div style={{ width: 96, height: 96, borderRadius: 48, background: "#E5322D", border: "6px solid #fff", color: "#fff", fontFamily: FONT_HEAD, fontSize: 64, display: "flex", alignItems: "center", justifyContent: "center" }}>{s.num}</div></Pop> : null}
+    {s.chip ? <Pop at={at(1)} style={{ left: 30, top: 730 }}><Chip t={s.chip} bg="#FFE14D" w={640} size={62} /></Pop> : null}
+    {m(640, 300, 0.62)}</div>);
   if (s.art === "hook") return (<div style={bg("#FFF6C9", "#FFD84D")}>{m(260, 330, 0.8)}{bottles}
     <Big at={0} top={30} t="2번 vs 1번" size={180} />
     <Pop at={at(1)} style={{ left: 190, top: 230 }}><Chip t="놀 vs 날, 한 글자" bg="#fff" w={700} /></Pop>
@@ -114,7 +120,7 @@ const Art: React.FC<{ s: RScene; c: number[]; start: number; dur: number }> = ({
     <Pop at={at(2)} style={{ left: 140, top: 220 }}><Chip t="✔ 함량(%)" bg="#FFE14D" w={800} size={80} /></Pop></div>);
 };
 
-export const Retinal: React.FC<RProps> = ({ part, scenes }) => {
+export const Retinal: React.FC<RProps> = ({ part, series, scenes }) => {
   const frame = useCurrentFrame();
   const total = calcRetinal({ props: { part, scenes } }).durationInFrames;
   let from = 0;
@@ -142,7 +148,7 @@ export const Retinal: React.FC<RProps> = ({ part, scenes }) => {
         );
       })}
       <div style={{ position: "absolute", top: 74, left: 40, right: 40, display: "flex", justifyContent: "center", alignItems: "center", gap: 18, fontFamily: FONT_HEAD }}>
-        <div style={{ background: "#fff", color: INK, borderRadius: 40, padding: "10px 30px", fontSize: 46 }}>레티놀 vs 레티날 차이</div>
+        <div style={{ background: "#fff", color: INK, borderRadius: 40, padding: "10px 30px", fontSize: 46 }}>{series ?? "레티놀 vs 레티날 차이"}</div>
         <div style={{ background: "#E5322D", color: "#fff", border: "6px solid #fff", borderRadius: 40, padding: "6px 34px", fontSize: 54 }}>{part}편</div>
       </div>
       <div style={{ position: "absolute", top: 36, left: 50, height: 16, borderRadius: 8, background: "#fff", width: (frame / total) * 980 }} />
