@@ -513,12 +513,13 @@
    "피부 관리",
    "겨울 피부"
   ],
-  "status": "rendered",
+  "status": "uploaded",
   "source": "사용자 그림(일러스트풍) 사진판, 화면·업로드 AI 표시 없음",
   "publishAt": "2026-12-10T09:30:00Z",
   "created": "2026-12-09 22:10",
   "playlist": "레티놀 시리즈",
-  "note": "2026-12-09 사용자가 Studio에서 삭제(만화판) → 사진판으로 대체"
+  "note": "2026-12-09 사용자가 Studio에서 삭제(만화판) → 사진판으로 대체",
+  "videoId": "48DIu_Tl0iM"
  },
  {
   "name": "retinol-series-4-photo",
