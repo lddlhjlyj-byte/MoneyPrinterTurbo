@@ -12,8 +12,8 @@
     "#노랑이스킨랩"
   ],
   "rate": "+40%",
-  "synthetic": true,
-  "source": "사용자 그림 파일(12-08), 틱톡용 사진판",
+  "synthetic": false,
+  "source": "사용자 그림 파일(12-08), 일러스트풍(실제 사람과 혼동 없음) → 화면 AI 표시 없음",
   "scenes": [
     {
       "type": "hook",

@@ -16,7 +16,7 @@ export type MScene = {
   image?: string; mark?: "ok" | "no"; rows?: { image: string; label: string }[];
 };
 // variant: 'youtube' = 실사 AI 사진 없이 노랑이 애니메이션만(만화 화면). 없으면 틱톡용 사진 화면
-export type MProps = { scenes: MScene[]; variant?: "youtube" | "tiktok" };
+export type MProps = { scenes: MScene[]; variant?: "youtube" | "tiktok"; synthetic?: boolean };
 
 const INK = "#1B1416";
 const RED = "#E5322D";
@@ -350,7 +350,7 @@ const Mascot: React.FC<{ s: MScene; start: number; dur: number }> = ({ s, start,
   );
 };
 
-export const MakeupFix: React.FC<MProps> = ({ scenes, variant }) => {
+export const MakeupFix: React.FC<MProps> = ({ scenes, variant, synthetic }) => {
   const toon = variant === "youtube";
   const total = scenes.reduce((a, s) => a + Math.round(secs(s) * 30), 0);
   const frame = useCurrentFrame();
@@ -394,7 +394,7 @@ export const MakeupFix: React.FC<MProps> = ({ scenes, variant }) => {
           </Sequence>
         );
       })}
-      {toon ? null : <AiLabel />}
+      {toon || synthetic === false ? null : <AiLabel />}
       <div style={{ position: "absolute", top: 36, left: 50, right: 50, height: 16, borderRadius: 8, background: "rgba(255,255,255,0.5)" }}>
         <div style={{ height: "100%", width: `${(frame / total) * 100}%`, borderRadius: 8, background: "#fff" }} />
       </div>
