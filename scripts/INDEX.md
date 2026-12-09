@@ -23,6 +23,6 @@
 | retinol-retinal-1 | 레티놀 vs 레티날 차이 1편 | 변신 2단계 vs 1단계, 뭐가 다를까? | uploaded | 200 | [retinol-retinal-1.md](final/retinol-retinal-1.md) |
 | retinol-retinal-2 | 레티날 vs 처방 성분, 125명 시험 자극은? (레티놀 vs 레티날 2편) | uploaded | 188 | [retinol-retinal-2.md](final/retinol-retinal-2.md) |
 | retinol-series-3-photo | 레티놀 처음이라면? 바를 때 꼭 지킬 2가지 (레티놀 3편) | uploaded | 223 | [retinol-series-3-photo.md](final/retinol-series-3-photo.md) |
-| retinol-series-4-photo | 레티놀 바른 뒤 꼭 챙길 2가지, 보습과 횟수 (레티놀 4편) | rendered | 197 | [retinol-series-4-photo.md](final/retinol-series-4-photo.md) |
+| retinol-series-4-photo | 레티놀 바른 뒤 꼭 챙길 2가지, 보습과 횟수 (레티놀 4편) | uploaded | 197 | [retinol-series-4-photo.md](final/retinol-series-4-photo.md) |
 
 대본 원본을 찾지 못한 영상(미수집): vaseline-cheek-care-v2(대본 파일 오류)
