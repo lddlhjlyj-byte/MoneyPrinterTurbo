@@ -724,3 +724,12 @@ print(r.stderr[-3000:])
 - 브랜치 `longform`(main 미병합). `longform/inbox/*.md` push → `longform.yml` → MeloTTS-Korean 음성 + 자막 + Pixabay 배경(`PIXABAY_API_KEY` Secret 필요, 없으면 단색) → Artifacts에 final.mp4. 업로드·예약 없음
 - 로컬 --mock(무음) 시험: 14.1초, 자막 장면 9컷 확인. 실제 Actions 음성 생성은 확인 전
 - ChatGPT가 GitHub에 직접 파일을 올릴 수 있는지는 미확인. 안내는 웹에서 붙여넣기 방식
+
+## 2026-12-12 롱폼 보강 (longform 브랜치)
+- 확인: Actions 실제 실행(run 48749286166) 성공, `PDRN_04_완성대본` final.mp4 725초, 스톡 0/20(PIXABAY_API_KEY 없음 → 보라색 단색 배경). 프레임 3x3 사진에서 자막 정상.
+- 확인: GPT가 보낸 파일 중 PNG 6개는 GitHub에 없음(GPT 문서에 업로드 실패 기록). 명세 문서만 있음.
+- 조치: 명세대로 코드로 인포그래픽 5개를 다시 그림(`longform/scripts/infographics.py` → `longform/assets/`). 글자는 코드로 씀. 그림 1·2번 겹침을 고친 뒤 직접 눈으로 확인함. 3·4·5번은 이전 미리보기에서 확인.
+- 추가: `build.py`가 `longform/assets/map.json`(프로젝트·장면번호→PNG)을 읽어 해당 장면에 이미지를 겹침(자막 자리 아래 240px 비움). 1개 장면 단독 렌더 시험만 함(전체 빌드 재실행은 미확인).
+- 미확인: 음성 발음·속도, 영상 전체 재생, 인포그래픽 숫자·문구의 원문 대조(사용자 승인 전), GPT 대본 출처 링크, 스톡 영상 라이선스(Pixabay 약관).
+- 미해결: PIXABAY_API_KEY(사용자가 발급), 대본 길이 약 11.6분(목표 15분), 10번(ppm)·12번(임상) 장면 이탈 우려, 20번 장면 영상 검색어.
+- AI 연구실 이미지 1개는 없음(미제작).

@@ -119,15 +119,36 @@ def stock_clip(query, dest, used):
     return None
 
 
-def render_scene(clip, seconds, dest):
+def render_scene(clip, seconds, dest, overlay=None):
+    """overlay: 인포그래픽 PNG(1920x840). 아래 240px은 자막 자리라 비워 둔다."""
     if clip:
         src = ["-stream_loop", "-1", "-i", clip]
         vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},eq=brightness=-0.08"
     else:
         src = ["-f", "lavfi", "-i", f"gradients=s={W}x{H}:c0=0x2b2d42:c1=0x8d5a97:speed=0.01:r={FPS}"]
         vf = f"fps={FPS}"
+    if overlay:
+        run("ffmpeg", "-v", "error", "-y", *src, "-i", str(overlay), "-t", f"{seconds:.3f}",
+            "-filter_complex", f"[0:v]{vf}[bg];[bg][1:v]overlay=0:20[o]", "-map", "[o]", "-an",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", dest)
+        return
     run("ffmpeg", "-v", "error", "-y", *src, "-t", f"{seconds:.3f}", "-vf", vf, "-an",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", dest)
+
+
+def load_overlays(name):
+    """longform/assets/map.json: {프로젝트이름: {장면번호(1부터): PNG파일명}}. 파일이 없으면 건너뛴다."""
+    mp = Path(__file__).resolve().parent.parent / "assets" / "map.json"
+    if not mp.exists():
+        return {}
+    out = {}
+    for k, fn in json.loads(mp.read_text("utf-8")).get(name, {}).items():
+        f = mp.parent / fn
+        if f.exists():
+            out[int(k)] = f
+        else:
+            print(f"경고: 이미지 없음 {fn}")
+    return out
 
 
 def stamp(t, sep=","):
@@ -178,6 +199,7 @@ def build(src, mock=False):
     (d["05_narration"] / "narration.txt").write_text("\n".join(lines) + "\n", "utf-8")
     wavs = make_voice(lines, d["06_voice"], mock)
 
+    overlays = load_overlays(name)
     cues, clips, sources, used, t, n = [], [], [], set(), 0.0, 0
     for i, s in enumerate(scenes):
         start = t
@@ -190,7 +212,7 @@ def build(src, mock=False):
         out = d["08_scene"] / f"scene{i:02d}.mp4"
         # 장면 길이를 누적 프레임으로 계산해 음성과 어긋남이 쌓이지 않게 한다
         frames = round(t * FPS) - round(start * FPS)
-        render_scene(got["file"] if got else None, frames / FPS, out)
+        render_scene(got["file"] if got else None, frames / FPS, out, overlays.get(i + 1))
         clips.append(out)
     (d["08_scene"] / "sources.json").write_text(json.dumps(sources, ensure_ascii=False, indent=2), "utf-8")
 
