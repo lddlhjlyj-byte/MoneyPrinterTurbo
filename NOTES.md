@@ -719,3 +719,8 @@ print(r.stderr[-3000:])
 - 결과: retinol-first-3 34.5초(-17.8dB), retinol-first-4 30.8초(-18.2dB). 장면 사진 직접 확인(제목·자막·그림 배치). 음성 발음·싱크·전체 재생은 확인 전.
 - 배치: 3편 걱정 얼굴→수건 물기→완두콩 크림→마무리 / 4편 걱정 얼굴→크림 바르기→볼 감싸기→엄지. AI 표시 없음(일러스트풍).
 - 유튜브: 예전 사진판(48DIu_Tl0iM 12-10, 9LxrU7GdJ8U 12-12)을 Studio에서 삭제한 뒤 새 판 예약 필요(사용자 확인 대기).
+
+### 2026-12-11 롱폼 자동 제작 시스템 (사용자 요청: GPT 원고를 GitHub에 올리면 롱폼 제작)
+- 브랜치 `longform`(main 미병합). `longform/inbox/*.md` push → `longform.yml` → MeloTTS-Korean 음성 + 자막 + Pixabay 배경(`PIXABAY_API_KEY` Secret 필요, 없으면 단색) → Artifacts에 final.mp4. 업로드·예약 없음
+- 로컬 --mock(무음) 시험: 14.1초, 자막 장면 9컷 확인. 실제 Actions 음성 생성은 확인 전
+- ChatGPT가 GitHub에 직접 파일을 올릴 수 있는지는 미확인. 안내는 웹에서 붙여넣기 방식

@@ -1,0 +1,53 @@
+name: longform
+# longform/inbox 에 원고(.md)를 올리면 영상 초안을 만든다. 업로드·예약은 하지 않는다.
+on:
+  push:
+    branches: [longform]
+    paths: [longform/inbox/*.md]
+permissions:
+  contents: write
+concurrency: longform
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: 설치
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-nanum
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q git+https://github.com/myshell-ai/MeloTTS.git@209145371cff8fc3bd60d7be902ea69cbdb7965a requests
+          python -m unidic download
+      - name: 새 원고 제작
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git cat-file -e "$BEFORE" 2>/dev/null || BEFORE=HEAD~1
+          git -c core.quotepath=false diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'longform/inbox/*.md' > changed.txt
+          cat changed.txt
+          while IFS= read -r f; do
+            python longform/scripts/build.py "$f"
+          done < changed.txt
+      - name: 영상 보관
+        uses: actions/upload-artifact@v4
+        with:
+          name: longform-video
+          path: |
+            longform/projects/*/09_video/final.mp4
+            longform/projects/*/06_voice/subtitles.srt
+          retention-days: 14
+      - name: 점검 결과 커밋
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add longform/projects/*/04_script longform/projects/*/05_narration longform/projects/*/10_verify longform/projects/*/08_scene/sources.json longform/projects/*/06_voice/subtitles.srt 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "chore: longform 점검 결과"; git pull --rebase --autostash origin longform; git push origin HEAD:longform; }
