@@ -1,4 +1,4 @@
-제목: PDRN 화장품, 비싼 제품이 정말 더 좋을까? 연어 DNA부터 내 피부에 바르기까지
+제목: PDRN 화장품, 비싼 제품이 정말 더 좋을까? 연어 DNA부터 피부에 바르기까지
 
 ## 1. 화장대 앞의 질문
 영상: woman skincare mirror
@@ -147,7 +147,6 @@ PDRN 제품 가격은
 
 ## 10. ppm 숫자를 읽는 법
 영상: skincare ingredient ppm label
-출처: https://www.fda.gov/cosmetics/cosmetic-ingredients
 함량 표시도 주의해서 봐야 합니다.
 질량 기준으로 계산하면
 1천 ppm은 0.1퍼센트입니다.
@@ -228,7 +227,6 @@ PDRN의 원료 출처와 분자량,
 
 ## 15. 두 번째 기준은 내 피부와 제형
 영상: woman testing skincare on hand
-출처: https://www.fda.gov/cosmetics/cosmetic-products
 PDRN만 보고 제품을 고르기보다
 전체 제형을 함께 보세요.
 보습 성분과 향료,
@@ -243,7 +241,6 @@ PDRN만 보고 제품을 고르기보다
 
 ## 16. 사용 순서는 단순하게
 영상: skincare routine serum moisturizer
-출처: https://www.fda.gov/cosmetics/cosmetic-products
 세안 후에는 평소 쓰던
 기초 제품의 제형 순서에 맞춰 사용합니다.
 묽은 제형을 먼저,
