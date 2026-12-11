@@ -3,7 +3,7 @@ name: longform
 on:
   push:
     branches: [longform]
-    paths: [longform/inbox/*.md]
+    paths: [longform/inbox/*_대본.md]
 permissions:
   contents: write
 concurrency: longform
@@ -31,7 +31,7 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           git cat-file -e "$BEFORE" 2>/dev/null || BEFORE=HEAD~1
-          git -c core.quotepath=false diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'longform/inbox/*.md' > changed.txt
+          git -c core.quotepath=false diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'longform/inbox/*_대본.md' > changed.txt
           cat changed.txt
           while IFS= read -r f; do
             python longform/scripts/build.py "$f"
