@@ -119,11 +119,14 @@ def stock_clip(query, dest, used):
     return None
 
 
-def render_scene(clip, seconds, dest, overlay=None):
+def render_scene(clip, seconds, dest, overlay=None, bg=None):
     """overlay: 인포그래픽 PNG(1920x840). 아래 240px은 자막 자리라 비워 둔다."""
     if clip:
         src = ["-stream_loop", "-1", "-i", clip]
         vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},eq=brightness=-0.08"
+    elif bg:
+        src = ["-loop", "1", "-framerate", str(FPS), "-i", str(bg)]
+        vf = f"scale={W}:{H},fps={FPS}"
     else:
         src = ["-f", "lavfi", "-i", f"gradients=s={W}x{H}:c0=0x2b2d42:c1=0x8d5a97:speed=0.01:r={FPS}"]
         vf = f"fps={FPS}"
@@ -134,6 +137,12 @@ def render_scene(clip, seconds, dest, overlay=None):
         return
     run("ffmpeg", "-v", "error", "-y", *src, "-t", f"{seconds:.3f}", "-vf", vf, "-an",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", dest)
+
+
+def scene_bg(name, n):
+    """longform/assets/scenes/<프로젝트>/scene_NN.png (prepare_scenes.py가 만듦). 스톡 영상이 없을 때 배경으로 쓴다."""
+    f = Path(__file__).resolve().parent.parent / "assets" / "scenes" / name / f"scene_{n:02d}.png"
+    return f if f.exists() else None
 
 
 def load_overlays(name):
@@ -212,7 +221,7 @@ def build(src, mock=False):
         out = d["08_scene"] / f"scene{i:02d}.mp4"
         # 장면 길이를 누적 프레임으로 계산해 음성과 어긋남이 쌓이지 않게 한다
         frames = round(t * FPS) - round(start * FPS)
-        render_scene(got["file"] if got else None, frames / FPS, out, overlays.get(i + 1))
+        render_scene(got["file"] if got else None, frames / FPS, out, overlays.get(i + 1), None if (i + 1) in overlays else scene_bg(name, i + 1))
         clips.append(out)
     (d["08_scene"] / "sources.json").write_text(json.dumps(sources, ensure_ascii=False, indent=2), "utf-8")
 
