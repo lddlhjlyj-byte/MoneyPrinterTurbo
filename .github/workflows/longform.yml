@@ -41,6 +41,13 @@ jobs:
           while IFS= read -r f; do
             python longform/scripts/build.py "$f"
           done < changed.txt
+      - name: 폰 확인용 미리보기 (540p, 공개 저장소에 올라감)
+        run: |
+          mkdir -p longform/preview
+          for f in longform/projects/*/09_video/final.mp4; do
+            n=$(basename "$(dirname "$(dirname "$f")")")
+            ffmpeg -v error -y -i "$f" -vf scale=-2:540 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -movflags +faststart "longform/preview/$n.mp4"
+          done
       - name: 영상 보관
         uses: actions/upload-artifact@v4
         with:
@@ -54,5 +61,5 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add longform/projects/*/04_script longform/projects/*/05_narration longform/projects/*/10_verify longform/projects/*/08_scene/sources.json longform/projects/*/06_voice/subtitles.srt 2>/dev/null || true
+          git add longform/preview/*.mp4 longform/projects/*/04_script longform/projects/*/05_narration longform/projects/*/10_verify longform/projects/*/08_scene/sources.json longform/projects/*/06_voice/subtitles.srt 2>/dev/null || true
           git diff --cached --quiet || { git commit -m "chore: longform 점검 결과"; git pull --rebase --autostash origin longform; git push origin HEAD:longform; }
