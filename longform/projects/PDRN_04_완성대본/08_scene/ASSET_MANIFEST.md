@@ -3,31 +3,42 @@
 ## 기준 원고
 - `longform/inbox/PDRN_04_완성대본.md`
 - 브랜치: `longform`
+- 전체 대본 20개 장면 기준으로 장면별 시각자료 20개를 추가했습니다.
 
-## 새로 제작한 시각자료 6종
-모두 1920×1080, 16:9 PNG이며 현재 작업 공간에 생성·검증됨.
-1. `pdrn_01_injection_vs_topical.png` — 주사와 도포 화장품의 전달 경로 차이
-2. `pdrn_02_liposome_study.png` — 특정 나노리포좀 실험 수치(125nm, 81.3%, 1.22배, 1.40배)
-3. `pdrn_03_ppm_conversion.png` — 질량 기준 ppm 환산(0.1%=1,000ppm, 1%=10,000ppm, 10%=100,000ppm)
-4. `pdrn_04_buying_checklist.png` — 함량·원료 규격·임상시험·판매 제품 일치 여부
-5. `pdrn_05_routine_order.png` — 일반적인 스킨케어 제형 순서
-6. `pdrn_06_evidence_levels.png` — 실험실·동물·임상·체계적 문헌고찰의 근거 구분
+## 장면별 SVG 시각자료 — GitHub 업로드 완료
+- `scene_01_mirror_product_choice.svg` — 화장대 앞 제품 비교
+- `scene_02_injection_vs_topical.svg` — 주사와 도포의 전달 경로
+- `scene_03_salmon_dna_source.svg` — PDRN 원료와 DNA
+- `scene_04_manufacturing_cleanroom.svg` — 제조 공정과 품질 관리
+- `scene_05_skin_barrier.svg` — 피부 장벽 단면
+- `scene_06_molecular_size.svg` — DNA 분자 크기
+- `scene_07_liposome_structure.svg` — 리포좀 구조
+- `scene_08_diffusion_test.svg` — 피부 투과 실험
+- `scene_09_price_comparison.svg` — 제품 가격 비교
+- `scene_10_ppm_label.svg` — PPM 함량 표시
+- `scene_11_ingredient_list.svg` — 전성분 확인
+- `scene_12_clinical_research.svg` — 임상 연구
+- `scene_13_eye_cream_study.svg` — 아이크림 도포 연구
+- `scene_14_purchase_checklist.svg` — 구매 체크리스트
+- `scene_15_skin_compatibility.svg` — 피부 적합성 테스트
+- `scene_16_skincare_order.svg` — 스킨케어 사용 순서
+- `scene_17_ad_claim_review.svg` — 광고 문구 검증
+- `scene_18_key_summary.svg` — 핵심 요약
+- `scene_19_final_purchase_check.svg` — 구매 전 최종 확인
+- `scene_20_yellow_chick_outro.svg` — 노랑이 연구소 마무리
 
-## 업로드 상태
-- PNG 6개는 작업 공간에 생성되어 파일 형식·해상도를 확인했습니다.
-- ZIP: `PDRN_visual_assets_recreated.zip`
-- **GitHub PNG 바이너리 업로드는 미완료**입니다. 현재 연결된 GitHub 쓰기 도구는 텍스트 blob만 직접 처리할 수 있고 로컬 PNG 바이트를 읽어 전달할 수 없습니다. 업로드 완료로 간주하지 않습니다.
+## 파일 형식과 품질 고지
+- 위 20개는 1920×1080 벡터 SVG 설명용 장면 그래픽입니다. 실사형 AI 사진이 아닙니다.
+- 각 SVG는 개별 파일로 저장소에 커밋했습니다.
+- PNG 인포그래픽 6개는 별도 로컬 제작본이며 아직 GitHub에 바이너리 업로드되지 않았습니다.
+- 이미지 생성으로 만든 4×5 장면 참고 시트도 개별 장면 사진으로 분할·업로드된 상태가 아닙니다.
 
-## 렌더링 검증
-- GitHub Actions run `48749286166`: success
-- Artifact `longform-video`, ID `16502694066`, 약 52MB, 만료 예정 2026-12-25 09:08 UTC.
-- Artifact 내부 `final.mp4`: H.264, 1920×1080, 30fps, 12분 05초.
-- 프레임 샘플 확인 결과 원본 Actions 영상은 Pixabay API 키 미설정으로 단색 그라데이션 배경만 사용했습니다. 렌더 성공과 시각적 완성은 별개입니다.
-- 새 인포그래픽 6종을 순서에 맞춰 배치하고 원본 음성·SRT 자막을 결합한 로컬 시각자료 보강본도 제작했습니다: `PDRN_롱폼_시각자료보강본.mp4` (1920×1080, 1fps 정지 슬라이드, 약 12분 05초). 1fps는 정지 인포그래픽 슬라이드용이며 일반 30fps 영상으로 오인하지 않습니다.
+## 핵심 수치와 과학적 주의
+- 리포좀 수치(약 125nm, 81.3%, 1.22배, 1.40배)는 특정 실험 제형의 결과이며 사람 대상 임상 효과가 아닙니다.
+- 500Da는 절대적인 피부 투과 경계가 아니라 경험적 설명 기준입니다.
+- PPM 환산은 질량비 기준 예시이며 제품별 표기 기준을 확인해야 합니다.
+- 사용 순서는 일반적인 제형 순서이며 PDRN만의 특별한 흡수 효과를 보장하지 않습니다.
 
-## 과학적 표현 제한
-- 리포좀 수치는 특정 제형의 in vitro 결과이며 사람 대상 임상 효과가 아닙니다.
-- 500Da는 절대적인 피부 투과 경계가 아닌 경험적 기준입니다.
-- PPM 환산은 질량비 예시이며 실제 제품의 표기 기준을 확인해야 합니다.
-- 사용 순서는 일반적인 제형 원칙이며 PDRN만의 특별한 흡수 효과를 보장하지 않습니다.
-- 실험실 그래픽은 실제 시설 촬영 사진이 아닙니다.
+## 업로드 검증
+- GitHub 파일 조회로 첫 번째 및 마지막 SVG 파일 존재를 확인했습니다.
+- 장면 파일 20개는 각각 별도 커밋으로 `longform` 브랜치에 반영했습니다.
