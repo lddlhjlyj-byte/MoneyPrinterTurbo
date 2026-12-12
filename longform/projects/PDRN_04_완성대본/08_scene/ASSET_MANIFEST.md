@@ -1,18 +1,37 @@
 # PDRN 롱폼 시각자료 인수인계
 
-## 제작 원본 (현재 ChatGPT 작업 공간에서 확인됨)
-- pdrn_01_injection_vs_topical.png — 주사와 도포의 전달 경로 비교
-- pdrn_02_liposome_study.png — 나노리포좀 연구 수치
-- pdrn_03_ppm_conversion.png — ppm 환산
-- pdrn_04_buying_checklist.png — 구매 체크리스트
-- pdrn_05_routine_order.png — 기초 사용 순서
-- a_crisp_high_resolution_clinical_laboratory_biote.png — 실험실 연출용 이미지
+## 프로젝트 기준 원고
+- 원고: `longform/inbox/PDRN_04_완성대본.md`
+- 브랜치: `longform`
+- 이미지 규격: 1920×1080 PNG (16:9)
+- 이번 세션에서 기존 시각자료를 대체할 새 파일 6개를 제작하고 PNG 형식 및 파일 존재를 확인했습니다.
 
-## 업로드 상태
-위 6개 원본은 작업 컨테이너에 실파일로 존재하고 PNG 형식도 확인했습니다. 다만 현재 GitHub 커넥터 호출 경로에서는 로컬 파일 바이트를 create_blob에 전달할 수 없어, 저장소에 PNG 바이너리를 올리지는 못했습니다. 이 문서는 PNG 업로드 완료 증명이 아닙니다.
+## 최신 제작본
+1. `pdrn_01_injection_vs_topical.png` — 주사 제품과 도포 화장품의 전달 경로 차이
+2. `pdrn_02_liposome_study.png` — 나노리포좀 연구 수치: 약 125nm, 캡슐화 효율 약 81.3%, 24시간 누적 투과량 약 1.22배, 피부 잔류량 약 1.40배
+3. `pdrn_03_ppm_conversion.png` — 질량 기준 ppm 환산: 0.1%=1,000ppm, 1%=10,000ppm, 10%=100,000ppm
+4. `pdrn_04_buying_checklist.png` — 함량·원료 규격·임상시험·판매 제품 일치 여부 확인
+5. `pdrn_05_routine_order.png` — 세안부터 자외선 차단까지 일반적인 제형 순서
+6. `pdrn_06_evidence_levels.png` — 실험실·동물·사람 대상 임상·체계적 문헌고찰 근거 구분
+
+## 로컬 파일 상태
+- 6개 PNG 모두 작업 컨테이너에 생성되어 있으며 각 파일은 1920×1080 PNG로 확인했습니다.
+- ZIP 묶음: `PDRN_visual_assets_recreated.zip`
+- ZIP 크기: 약 457KiB.
+- PNG 바이너리는 아직 GitHub에 업로드되지 않았습니다. 텍스트 파일 커넥터는 로컬 파일 바이트를 직접 읽지 못하므로 업로드 완료로 간주하지 않습니다.
+
+## 영상 렌더링 상태
+- GitHub Actions run: `48749286166`
+- 결과: `success`
+- Artifact: `longform-video`
+- 크기: 52,000,952 bytes (약 49.6MiB)
+- Artifact ID: `16502694066`
+- 만료 예정: 2026-12-25 09:08 UTC
+- 영상 보관 단계까지 성공했으나, Artifact ZIP 내부 MP4의 재생·화질 검수는 별도 확인이 필요합니다.
 
 ## 검수 주의
-- 5개 인포그래픽은 최종 한글 오탈자와 수치 표기 검수가 끝나기 전까지 승인본으로 취급하지 않습니다.
-- 실험실 이미지는 실제 공장·연구소 촬영본이 아닌 AI 연출 이미지입니다.
-- 연구 수치는 해당 연구의 실험 조건과 한계를 화면에 함께 표기합니다.
-- 검수되지 않은 콜라주 이미지는 사용하지 않습니다.
+- 리포좀 수치는 특정 실험 제형의 in vitro 결과이며 사람 대상 임상 효과로 표현하지 않습니다.
+- 500Da는 절대적인 피부 투과 경계가 아니라 경험적 설명 기준입니다.
+- PPM 환산은 질량비 기준 예시이며 제품의 실제 표기 기준을 확인해야 합니다.
+- 사용 순서는 일반적인 제형 원칙이며 PDRN만의 특별한 흡수 효과를 보장하지 않습니다.
+- 실험실 이미지는 실제 시설 촬영 사진이 아니라 설명용 그래픽입니다.
