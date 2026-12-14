@@ -1,7 +1,15 @@
 name: longform
-# longform/inbox 에 원고(.md)를 올리면 영상 초안을 만든다. 업로드·예약은 하지 않는다.
+# 롱폼(가로 16:9): 노랑이 + 사진/인포그래픽 + SunHi 음성(채널 음성). 업로드·예약은 하지 않는다.
+# 실행: Actions > longform > Run workflow (대본 파일명·영문 슬러그 입력). 대본(*대본.md)을 longform 브랜치에 올려도 실행된다.
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: "longform/inbox 안의 대본 파일명"
+        default: "PDRN_04_완성대본.md"
+      slug:
+        description: "영문 소문자 이름(파일 폴더용)"
+        default: "pdrn"
   push:
     branches: [longform]
     paths: [longform/inbox/*대본.md]
@@ -9,57 +17,55 @@ permissions:
   contents: write
 concurrency: longform
 jobs:
-  build:
+  render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: 설치
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-nanum
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q git+https://github.com/myshell-ai/MeloTTS.git@209145371cff8fc3bd60d7be902ea69cbdb7965a requests
-          python -m unidic download
-      - name: 새 원고 제작
-        env:
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          BEFORE: ${{ github.event.before }}
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q "edge-tts==7.2.3"
+          cd shorts-video && npm ci
+      - name: 대본 고르기
+        id: pick
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            ls -t longform/inbox/*대본.md 2>/dev/null | head -n 1 > changed.txt
+            echo "script=longform/inbox/${{ github.event.inputs.script }}" >> "$GITHUB_OUTPUT"
+            echo "slug=${{ github.event.inputs.slug }}" >> "$GITHUB_OUTPUT"
           else
-            git cat-file -e "$BEFORE" 2>/dev/null || BEFORE=HEAD~1
-            git -c core.quotepath=false diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'longform/inbox/*대본.md' > changed.txt
+            echo "script=$(ls -t longform/inbox/*대본.md | head -n 1)" >> "$GITHUB_OUTPUT"
+            echo "slug=lf" >> "$GITHUB_OUTPUT"
           fi
-          cat changed.txt
-          while IFS= read -r f; do
-            python longform/scripts/build.py "$f"
-          done < changed.txt
-      - name: 폰 확인용 미리보기 (540p, 공개 저장소에 올라감)
+      - name: 음성(SunHi)·렌더링
+        working-directory: shorts-video
+        run: |
+          python3 ../longform/scripts/make_cards.py "../${{ steps.pick.outputs.script }}" "${{ steps.pick.outputs.slug }}"
+          python3 scripts/tts_sync.py "src/longform-${{ steps.pick.outputs.slug }}.json"
+          mkdir -p ../longform/out
+          npx remotion render LongForm "../longform/out/${{ steps.pick.outputs.slug }}.mp4" --props="src/longform-${{ steps.pick.outputs.slug }}.json"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "../longform/out/${{ steps.pick.outputs.slug }}.mp4"
+          ffmpeg -i "../longform/out/${{ steps.pick.outputs.slug }}.mp4" -af volumedetect -vn -f null - 2>&1 | grep -E "mean_volume|max_volume"
+      - name: 폰 확인용 540p (공개 저장소에 올라감)
         run: |
           mkdir -p longform/preview
-          for f in longform/projects/*/09_video/final.mp4; do
-            n=$(basename "$(dirname "$(dirname "$f")")")
-            ffmpeg -v error -y -i "$f" -vf scale=-2:540 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -movflags +faststart "longform/preview/$n.mp4"
-          done
-      - name: 영상 보관
-        uses: actions/upload-artifact@v4
+          n=$(basename "${{ steps.pick.outputs.script }}" .md)
+          ffmpeg -v error -y -i "longform/out/${{ steps.pick.outputs.slug }}.mp4" -vf scale=-2:540 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -movflags +faststart "longform/preview/$n.mp4"
+      - uses: actions/upload-artifact@v4
         with:
           name: longform-video
-          path: |
-            longform/projects/*/09_video/final.mp4
-            longform/projects/*/06_voice/subtitles.srt
+          path: longform/out/*.mp4
           retention-days: 14
-      - name: 점검 결과 커밋
-        if: always()
+      - name: 미리보기 커밋
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add longform/preview/*.mp4 longform/projects/*/04_script longform/projects/*/05_narration longform/projects/*/10_verify longform/projects/*/08_scene/sources.json longform/projects/*/06_voice/subtitles.srt 2>/dev/null || true
-          git diff --cached --quiet || { git commit -m "chore: longform 점검 결과"; git pull --rebase --autostash origin longform; git push origin HEAD:longform; }
+          git add longform/preview/*.mp4
+          git diff --cached --quiet || { git commit -m "chore: longform 미리보기"; git pull --rebase --autostash origin longform; git push origin HEAD:longform; }

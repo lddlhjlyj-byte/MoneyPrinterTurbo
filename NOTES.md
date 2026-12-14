@@ -748,3 +748,10 @@ print(r.stderr[-3000:])
 - 확인: 채널 음성은 edge-tts `ko-KR-SunHiNeural`(쇼츠 `tts_sync.py`, 레티놀 시리즈 rate +30% 사용). 롱폼 build.py는 MeloTTS를 써서 채널 음성과 달랐음(잘못).
 - 확인: 노랑이 캐릭터는 Remotion `shorts-video/src/Character.tsx`. 레티놀 시리즈(`Retinal` 컴포지션, `retinal-first.yml`)가 "배경 사진 + 노랑이 + 제목 + 자막 + SunHi 음성" 형식이며 세로(9:16)임. 롱폼(16:9)은 가로 레이아웃이 필요함.
 - 미확인: 사진 원본 위치, 가로 노랑이 레이아웃의 렌더링 시간(12분 영상).
+
+## 2026-12-14 롱폼 재제작: 노랑이 + SunHi 음성 (longform 브랜치)
+- 변경: 롱폼 제작을 MeloTTS·단색 배경 방식에서 채널 형식으로 교체. `shorts-video/src/LongForm.tsx`(가로 1920x1080, 노랑이·제목·자막·효과음), 음성은 기존 `tts_sync.py`(edge-tts ko-KR-SunHiNeural, +10%), `longform/scripts/make_cards.py`가 대본→장면 JSON(대사 무변경, 장면별 표정·동작 지정). 워크플로 `longform.yml`을 Remotion 렌더링으로 교체.
+- 그림: 인포그래픽 6개 장면(2,7,8,10,14,16)은 코드로 만든 PNG, 나머지는 `longform/photos/PDRN_04_완성대본/NN.jpg`.
+- 한계(확인): NN.jpg 20장은 사용자가 대화에 보낸 모음 이미지(1672x941)를 잘라 3배 확대한 임시본. GitHub에는 원본이 없음. 원본 파일을 같은 이름(NN.jpg)으로 덮어쓰면 자동 반영됨.
+- 확인: 로컬 `remotion still`로 장면 4컷(사진 장면 2, 인포그래픽 장면 2)에서 노랑이·자막·그림 배치 확인. 전체 렌더링·실제 음성 길이는 미확인(모의 음성 기준 약 552초).
+- 미확인: 12분 렌더링 소요 시간, 실제 SunHi 음성 싱크, GPT 이미지 원본 대조.

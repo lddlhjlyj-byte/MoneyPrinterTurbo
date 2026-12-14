@@ -1,6 +1,7 @@
 import { Composition, Still } from "remotion";
 import { Banner, Profile, Thumbnail } from "./Assets";
 import { Retinal, calcRetinal } from "./Retinal";
+import { LongForm, calcLong } from "./LongForm";
 import retinal1 from "./retinal1.json";
 import { RetinalThumb } from "./RetinalThumb";
 import script from "./script.json";
@@ -15,6 +16,7 @@ import { calculateShortsMetadata, FPS, Shorts } from "./Shorts";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="LongForm" component={LongForm} durationInFrames={90} fps={30} width={1920} height={1080} defaultProps={{ part: 1, scenes: [] } as never} calculateMetadata={calcLong} />
       <Composition id="Retinal" component={Retinal} durationInFrames={90} fps={30} width={1080} height={1920} defaultProps={retinal1 as never} calculateMetadata={calcRetinal} />
       <Composition
         id="Shorts"
