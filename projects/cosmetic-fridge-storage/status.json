@@ -1,0 +1,47 @@
+{
+  "01_research": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-15 16:29"
+  },
+  "02_topic": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-15 16:29"
+  },
+  "03_plan": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-15 16:29"
+  },
+  "04_script": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-15 16:29"
+  },
+  "05_narration": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-15 16:29"
+  },
+  "06_voice": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-15 16:29"
+  },
+  "07_video": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-15 16:29"
+  },
+  "08_verify": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-15 16:29"
+  },
+  "09_publish": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-15 16:29"
+  }
+}
