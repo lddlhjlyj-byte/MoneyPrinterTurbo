@@ -667,12 +667,17 @@ export const CharacterTalking: React.FC<{
 };
 
 // 채널 프로필·배너용 정지 캐릭터
-export const CharacterStill: React.FC<{ mouth?: number }> = ({ mouth = 0.28 }) => (
+export const CharacterStill: React.FC<{ mouth?: number; mood?: Mood; gesture?: Gesture }> = ({
+  mouth = 0.28,
+  mood = "normal",
+  gesture = "idle",
+}) => (
   <CharacterView
     mouth={mouth}
-    gesture="idle"
+    mood={mood}
+    gesture={gesture}
     localFrame={30}
-    globalFrame={0}
+    globalFrame={gesture === "idle" ? 0 : 40}
     pose={BASE}
   />
 );

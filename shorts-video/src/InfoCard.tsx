@@ -482,7 +482,7 @@ const Progress: React.FC<{ n: number; total?: number }> = ({ n, total = 4 }) => 
   </div>
 );
 
-const ITEM_ICONS = {
+export const ITEM_ICONS = {
   faucet: <Faucet />,
   cream: <CreamJar />,
   bottle: <Bottle />,

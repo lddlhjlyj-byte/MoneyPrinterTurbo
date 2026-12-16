@@ -22,5 +22,6 @@
 | ampoule-cream-skin-type | 앰플·크림, 수부지와 악건성은 이렇게 다르게! | uploaded | 397 | [ampoule-cream-skin-type.md](final/ampoule-cream-skin-type.md) |
 | retinol-retinal-1 | 레티놀 vs 레티날 차이 1편 | 변신 2단계 vs 1단계, 뭐가 다를까? | uploaded | 200 | [retinol-retinal-1.md](final/retinol-retinal-1.md) |
 | retinol-retinal-2 | 레티날 vs 처방 성분, 125명 시험 자극은? (레티놀 vs 레티날 2편) | uploaded | 188 | [retinol-retinal-2.md](final/retinol-retinal-2.md) |
+| cosmetic-fridge-storage | 화장품 냉장 보관, 정말 괜찮을까요? 제품마다 달라요 | rendered | 160 | [cosmetic-fridge-storage.md](final/cosmetic-fridge-storage.md) |
 
 대본 원본을 찾지 못한 영상(미수집): vaseline-cheek-care-v2(대본 파일 오류), retinol-first-3, retinol-first-4
