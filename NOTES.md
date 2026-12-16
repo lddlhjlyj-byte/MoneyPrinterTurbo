@@ -719,3 +719,11 @@ print(r.stderr[-3000:])
 - 결과: retinol-first-3 34.5초(-17.8dB), retinol-first-4 30.8초(-18.2dB). 장면 사진 직접 확인(제목·자막·그림 배치). 음성 발음·싱크·전체 재생은 확인 전.
 - 배치: 3편 걱정 얼굴→수건 물기→완두콩 크림→마무리 / 4편 걱정 얼굴→크림 바르기→볼 감싸기→엄지. AI 표시 없음(일러스트풍).
 - 유튜브: 예전 사진판(48DIu_Tl0iM 12-10, 9LxrU7GdJ8U 12-12)을 Studio에서 삭제한 뒤 새 판 예약 필요(사용자 확인 대기).
+
+### 2026-12-16 진행 기록 (cosmetic-fridge-storage)
+- 12-15 세션 실수 기록: 저장소 시스템(cards.json·노랑이·edge-tts)을 읽지 않고 PIL 슬라이드쇼를 별도로 만들어 "완성"이라 보고함. 사용자 지적 후 기존 시스템으로 재작업. ElevenLabs는 사용하지 않음(NOTES 기존 결정: 무료 플랜 상업 불가)
+- 영상: 사용자 대본 원문 그대로(`pipeline/photo/pasted/2026-12-15-cosmetic-fridge-storage.txt`). 렌더링 33.5초, verify 통과(소리·길이·타이밍만). 음성 발음·자막 싱크는 확인 전
+- 대본 검사에 남은 항목(원문 유지): 금지어 '무조건', 숫자 없음, item 3개, hook 음성 42자. 화면 hook 줄1은 9자→"화장품 냉장고"(7자)로 고침(화면 글자라 수정)
+- 동작·표정: hook sad/tilt, item1 normal/shiver/pointR/cream, item2 normal/sway/both/bottle, item3 happy/rise/pointL/document, outro happy/bounce/wave
+- 사용자 지시(12-16): ①이번 건 업로드 → videoId Sz35nw_sEzk, 공개 예약 2026-12-16 18:30 KST(썸네일 지정 실패 로그는 없었으나 YouTube에서 직접 확인 전). 틱톡은 미등록 ②썸네일 전체 점검: 기존 41개가 같은 얼굴·같은 자세·같은 배경 템플릿이었음 → `Assets.tsx` Thumbnail을 영상별 색 5종·훅 표정·손동작·주제 그림·햇살 무늬·외곽선 큰 글자로 교체(이번 영상만 적용, 기존 영상 썸네일은 재생성 전)
+- 남은 지시: ③표정 48종(`pipeline/photo/pasted/2026-12-16-toning-expressions-48.png`)처럼 표정·동작 다양화 ④디자인·채널아트·캐릭터시트·음성 파일 분리 ⑤첨부 영상(쇼츠01_내고민엔누구_v2)처럼 배경·동작이 자연스럽게 → 아직 시작 전
