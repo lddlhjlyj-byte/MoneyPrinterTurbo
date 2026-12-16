@@ -542,5 +542,27 @@
    "Check the storage label first",
    "If you want to use cosmetics for a long time, check the storage label before using a refrigerator."
   ]
+ ],
+ "cosmetic-fridge-v2": [
+  [
+   "Cosmetic fridge / Is it really okay? / It depends on the product",
+   "Did you put expensive cosmetics in the fridge to save them? The formula may actually change."
+  ],
+  [
+   "1. Creams need caution - texture may change with temperature changes",
+   "Cosmetics may separate or change texture depending on temperature changes."
+  ],
+  [
+   "2. Not always - storage conditions vary by product",
+   "Vitamin C and retinol do not always need to be refrigerated. Storage conditions vary by product."
+  ],
+  [
+   "3. Check storage instructions - Avoid direct sunlight and high temperatures",
+   "First check the storage temperature on the product container, and avoid direct sunlight and high temperatures."
+  ],
+  [
+   "Check the storage instructions first",
+   "If you want your cosmetics to last longer, check the storage instructions first instead of the fridge."
+  ]
  ]
 }
