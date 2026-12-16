@@ -1,3 +1,10 @@
 {
-  "status": "pending"
+  "status": "pending",
+  "title": "화장품 냉장고에 넣으면 오히려 망가질 수 있어요",
+  "description": null,
+  "tags": null,
+  "thumbnail": "content/thumbnails/cosmetic-fridge-storage.png",
+  "queue_status": null,
+  "publishAt": null,
+  "sources": "08_verify/facts.md 참고(출처 URL 확인 전이면 게시 설명에 쓰지 않음)"
 }

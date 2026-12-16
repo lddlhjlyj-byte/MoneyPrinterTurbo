@@ -1,3 +1,36 @@
 {
-  "status": "pending"
+  "name": "cosmetic-fridge-storage",
+  "scenes": [
+    {
+      "no": 1,
+      "type": "hook",
+      "voice": "비싼 화장품 아끼려고 냉장고에 넣으셨나요? 오히려 제형이 변할 수 있습니다.",
+      "chars": 42
+    },
+    {
+      "no": 2,
+      "type": "item",
+      "voice": "화장품은 온도 변화에 따라 크림이 분리되거나 질감이 달라질 수 있습니다.",
+      "chars": 40
+    },
+    {
+      "no": 3,
+      "type": "item",
+      "voice": "비타민 C와 레티놀도 무조건 냉장 보관하는 건 아닙니다. 제품마다 보관 조건이 다릅니다.",
+      "chars": 49
+    },
+    {
+      "no": 4,
+      "type": "item",
+      "voice": "제품 용기에 적힌 보관 온도를 먼저 확인하고 직사광선과 고온을 피하세요.",
+      "chars": 40
+    },
+    {
+      "no": 5,
+      "type": "outro",
+      "voice": "화장품 오래 쓰고 싶다면 냉장고보다 보관 표시부터 확인하세요.",
+      "chars": 34
+    }
+  ],
+  "total_chars": 205
 }
