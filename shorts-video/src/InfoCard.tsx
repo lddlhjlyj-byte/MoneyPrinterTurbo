@@ -945,8 +945,8 @@ export const InfoCard: React.FC<InfoCardProps> = ({ scenes }) => {
         from += dur;
         return (
           <Sequence key={i} from={start} durationInFrames={dur} layout="none">
+            <SceneBg seed={seed} k={s.type === "hook" ? 0 : s.type === "outro" ? 4 : ((s as { n?: number }).n ?? i)} />
             <Fade total={dur}>
-              <SceneBg seed={seed} k={s.type === "hook" ? 0 : s.type === "outro" ? 4 : ((s as { n?: number }).n ?? i)} />
               <BeatPunch beats={beats}>
                 <SceneView s={s} dur={dur} />
               </BeatPunch>
