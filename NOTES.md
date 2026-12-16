@@ -727,3 +727,7 @@ print(r.stderr[-3000:])
 - 동작·표정: hook sad/tilt, item1 normal/shiver/pointR/cream, item2 normal/sway/both/bottle, item3 happy/rise/pointL/document, outro happy/bounce/wave
 - 사용자 지시(12-16): ①이번 건 업로드 → videoId Sz35nw_sEzk, 공개 예약 2026-12-16 18:30 KST(썸네일 지정 실패 로그는 없었으나 YouTube에서 직접 확인 전). 틱톡은 미등록 ②썸네일 전체 점검: 기존 41개가 같은 얼굴·같은 자세·같은 배경 템플릿이었음 → `Assets.tsx` Thumbnail을 영상별 색 5종·훅 표정·손동작·주제 그림·햇살 무늬·외곽선 큰 글자로 교체(이번 영상만 적용, 기존 영상 썸네일은 재생성 전)
 - 남은 지시: ③표정 48종(`pipeline/photo/pasted/2026-12-16-toning-expressions-48.png`)처럼 표정·동작 다양화 ④디자인·채널아트·캐릭터시트·음성 파일 분리 ⑤첨부 영상(쇼츠01_내고민엔누구_v2)처럼 배경·동작이 자연스럽게 → 아직 시작 전
+- (12-16 오후) 표정 47종 추가(`Expr.tsx`, 시트 `brand/character/expression-sheet.png`), 장면 배경 연출(`Bg.tsx`: 색 5종·햇살·방울·물결), 브랜드 폴더 `brand/`(캐릭터·채널아트·음성·디자인) 분리, `pipeline/brand_build.py`. 검사기 허용 표정은 Expr.tsx에서 자동 읽음
+- v2 영상 `cosmetic-fridge-v2`(동작·표정 hook worry / item1 caution / item2 think / item3 aha / outro greet) 업로드 videoId 0KE-U_CyE84, 공개 예약 2026-12-16 18:30 KST. 렌더 프레임 직접 확인(전환 중에도 배경 유지), 음성·자막 싱크는 확인 전
+- v1(Sz35nw_sEzk)은 같은 18:30 예약이 남아 있음. 비공개 전환 워크플로가 403으로 실패 → Studio에서 직접 삭제 필요. 그대로 두면 같은 주제 2개가 동시에 공개됨
+- 12-16 교훈: 배경을 Fade 안에 넣어 전환 때 흰 화면이 생김 → 밖으로 이동. 코드 변경만으로는 infocard 렌더링이 안 돌므로 workflow_dispatch(REST API)로 실행
