@@ -1,0 +1,102 @@
+{
+  "name": "cosmetic-fridge-v2",
+  "title": "화장품 냉장 보관, 정말 괜찮을까요? 제품마다 달라요",
+  "scenes": [
+    {
+      "no": 1,
+      "type": "hook",
+      "n": null,
+      "screen": {
+        "line1": "화장품 냉장고",
+        "line2": "정말 괜찮을까요?",
+        "warn": "제품마다 달라요"
+      },
+      "visual": {
+        "deco": "snow"
+      },
+      "direction": {
+        "move": "tilt",
+        "mood": "worry"
+      }
+    },
+    {
+      "no": 2,
+      "type": "item",
+      "n": 1,
+      "screen": {
+        "head": "크림은 주의",
+        "sub": "온도 변화에 질감 달라짐",
+        "tags": [
+          "냉장 주의",
+          "크림·오일"
+        ]
+      },
+      "visual": {
+        "icon": "cream"
+      },
+      "direction": {
+        "move": "shiver",
+        "gesture": "pointR",
+        "mood": "caution"
+      }
+    },
+    {
+      "no": 3,
+      "type": "item",
+      "n": 2,
+      "screen": {
+        "head": "무조건은 아냐",
+        "sub": "제품마다 보관 조건 달라요",
+        "tags": [
+          "비타민 C",
+          "레티놀"
+        ]
+      },
+      "visual": {
+        "icon": "bottle"
+      },
+      "direction": {
+        "move": "sway",
+        "gesture": "both",
+        "mood": "think"
+      }
+    },
+    {
+      "no": 4,
+      "type": "item",
+      "n": 3,
+      "screen": {
+        "head": "보관 표시 확인",
+        "sub": "직사광선·고온 피하기",
+        "tags": [
+          "온도 확인",
+          "빛·열 차단"
+        ]
+      },
+      "visual": {
+        "icon": "document"
+      },
+      "direction": {
+        "move": "rise",
+        "gesture": "pointL",
+        "mood": "aha"
+      }
+    },
+    {
+      "no": 5,
+      "type": "outro",
+      "n": null,
+      "screen": {
+        "sub": "저장하고 팔로우 · 노랑이 스킨랩",
+        "text": "보관표시부터\n확인하세요",
+        "note": "일반 정보이며 제품·피부 상태에 따라 다를 수 있습니다. 제품 설명서를 우선 확인하세요"
+      },
+      "visual": {},
+      "direction": {
+        "move": "bounce",
+        "gesture": "wave",
+        "mood": "greet"
+      }
+    }
+  ]
+}

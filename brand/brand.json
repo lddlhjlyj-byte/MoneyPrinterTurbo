@@ -1,0 +1,8 @@
+{
+ "channel": "노랑이 스킨랩",
+ "handle": "@noranglab",
+ "character": {"name": "노랑이", "outfit": "흰 가운", "moods": "character/moods.json", "sheet": "character/expression-sheet.png", "code": "shorts-video/src/Character.tsx, Expr.tsx"},
+ "voice": "voice/voice.json",
+ "design": {"palettes": "design/palettes.json", "fonts": {"hook": "Black Han Sans", "item": "Do Hyeon", "caption": "Jua", "license": "SIL OFL 1.1 (shorts-video/public/fonts/*-OFL.txt)"}, "code": "shorts-video/src/Bg.tsx, Assets.tsx"},
+ "channel_art": {"profile": "channel-art/profile.png", "banner": "channel-art/banner.png"}
+}

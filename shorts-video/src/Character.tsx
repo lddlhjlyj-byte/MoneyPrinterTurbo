@@ -67,7 +67,8 @@ const armTarget = (g: Gesture, f: number): { l: number; r: number } => {
   }
 };
 
-export type Mood = "normal" | "happy" | "sad" | "angry" | "shine" | "teary";
+import { EXPRS, ExprBrows, ExprEye, ExprFx, ExprMouth, ExprSweat, ExprTears, isExpr, ExprName } from "./Expr";
+export type Mood = "normal" | "happy" | "sad" | "angry" | "shine" | "teary" | ExprName;
 
 const SPARK = "M0,-28 Q4,-4 28,0 Q4,4 0,28 Q-4,4 -28,0 Q-4,-4 0,-28 Z";
 const HEART =
@@ -276,17 +277,33 @@ const CharacterView: React.FC<ViewProps> = ({
   const lidK = 1 - 0.93 * (pose.lid ?? 0);
   eyeScaleY *= lidK;
   const mo = Math.max(mouth, pose.mouthMin ?? 0);
-  const blushK = pose.blush ?? 0;
-  const lookX = pose.look ?? 0;
-  const lookYY = pose.lookY ?? 0;
+  const ex = isExpr(mood) ? EXPRS[mood] : null;
+  const blushK = Math.max(pose.blush ?? 0, ex?.blush ?? 0);
+  const lookX = (pose.look ?? 0) + (ex?.look?.[0] ?? 0);
+  const lookYY = (pose.lookY ?? 0) + (ex?.look?.[1] ?? 0);
 
   const w = 30 + 12 * mo;
   const h = 6 + 34 * mo;
-  const topCurve = mood === "happy" || mood === "shine" ? 16 : mood === "sad" || mood === "teary" ? -22 : mood === "angry" ? -14 : -5;
+  const topCurve = ex ? (ex.curve ?? 4) : mood === "happy" || mood === "shine" ? 16 : mood === "sad" || mood === "teary" ? -22 : mood === "angry" ? -14 : -5;
   const mouthPath = `M ${-w} 0 Q 0 ${topCurve} ${w} 0 C ${w} ${h * 1.35} ${-w} ${h * 1.35} ${-w} 0 Z`;
 
   const eye = (cx: number, key: string) => {
     const left = key === "l";
+    if (ex) {
+      const dirE = left ? 1 : -1;
+      const sadE = ex.lid === "sad";
+      const polyE = ex.lid
+        ? [[cx - dirE * 110, 170], [cx + dirE * 110, 170], [cx + dirE * 110, sadE ? 215 : 285], [cx - dirE * 110, sadE ? 285 : 215]].map((q) => q.join(",")).join(" ")
+        : "";
+      return (
+        <g key={key}>
+          <g transform={`translate(${cx},300) scale(${eyeGrow},${eyeScaleY * eyeGrow}) translate(${-cx},-300)`}>
+            <ExprEye kind={ex.eye} cx={cx} left={left} />
+          </g>
+          {ex.lid ? <polygon points={polyE} fill={SKIN} /> : null}
+        </g>
+      );
+    }
     const arc = (
       <path
         key={key}
@@ -509,7 +526,14 @@ const CharacterView: React.FC<ViewProps> = ({
                     {eye(175, "l")}
                     {eye(425, "r")}
                   </g>
-                  <g transform="translate(300,478)">
+                  {ex?.brow ? <ExprBrows kind={ex.brow} /> : null}
+                  {ex?.tear ? <ExprTears kind={ex.tear} /> : null}
+                  {ex && ex.mouth !== "open" && mo <= 0.2 ? (
+                    <g transform="translate(300,478)">
+                      <ExprMouth kind={ex.mouth} />
+                    </g>
+                  ) : null}
+                  <g transform="translate(300,478)" style={{ display: ex && ex.mouth !== "open" && mo <= 0.2 ? "none" : undefined }}>
                     <clipPath id="mouthClip">
                       <path d={mouthPath} />
                     </clipPath>
@@ -579,6 +603,8 @@ const CharacterView: React.FC<ViewProps> = ({
                     />
                   </g>
                 ) : null}
+                {ex?.sweat ? <g transform={`translate(0,${HEAD_Y + 12 * Math.abs(Math.sin(f * 0.2))})`}><ExprSweat /></g> : null}
+                {ex?.fx ? <g transform={`translate(0,${HEAD_Y})`}><ExprFx kind={ex.fx} f={f} /></g> : null}
                 {pose.fx ? <Fx kind={pose.fx} f={f} /> : null}
               </g>
               {pose.front ? (

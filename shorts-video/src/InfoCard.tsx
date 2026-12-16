@@ -54,6 +54,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { SceneBg } from "./Bg";
 
 const FONT =
   '"Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
@@ -920,6 +921,7 @@ const CharLayer: React.FC<{ s: Scene; start: number; dur: number }> = ({
 export const InfoCard: React.FC<InfoCardProps> = ({ scenes }) => {
   const { fps } = useVideoConfig();
   let from = 0;
+  const seed = ((scenes.find((x) => x.type === "hook") as { line1?: string } | undefined)?.line1 ?? "noranglab");
   return (
     <AbsoluteFill
       name="InfoCard"
@@ -944,6 +946,7 @@ export const InfoCard: React.FC<InfoCardProps> = ({ scenes }) => {
         return (
           <Sequence key={i} from={start} durationInFrames={dur} layout="none">
             <Fade total={dur}>
+              <SceneBg seed={seed} k={s.type === "hook" ? 0 : s.type === "outro" ? 4 : ((s as { n?: number }).n ?? i)} />
               <BeatPunch beats={beats}>
                 <SceneView s={s} dur={dur} />
               </BeatPunch>

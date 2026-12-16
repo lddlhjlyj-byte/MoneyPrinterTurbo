@@ -1,6 +1,6 @@
 {
- "name": "cosmetic-fridge-storage",
- "title": "화장품 냉장고에 넣으면 오히려 망가질 수 있어요",
+ "name": "cosmetic-fridge-v2",
+ "title": "화장품 냉장 보관, 정말 괜찮을까요? 제품마다 달라요",
  "hashtags": [
   "#Shorts",
   "#화장품보관",
@@ -25,7 +25,7 @@
    "line2": "정말 괜찮을까요?",
    "warn": "제품마다 달라요",
    "deco": "snow",
-   "mood": "sad",
+   "mood": "worry",
    "move": "tilt",
    "voice": "비싼 화장품 아끼려고 냉장고에 넣으셨나요? 오히려 제형이 변할 수 있습니다."
   },
@@ -36,7 +36,7 @@
    "icon": "cream",
    "move": "shiver",
    "gesture": "pointR",
-   "mood": "normal",
+   "mood": "caution",
    "head": "크림은 주의",
    "sub": "온도 변화에 질감 달라짐",
    "tags": [
@@ -52,7 +52,7 @@
    "icon": "bottle",
    "move": "sway",
    "gesture": "both",
-   "mood": "normal",
+   "mood": "think",
    "head": "무조건은 아냐",
    "sub": "제품마다 보관 조건 달라요",
    "tags": [
@@ -68,7 +68,7 @@
    "icon": "document",
    "move": "rise",
    "gesture": "pointL",
-   "mood": "happy",
+   "mood": "aha",
    "head": "보관 표시 확인",
    "sub": "직사광선·고온 피하기",
    "tags": [
@@ -83,7 +83,7 @@
    "text": "보관표시부터\n확인하세요",
    "sub": "저장하고 팔로우 · 노랑이 스킨랩",
    "note": "일반 정보이며 제품·피부 상태에 따라 다를 수 있습니다. 제품 설명서를 우선 확인하세요",
-   "mood": "happy",
+   "mood": "greet",
    "move": "bounce",
    "gesture": "wave",
    "voice": "화장품 오래 쓰고 싶다면 냉장고보다 보관 표시부터 확인하세요."

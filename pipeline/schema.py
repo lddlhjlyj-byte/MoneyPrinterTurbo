@@ -11,7 +11,14 @@ TYPES = {"hook", "why", "signs", "title", "item", "summary", "outro"}
 ICONS = {"faucet", "cream", "bottle", "humidifier", "patch", "heater", "mirror", "pimple", "calendar", "hand", "stop", "clinic", "document", "cotton", "clock"}  # InfoCard.tsx ITEM_ICONS
 SIGN_ICONS = {"wrinkle", "flake", "tight"}
 KINDS = {"capsule", "bottle", "sun", "winter"}
-MOODS = {"normal", "happy", "sad", "angry", "shine", "teary"}  # Character.tsx Mood
+import re as _re
+_expr = open(__file__.replace("pipeline/schema.py", "shorts-video/src/Expr.tsx"), encoding="utf-8").read() if False else None
+def _expr_keys():
+    from pathlib import Path
+    t = (Path(__file__).resolve().parents[1] / "shorts-video/src/Expr.tsx").read_text("utf-8")
+    body = t.split("export const EXPRS = {")[1].split("} satisfies")[0]
+    return set(_re.findall(r"^  (\w+): \{ eye:", body, _re.M))
+MOODS = {"normal", "happy", "sad", "angry", "shine", "teary"} | _expr_keys()  # Character.tsx Mood + Expr.tsx 47종
 GESTURES = {"idle", "up", "pointR", "pointL", "count", "wave", "both", "cheer", "shy"}
 DECOS = {"snow"}
 BASE_MOVES = {"run", "rise", "spinJump", "tremble", "bounce", "shiver", "tilt", "sway", "hop3", "nod"}

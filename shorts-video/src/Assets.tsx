@@ -66,16 +66,9 @@ const scenes = (cardsData as { scenes: Sc[] }).scenes;
 const hook = (scenes.find((s) => s.type === "hook") ?? {}) as Sc;
 const item1 = scenes.find((s) => s.type === "item");
 
-// 영상 이름으로 고르는 색 조합(같은 이름이면 항상 같은 색)
-const PALETTES = [
-  { bg: "#FFF3C4", ray: "#FFE48A", accent: "#E8A100", ink: "#2B1B00" },
-  { bg: "#DDF1FF", ray: "#BFE3FF", accent: "#1E88D8", ink: "#06263F" },
-  { bg: "#FFE0EA", ray: "#FFC4D6", accent: "#E0457B", ink: "#3F0B22" },
-  { bg: "#E6E0FF", ray: "#D2C7FF", accent: "#7456E0", ink: "#1E1245" },
-  { bg: "#DDF6E4", ray: "#BDEBCB", accent: "#2FA25A", ink: "#0B2F1A" },
-];
+import { palFor } from "./Bg";
 const name = (cardsData as { name: string }).name;
-const pal = PALETTES[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % PALETTES.length];
+const pal = palFor(((scenes.find((x) => x.type === "hook") as Sc | undefined)?.line1 ?? name), 0);
 const THUMB_GESTURES: Gesture[] = ["pointR", "up", "both", "wave", "pointL"];
 const gesture = THUMB_GESTURES[[...name].reduce((a, c) => a + c.charCodeAt(0) * 3, 0) % THUMB_GESTURES.length];
 

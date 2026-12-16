@@ -1,0 +1,219 @@
+[
+ {
+  "key": "normal",
+  "label": "기본"
+ },
+ {
+  "key": "greet",
+  "label": "인사"
+ },
+ {
+  "key": "explain",
+  "label": "설명"
+ },
+ {
+  "key": "joy",
+  "label": "기쁨"
+ },
+ {
+  "key": "lol",
+  "label": "빵터짐"
+ },
+ {
+  "key": "excited",
+  "label": "신남"
+ },
+ {
+  "key": "wink",
+  "label": "윙크"
+ },
+ {
+  "key": "crush",
+  "label": "반함"
+ },
+ {
+  "key": "kiss",
+  "label": "뽀뽀"
+ },
+ {
+  "key": "moved",
+  "label": "감동"
+ },
+ {
+  "key": "bright",
+  "label": "초롱초롱"
+ },
+ {
+  "key": "bliss",
+  "label": "행복"
+ },
+ {
+  "key": "surprise",
+  "label": "놀람"
+ },
+ {
+  "key": "startle",
+  "label": "깜짝"
+ },
+ {
+  "key": "shock",
+  "label": "충격"
+ },
+ {
+  "key": "curious",
+  "label": "궁금"
+ },
+ {
+  "key": "think",
+  "label": "생각중"
+ },
+ {
+  "key": "aha",
+  "label": "아하!"
+ },
+ {
+  "key": "correct",
+  "label": "정답"
+ },
+ {
+  "key": "wrong",
+  "label": "땡"
+ },
+ {
+  "key": "caution",
+  "label": "주의"
+ },
+ {
+  "key": "worry",
+  "label": "걱정"
+ },
+ {
+  "key": "gloom",
+  "label": "시무룩"
+ },
+ {
+  "key": "depress",
+  "label": "우울"
+ },
+ {
+  "key": "welling",
+  "label": "울먹"
+ },
+ {
+  "key": "sob",
+  "label": "엉엉"
+ },
+ {
+  "key": "cry",
+  "label": "ㅠㅠ"
+ },
+ {
+  "key": "miffed",
+  "label": "발끈"
+ },
+ {
+  "key": "yell",
+  "label": "버럭"
+ },
+ {
+  "key": "firm",
+  "label": "단호"
+ },
+ {
+  "key": "passion",
+  "label": "열정"
+ },
+ {
+  "key": "confident",
+  "label": "자신감"
+ },
+ {
+  "key": "shrug",
+  "label": "으쓱"
+ },
+ {
+  "key": "doubt",
+  "label": "의심"
+ },
+ {
+  "key": "glare",
+  "label": "째려봄"
+ },
+ {
+  "key": "shy",
+  "label": "부끄"
+ },
+ {
+  "key": "awkward",
+  "label": "어색"
+ },
+ {
+  "key": "embarrassed",
+  "label": "민망"
+ },
+ {
+  "key": "panic",
+  "label": "당황"
+ },
+ {
+  "key": "trouble",
+  "label": "곤란"
+ },
+ {
+  "key": "hush",
+  "label": "쉿"
+ },
+ {
+  "key": "yum",
+  "label": "맛있다"
+ },
+ {
+  "key": "sleepy",
+  "label": "졸림"
+ },
+ {
+  "key": "tired",
+  "label": "피곤"
+ },
+ {
+  "key": "blank",
+  "label": "멍"
+ },
+ {
+  "key": "dizzy",
+  "label": "어질어질"
+ },
+ {
+  "key": "faint",
+  "label": "기절"
+ },
+ {
+  "key": "rush",
+  "label": "후다닥"
+ },
+ {
+  "key": "happy",
+  "label": "웃음",
+  "legacy": true
+ },
+ {
+  "key": "sad",
+  "label": "슬픔",
+  "legacy": true
+ },
+ {
+  "key": "angry",
+  "label": "화남",
+  "legacy": true
+ },
+ {
+  "key": "shine",
+  "label": "반짝",
+  "legacy": true
+ },
+ {
+  "key": "teary",
+  "label": "눈물",
+  "legacy": true
+ }
+]
