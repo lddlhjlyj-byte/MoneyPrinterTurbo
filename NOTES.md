@@ -731,3 +731,4 @@ print(r.stderr[-3000:])
 - v2 영상 `cosmetic-fridge-v2`(동작·표정 hook worry / item1 caution / item2 think / item3 aha / outro greet) 업로드 videoId 0KE-U_CyE84, 공개 예약 2026-12-16 18:30 KST. 렌더 프레임 직접 확인(전환 중에도 배경 유지), 음성·자막 싱크는 확인 전
 - v1(Sz35nw_sEzk)은 같은 18:30 예약이 남아 있음. 비공개 전환 워크플로가 403으로 실패 → Studio에서 직접 삭제 필요. 그대로 두면 같은 주제 2개가 동시에 공개됨
 - 12-16 교훈: 배경을 Fade 안에 넣어 전환 때 흰 화면이 생김 → 밖으로 이동. 코드 변경만으로는 infocard 렌더링이 안 돌므로 workflow_dispatch(REST API)로 실행
+- (12-17) 채널 프로필·배너 새 디자인(`Assets.tsx` Profile·Banner, 결과 `brand/channel-art/`): 햇살 배경, 노랑이 인사·윙크·아하 표정, 문구 "피부과 시술 · 화장품 사용법, 1분 정리". 유튜브 적용은 미확인(스튜디오에서 사용자가 직접 업로드)
