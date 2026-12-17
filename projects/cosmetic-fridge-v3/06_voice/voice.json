@@ -1,0 +1,48 @@
+{
+  "engine": "edge-tts",
+  "voice": "ko-KR-SunHiNeural",
+  "rate": "+40%",
+  "scenes": [
+    {
+      "no": 1,
+      "audio": "voice/00.mp3",
+      "seconds": 6.0,
+      "speechStart": 0.16,
+      "speechEnd": 4.5,
+      "text": "비싼 화장품 아끼려고 냉장고에 넣으셨나요? 오히려 제형이 변할 수 있습니다."
+    },
+    {
+      "no": 2,
+      "audio": "voice/01.mp3",
+      "seconds": 5.0,
+      "speechStart": 0.18,
+      "speechEnd": 3.62,
+      "text": "화장품은 온도 변화에 따라 크림이 분리되거나 질감이 달라질 수 있습니다."
+    },
+    {
+      "no": 3,
+      "audio": "voice/02.mp3",
+      "seconds": 6.5,
+      "speechStart": 0.17,
+      "speechEnd": 5.12,
+      "text": "비타민 C와 레티놀도 무조건 냉장 보관하는 건 아닙니다. 제품마다 보관 조건이 다릅니다."
+    },
+    {
+      "no": 4,
+      "audio": "voice/03.mp3",
+      "seconds": 5.0,
+      "speechStart": 0.17,
+      "speechEnd": 3.84,
+      "text": "제품 용기에 적힌 보관 온도를 먼저 확인하고 직사광선과 고온을 피하세요."
+    },
+    {
+      "no": 5,
+      "audio": "voice/04.mp3",
+      "seconds": 4.5,
+      "speechStart": 0.18,
+      "speechEnd": 3.25,
+      "text": "화장품 오래 쓰고 싶다면 냉장고보다 보관 표시부터 확인하세요."
+    }
+  ],
+  "subtitles": "비트 자막: shorts-video/src/Beats.tsx가 voice 문장 단위로 자동 분할(별도 자막 파일 없음)"
+}
