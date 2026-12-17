@@ -33,10 +33,10 @@ export const Banner: React.FC = () => (
     <Rays size={3400} left={-420} top={-1000} bg="#FFF3C4" ray="#FFE48A" />
     <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 50%, #ffffffcc 0%, #ffffff00 55%)" }} />
     {/* 양옆 장식 캐릭터: 표정이 서로 다름 */}
-    <div style={{ position: "absolute", left: 60, top: 470, scale: 0.55, transformOrigin: "0 0" }}>
+    <div style={{ position: "absolute", left: 60, top: 585, scale: 0.55, transformOrigin: "0 0" }}>
       <CharacterStill mouth={0.3} mood="wink" gesture="pointR" />
     </div>
-    <div style={{ position: "absolute", left: 2560 - 60 - 560 * 0.55, top: 470, scale: 0.55, transformOrigin: "0 0" }}>
+    <div style={{ position: "absolute", left: 2560 - 60 - 560 * 0.55, top: 585, scale: 0.55, transformOrigin: "0 0" }}>
       <CharacterStill mouth={0.3} mood="aha" gesture="up" />
     </div>
     {/* 안전 영역 */}
