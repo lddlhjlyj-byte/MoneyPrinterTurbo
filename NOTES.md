@@ -733,3 +733,5 @@ print(r.stderr[-3000:])
 - 12-16 교훈: 배경을 Fade 안에 넣어 전환 때 흰 화면이 생김 → 밖으로 이동. 코드 변경만으로는 infocard 렌더링이 안 돌므로 workflow_dispatch(REST API)로 실행
 - (12-17) 채널 프로필·배너 새 디자인(`Assets.tsx` Profile·Banner, 결과 `brand/channel-art/`): 햇살 배경, 노랑이 인사·윙크·아하 표정, 문구 "피부과 시술 · 화장품 사용법, 1분 정리". 유튜브 적용은 미확인(스튜디오에서 사용자가 직접 업로드)
 - (12-17) 기존 썸네일 재생성: `Thumbnail`이 영상별 cards를 props로 받도록 바꾸고 `shorts-video/scripts/thumbs.mjs`로 한 번에 렌더링. 37개 교체(영상별 색·표정·손동작·주제 그림). 제외 5개(retinol-first-3·4, retinol-retinal-1·2, sunscreen-02-cleansing)는 cards.json이 없어 그대로. 이미 올라간 영상의 유튜브 썸네일은 바뀌지 않음(재지정 필요, 미실행). 사용법: `cd shorts-video && CHROME=<브라우저> node scripts/thumbs.mjs <출력폴더> <cards.json들>`
+
+- 2026-12-18 음성 속도 원칙 위반 수정: cosmetic-fridge-storage·v2는 `tts.py` 기본 +10%로 만들어짐(확인함: projects/*/06_voice/voice.json rate +10%). 기존 원칙은 +40%(12-02 확정). tts.py RATE·project.py 기본값·brand/voice를 +40%로 고치고 CLAUDE.md에 원칙 추가. cosmetic-fridge-v3로 재렌더링(결과는 아래 기록). 음성 청취·싱크는 확인 전

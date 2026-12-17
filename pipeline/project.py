@@ -151,7 +151,7 @@ def sync(slug, cards=None, with_verify=True):
     base = pdir(slug)
     if cards:
         _w(base / "06_voice/voice.json", {
-            "engine": "edge-tts", "voice": "ko-KR-SunHiNeural", "rate": "+10%",
+            "engine": "edge-tts", "voice": "ko-KR-SunHiNeural", "rate": "+40%",
             "scenes": [{"no": i + 1, "audio": s.get("audio"), "seconds": s.get("seconds"),
                         "speechStart": s.get("speechStart"), "speechEnd": s.get("speechEnd"), "text": s["voice"]}
                        for i, s in enumerate(cards["scenes"])],

@@ -6,7 +6,7 @@ from pathlib import Path
 import edge_tts
 
 VOICE = "ko-KR-SunHiNeural"
-RATE = "+10%"  # 쇼츠는 살짝 빠르게
+RATE = "+40%"  # 노랑이 음성 속도 원칙: 항상 +40% (2026-12-02 확정, 2026-12-17 사용자 재지적). 바꾸지 않는다
 CARDS = Path("src/cards.json")
 OUT = Path("public/voice")
 OUT.mkdir(parents=True, exist_ok=True)
