@@ -735,3 +735,4 @@ print(r.stderr[-3000:])
 - (12-17) 기존 썸네일 재생성: `Thumbnail`이 영상별 cards를 props로 받도록 바꾸고 `shorts-video/scripts/thumbs.mjs`로 한 번에 렌더링. 37개 교체(영상별 색·표정·손동작·주제 그림). 제외 5개(retinol-first-3·4, retinol-retinal-1·2, sunscreen-02-cleansing)는 cards.json이 없어 그대로. 이미 올라간 영상의 유튜브 썸네일은 바뀌지 않음(재지정 필요, 미실행). 사용법: `cd shorts-video && CHROME=<브라우저> node scripts/thumbs.mjs <출력폴더> <cards.json들>`
 
 - 2026-12-18 음성 속도 원칙 위반 수정: cosmetic-fridge-storage·v2는 `tts.py` 기본 +10%로 만들어짐(확인함: projects/*/06_voice/voice.json rate +10%). 기존 원칙은 +40%(12-02 확정). tts.py RATE·project.py 기본값·brand/voice를 +40%로 고치고 CLAUDE.md에 원칙 추가. cosmetic-fridge-v3로 재렌더링(결과는 아래 기록). 음성 청취·싱크는 확인 전
+- 2026-12-18 v3(+40%) 렌더링 성공: 27.0초(v2는 33.5초, +10%), verify 통과(-18.2dB). 음성 청취·싱크 확인 전. 업로드 안 함(v1·v2가 이미 공개 → 중복 방지). 원칙 추가: 같은 내용 재업로드 금지·작업 전 기록 직접 확인·모델 분담(CLAUDE.md), pipeline/preflight.py 신규
