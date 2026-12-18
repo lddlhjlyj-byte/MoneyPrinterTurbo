@@ -1,0 +1,10 @@
+{
+  "status": "pending",
+  "title": "비판텐 쓰기 전에 꼭 확인하세요",
+  "description": null,
+  "tags": null,
+  "thumbnail": "content/thumbnails/bepanthen-no-mix.png",
+  "queue_status": null,
+  "publishAt": null,
+  "sources": "08_verify/facts.md 참고(출처 URL 확인 전이면 게시 설명에 쓰지 않음)"
+}

@@ -1,0 +1,99 @@
+{
+  "name": "bepanthen-no-mix",
+  "title": "비판텐 쓰기 전에 꼭 확인하세요",
+  "scenes": [
+    {
+      "no": 1,
+      "type": "hook",
+      "n": null,
+      "screen": {
+        "line1": "비판텐,",
+        "line2": "쓰기 전 꼭 확인!",
+        "warn": ""
+      },
+      "visual": {},
+      "direction": {
+        "move": "shakeNo",
+        "mood": "caution"
+      }
+    },
+    {
+      "no": 2,
+      "type": "item",
+      "n": 1,
+      "screen": {
+        "head": "핵심 성분",
+        "sub": "덱스판테놀 5%",
+        "tags": [
+          "연고 제형",
+          "유분감"
+        ]
+      },
+      "visual": {
+        "icon": "bottle"
+      },
+      "direction": {
+        "move": "shiver",
+        "gesture": "pointR",
+        "mood": "think"
+      }
+    },
+    {
+      "no": 3,
+      "type": "item",
+      "n": 2,
+      "screen": {
+        "head": "지성·여드름 피부",
+        "sub": "얼굴 전체에 두껍게 X",
+        "tags": [
+          "모공 막힘",
+          "좁쌀 여드름"
+        ]
+      },
+      "visual": {
+        "icon": "pimple"
+      },
+      "direction": {
+        "move": "worry",
+        "gesture": "both",
+        "mood": "worry"
+      }
+    },
+    {
+      "no": 4,
+      "type": "item",
+      "n": 3,
+      "screen": {
+        "head": "단독으로 얇게",
+        "sub": "필요한 부위에만",
+        "tags": [
+          "섞지 않기",
+          "소량"
+        ]
+      },
+      "visual": {
+        "icon": "cream"
+      },
+      "direction": {
+        "move": "applyCream",
+        "gesture": "pointL",
+        "mood": "happy"
+      }
+    },
+    {
+      "no": 5,
+      "type": "outro",
+      "n": null,
+      "screen": {
+        "sub": "구독으로 노랑이의 힘이 되어 주세요",
+        "text": "노랑이를\n키워주세요",
+        "note": "일반 정보이며 피부 상태에 따라 다를 수 있습니다. 이상이 생기면 사용을 중단하고 전문의와 상담하세요"
+      },
+      "visual": {},
+      "direction": {
+        "move": "love",
+        "mood": "shine"
+      }
+    }
+  ]
+}

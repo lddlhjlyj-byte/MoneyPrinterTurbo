@@ -1,0 +1,48 @@
+{
+  "engine": "edge-tts",
+  "voice": "ko-KR-SunHiNeural",
+  "rate": "+40%",
+  "scenes": [
+    {
+      "no": 1,
+      "audio": "voice/00.mp3",
+      "seconds": 4.0,
+      "speechStart": 0.15,
+      "speechEnd": 2.4,
+      "text": "비판텐 쓰기 전에 꼭 !!!확인하세요."
+    },
+    {
+      "no": 2,
+      "audio": "voice/01.mp3",
+      "seconds": 11.5,
+      "speechStart": 0.17,
+      "speechEnd": 10.26,
+      "text": "비판텐의 핵심 성분은 덱스판테놀 5%입니다. 하지만 유분감이 있는 연고 제형이라는 점도 중요합니다. 레티놀이나 AHA·BHA를 사용한다면 피부 자극에 더욱 주의하세요."
+    },
+    {
+      "no": 3,
+      "audio": "voice/02.mp3",
+      "seconds": 7.0,
+      "speechStart": 0.17,
+      "speechEnd": 5.79,
+      "text": "특히 지성이나 여드름 피부라면 얼굴 전체에 두껍게 바르지 마세요. 답답함이나 트러블이 생길 수 있습니다."
+    },
+    {
+      "no": 4,
+      "audio": "voice/03.mp3",
+      "seconds": 8.5,
+      "speechStart": 0.17,
+      "speechEnd": 6.8,
+      "text": "비판텐을 화장품과 섞어 바르기보다는 필요한 부위에 단독으로 얇게 바르세요. 많이 바른다고 효과가 더 좋아지는 건 아닙니다!"
+    },
+    {
+      "no": 5,
+      "audio": "voice/04.mp3",
+      "seconds": 6.0,
+      "speechStart": 0.16,
+      "speechEnd": 4.72,
+      "text": "다음 피부 팁이 궁금하다면 구독을 눌러 노랑이를 키워주세요. 노랑이의 힘이 되어 주세요!"
+    }
+  ],
+  "subtitles": "비트 자막: shorts-video/src/Beats.tsx가 voice 문장 단위로 자동 분할(별도 자막 파일 없음)"
+}
