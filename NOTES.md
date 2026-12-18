@@ -736,3 +736,4 @@ print(r.stderr[-3000:])
 
 - 2026-12-18 음성 속도 원칙 위반 수정: cosmetic-fridge-storage·v2는 `tts.py` 기본 +10%로 만들어짐(확인함: projects/*/06_voice/voice.json rate +10%). 기존 원칙은 +40%(12-02 확정). tts.py RATE·project.py 기본값·brand/voice를 +40%로 고치고 CLAUDE.md에 원칙 추가. cosmetic-fridge-v3로 재렌더링(결과는 아래 기록). 음성 청취·싱크는 확인 전
 - 2026-12-18 v3(+40%) 렌더링 성공: 27.0초(v2는 33.5초, +10%), verify 통과(-18.2dB). 음성 청취·싱크 확인 전. 업로드 안 함(v1·v2가 이미 공개 → 중복 방지). 원칙 추가: 같은 내용 재업로드 금지·작업 전 기록 직접 확인·모델 분담(CLAUDE.md), pipeline/preflight.py 신규
+- 2026-12-18 비판텐 대본(사용자 원문 pasted/2026-12-18-bepanthen.txt 보관): 문구 그대로 projects/bepanthen-no-mix/04_script/cards.json 초안(제목·해시태그·화면글자·outro 화면글자는 내가 만듦). 렌더링 안 함(사용자 확인 전). validate: voice 269자(한도 170 초과), 후킹 41자, outro 저장·팔로우 유도 없음 — 사용자 대본이라 수정 안 함. dup_check 겹침 없음, 단 vaseline-face-check의 '여드름 피부 얼굴 피하기'와 일부 조언 겹침(직접 읽어 확인). 효능 문구 전부 출처 미확인. 동작·표정: hook firm/shakeNo, item1 caution/shiver/pointR/stop, item2 worry/worry/both/pimple, outro happy/waveBoth
