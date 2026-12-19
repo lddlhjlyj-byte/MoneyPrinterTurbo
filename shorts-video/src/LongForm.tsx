@@ -7,18 +7,23 @@ import { MOVES, MoveName, naturalize } from "./choreo";
 import { FONT_CAP, FONT_HEAD } from "./fonts";
 import { MOTIONS, MotionName, isMotion } from "./motions";
 
-export type LScene = { voice: string; caps: string[]; title: string; image: string; kind: "photo" | "info"; mood: Mood; move: MoveName | MotionName; gesture: Gesture; seconds?: number; audio?: string; capStarts?: number[] };
+export type LScene = { voice: string; caps: string[]; title: string; image: string; kind: "photo" | "info"; mood: Mood; move: MoveName | MotionName; gesture: Gesture; acts?: { mood: Mood; move: MoveName | MotionName; gesture: Gesture }[]; seconds?: number; audio?: string; capStarts?: number[] };
 export type LProps = { part: number; series?: string; scenes: LScene[] };
 const secs = (s: LScene) => s.seconds ?? 3;
 export const calcLong = ({ props }: { props: LProps }) => ({ durationInFrames: props.scenes.reduce((a, s) => a + Math.round(secs(s) * 30), 0) });
 const INK = "#1B1416";
 const W = 1920, H = 1080;
 
-const Mascot: React.FC<{ s: LScene; start: number; dur: number; left: number; top: number; scale: number }> = ({ s, start, dur, left, top, scale }) => {
+const Mascot: React.FC<{ s: LScene; start: number; dur: number; left: number; top: number; scale: number; starts: number[] }> = ({ s, start, dur, left, top, scale, starts }) => {
   const f = useCurrentFrame();
-  const raw = (ff: number, D: number) => (isMotion(s.move) ? MOTIONS[s.move].fn(ff, D) : MOVES[s.move](ff, D));
-  const p = naturalize(raw)(f, dur);
-  const common = { gesture: s.gesture, offset: start, mood: s.mood, pose: { ...p, x: p.x * 0.2, y: p.y * 0.25, sink: 0 } };
+  // 줄(비트)마다 표정·동작·손짓을 따로 지정한다. 줄이 바뀌면 동작을 처음부터 다시 시작한다.
+  let k = 0;
+  starts.forEach((t, i) => { if (f >= t) k = i; });
+  const a = s.acts?.[k] ?? { mood: s.mood, move: s.move, gesture: s.gesture };
+  const b0 = starts[k] ?? 0, b1 = starts[k + 1] ?? dur, bd = Math.max(12, b1 - b0);
+  const raw = (ff: number, D: number) => (isMotion(a.move) ? MOTIONS[a.move].fn(ff, D) : MOVES[a.move](ff, D));
+  const p = naturalize(raw)(Math.max(0, f - b0), bd);
+  const common = { gesture: a.gesture, offset: start, mood: a.mood, pose: { ...p, x: p.x * 0.35, y: p.y * 0.5, sink: 0 } };
   return (
     <div style={{ position: "absolute", left, top, width: 560, height: 597, scale, transformOrigin: "50% 100%" }}>
       {s.audio ? <CharacterTalking src={s.audio} {...common} /> : <CharacterSynthetic totalFrames={dur} {...common} />}
@@ -66,7 +71,7 @@ export const LongForm: React.FC<LProps> = ({ part, series, scenes }) => {
                   <Img src={staticFile(s.image)} style={{ position: "absolute", left: 70, top: 120, width: 1180, height: 664, objectFit: "cover", border: "8px solid #fff", borderRadius: 28 }} />
                 </BeatPunch>
                 <div style={{ position: "absolute", left: 70, top: 26, padding: "8px 36px", borderRadius: 40, background: "#FFE14D", border: `6px solid ${INK}`, fontFamily: FONT_HEAD, fontSize: 58, color: INK }}>{s.title}</div>
-                <Mascot s={s} start={start} dur={dur} left={1330} top={470} scale={0.98} />
+                <Mascot s={s} start={start} dur={dur} left={1330} top={470} scale={0.98} starts={c} />
                 <Cap beats={beats} left={70} top={830} width={1180} size={56} />
               </>
             ) : (
@@ -75,7 +80,7 @@ export const LongForm: React.FC<LProps> = ({ part, series, scenes }) => {
                 <BeatPunch beats={beats}>
                   <Img src={staticFile(s.image)} style={{ position: "absolute", left: 0, top: 0, width: W, height: 840 }} />
                 </BeatPunch>
-                <Mascot s={s} start={start} dur={dur} left={1500} top={478} scale={0.4} />
+                <Mascot s={s} start={start} dur={dur} left={1500} top={478} scale={0.4} starts={c} />
                 <Cap beats={beats} left={60} top={878} width={1480} size={58} />
               </>
             )}
