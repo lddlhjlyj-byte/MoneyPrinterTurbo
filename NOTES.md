@@ -745,3 +745,4 @@ print(r.stderr[-3000:])
 - 2026-12-19 사용자 '됐다 랜더링해라 기록해두고': 아이콘(젖병)은 그대로 두기로 함. 썸네일 직접 확인(눈 뜸·제목 맞음, 젖병 아이콘 보임). 메타데이터 content/metadata/bepanthen-no-mix.json 생성(제목·설명·태그·재생목록 '화장품 보관·사용법'), meta_check 결과 위 실행. 업로드·예약은 사용자 지시 전이라 안 함. 동작·표정: hook caution/shakeNo, item1 think/shiver/pointR/bottle, item2 worry/worry/both/pimple, item3 happy/applyCream/pointL/cream, outro shine/love
 - 2026-12-20 사용자 '업로드해': 비판텐을 queue에 추가(rendered, 공개 예약 2026-12-20 18:30 KST), upload_request.txt 푸시로 upload-short 실행. 결과는 아래 기록
 - 2026-12-20 업로드 성공(Actions upload-short): videoId QDmmQOIROJw, 공개 예약 2026-12-20 18:30 KST. 유튜브 Studio에서 예약 상태·썸네일 적용은 직접 확인 전
+- 2026-12-20 사용자 확인: 비판텐(QDmmQOIROJw) Studio 썸네일이 내 썸네일이 아님(업로드 때 지정 요청은 오류 없이 지나갔으나 안 붙음). yt.py thumb·yt-thumb.yml 추가해 재지정, 응답 확인

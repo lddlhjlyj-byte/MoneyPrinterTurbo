@@ -38,6 +38,22 @@ def check():
         return 1
 
 
+def thumb(vid, path):
+    """썸네일 지정 요청을 다시 보내고 응답 전체를 출력한다."""
+    tok = access_token()
+    data = open(path, "rb").read()
+    print("파일", path, len(data), "bytes")
+    req = urllib.request.Request(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}&uploadType=media",
+                                 data=data, method="POST", headers={"Authorization": "Bearer " + tok, "Content-Type": "image/png"})
+    try:
+        r = urllib.request.urlopen(req, timeout=120)
+        print("응답", r.status, r.read()[:800].decode("utf-8", "replace"))
+        return 0
+    except urllib.error.HTTPError as e:
+        print("실패", e.code, e.read()[:500].decode("utf-8", "replace"))
+        return 1
+
+
 def delete(ids):
     tok = access_token()
     bad = 0
@@ -74,6 +90,8 @@ if __name__ == "__main__":
         sys.exit(check())
     if cmd == "delete" and len(sys.argv) > 2:
         sys.exit(delete(sys.argv[2]))
+    if cmd == "thumb" and len(sys.argv) > 3:
+        sys.exit(thumb(sys.argv[2], sys.argv[3]))
     if cmd == "private" and len(sys.argv) > 2:
         sys.exit(private(sys.argv[2]))
     print(__doc__)

@@ -1,0 +1,23 @@
+name: yt-thumb
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "유튜브 videoId"
+        required: true
+      file:
+        description: "썸네일 파일 경로 (예: content/thumbnails/bepanthen-no-mix.png)"
+        required: true
+jobs:
+  thumb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 썸네일 지정 요청 (응답 전체 출력)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          VID: ${{ inputs.video_id }}
+          FILE: ${{ inputs.file }}
+        run: python3 pipeline/auto/yt.py thumb "$VID" "$FILE"
