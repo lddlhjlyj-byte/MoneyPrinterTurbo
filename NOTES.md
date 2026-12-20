@@ -743,3 +743,4 @@ print(r.stderr[-3000:])
 - 2026-12-18 사용자가 +40%(speed-40) 음성을 듣고 선택('두번째가 낫네'). 비판텐 렌더링 시작(+40%), 결과는 아래 기록
 - 2026-12-19 비판텐 렌더링 성공(Actions b7868cb): content/videos/bepanthen-no-mix.mp4 37.0초, -18.5dB, 장면 5개 타이밍 통과, 썸네일 생성됨(눈 확인 전). 장면 사진 5장 직접 확인: 제목·그림 맞음, 단 item1 아이콘이 젖병 모양(bottle)이라 연고 설명과 안 맞음 → 수정 필요. 음성 청취·싱크 확인 전. 업로드 안 함(사용자 확인 전)
 - 2026-12-19 사용자 '됐다 랜더링해라 기록해두고': 아이콘(젖병)은 그대로 두기로 함. 썸네일 직접 확인(눈 뜸·제목 맞음, 젖병 아이콘 보임). 메타데이터 content/metadata/bepanthen-no-mix.json 생성(제목·설명·태그·재생목록 '화장품 보관·사용법'), meta_check 결과 위 실행. 업로드·예약은 사용자 지시 전이라 안 함. 동작·표정: hook caution/shakeNo, item1 think/shiver/pointR/bottle, item2 worry/worry/both/pimple, item3 happy/applyCream/pointL/cream, outro shine/love
+- 2026-12-20 사용자 '업로드해': 비판텐을 queue에 추가(rendered, 공개 예약 2026-12-20 18:30 KST), upload_request.txt 푸시로 upload-short 실행. 결과는 아래 기록
