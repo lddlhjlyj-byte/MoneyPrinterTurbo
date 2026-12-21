@@ -747,3 +747,4 @@ print(r.stderr[-3000:])
 - 2026-12-20 업로드 성공(Actions upload-short): videoId QDmmQOIROJw, 공개 예약 2026-12-20 18:30 KST. 유튜브 Studio에서 예약 상태·썸네일 적용은 직접 확인 전
 - 2026-12-20 사용자 확인: 비판텐(QDmmQOIROJw) Studio 썸네일이 내 썸네일이 아님(업로드 때 지정 요청은 오류 없이 지나갔으나 안 붙음). yt.py thumb·yt-thumb.yml 추가해 재지정, 응답 확인
 - 2026-12-21 덱스판테놀 대본(사용자 원문 pasted/2026-12-21-dexpanthenol.txt): 문구 그대로 projects/dexpanthenol-barrier/04_script/cards.json 초안. 마무리는 사용자 지시('구독 좋아요 관련된거 기억하지 그대로')대로 기존 구독 멘트를 outro 음성 끝에 그대로 붙임(기록상 문구에 '좋아요'는 없음, 구독만). 화면 제목·항목 글자·해시태그·outro 화면 글자는 내가 만듦. validate 오류 없음, 경고: 후킹 47자, voice 262자(한도 170 초과), outro 저장·팔로우 유도 없음(의도). dup_check: bepanthen과 outro 구독 멘트만 겹침, 내용 겹침 없음. 출처: 논문 제목(PubMed 12113650·19753737)으로만 확인, 본문 미확인. 동작·표정: hook curious/tilt, item1 explain/present/pointR/cream, item2 worry/shiver/both/mirror, outro shine/love. 렌더링·업로드 안 함(사용자 지시 전)
+- 2026-12-21 사용자 '영상을 보여줘야지': 덱스판테놀 렌더링 시작(+40%)
