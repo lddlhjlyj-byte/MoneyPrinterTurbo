@@ -1,0 +1,40 @@
+{
+  "engine": "edge-tts",
+  "voice": "ko-KR-SunHiNeural",
+  "rate": "+40%",
+  "scenes": [
+    {
+      "no": 1,
+      "audio": "voice/00.mp3",
+      "seconds": 6.5,
+      "speechStart": 0.16,
+      "speechEnd": 5.06,
+      "text": "덱스판테놀, 그냥 보습 성분인 줄 아셨죠? 사실 이 성분은 피부 장벽에도 관여합니다."
+    },
+    {
+      "no": 2,
+      "audio": "voice/01.mp3",
+      "seconds": 9.0,
+      "speechStart": 0.16,
+      "speechEnd": 7.42,
+      "text": "덱스판테놀은 비타민 B5의 전구체입니다. 피부에서 판토텐산으로 전환되고, 피부의 수분 유지와 장벽 기능을 돕는 역할을 합니다."
+    },
+    {
+      "no": 3,
+      "audio": "voice/02.mp3",
+      "seconds": 6.0,
+      "speechStart": 0.16,
+      "speechEnd": 4.54,
+      "text": "그래서 건조하고 거칠어진 피부, 외부 자극으로 민감해진 피부에 자주 활용되는 성분입니다."
+    },
+    {
+      "no": 4,
+      "audio": "voice/03.mp3",
+      "seconds": 11.0,
+      "speechStart": 0.17,
+      "speechEnd": 9.55,
+      "text": "수분만 채우는 보습을 넘어 피부 장벽 관리까지 생각한다면, 덱스판테놀을 기억하세요. 다음 피부 팁이 궁금하다면 구독을 눌러 노랑이를 키워주세요. 노랑이의 힘이 되어 주세요!"
+    }
+  ],
+  "subtitles": "비트 자막: shorts-video/src/Beats.tsx가 voice 문장 단위로 자동 분할(별도 자막 파일 없음)"
+}
