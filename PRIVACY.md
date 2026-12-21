@@ -7,4 +7,4 @@
 - 제3자 제공·판매: 하지 않습니다
 - 보관: 운영자 본인의 비공개 저장소 설정에만 보관합니다
 
-문의: lddlhjlyj@gmail.com
+문의: https://github.com/lddlhjlyj-byte/MoneyPrinterTurbo/issues

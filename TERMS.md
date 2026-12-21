@@ -6,4 +6,4 @@
 - 기능: 본인 유튜브 채널에 영상 업로드
 - 개인정보 처리는 [개인정보처리방침](PRIVACY.md)을 따릅니다
 
-문의: lddlhjlyj@gmail.com
+문의: https://github.com/lddlhjlyj-byte/MoneyPrinterTurbo/issues
