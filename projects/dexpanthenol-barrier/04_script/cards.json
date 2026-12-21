@@ -1,0 +1,73 @@
+{
+  "name": "dexpanthenol-barrier",
+  "title": "덱스판테놀, 보습만 하는 성분일까?",
+  "hashtags": [
+    "#Shorts",
+    "#덱스판테놀",
+    "#비타민B5",
+    "#피부장벽",
+    "#보습",
+    "#화장품성분",
+    "#노랑이스킨랩"
+  ],
+  "facts": [
+    "덱스판테놀은 비타민 B5(판토텐산)의 전구체 — 검색 결과 논문 제목(Topical use of dexpanthenol in skin disorders, PubMed 12113650)으로만 확인, 본문 미확인",
+    "피부 장벽 회복에 도움 — 논문 제목(Dexpanthenol enhances skin barrier repair after SLS-induced irritation, PubMed 19753737)으로만 확인, 본문 미확인",
+    "건조·거칠어진·민감한 피부에 자주 활용 — 미확인(사용자 대본 문구)",
+    "'피부에서 판토텐산으로 전환' — 위 논문 제목 수준, 본문 미확인"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "seconds": 6,
+      "line1": "덱스판테놀,",
+      "line2": "보습만 하는 성분?",
+      "warn": "",
+      "mood": "curious",
+      "move": "tilt",
+      "voice": "덱스판테놀, 그냥 보습 성분인 줄 아셨죠? 사실 이 성분은 피부 장벽에도 관여합니다."
+    },
+    {
+      "type": "item",
+      "seconds": 12,
+      "n": 1,
+      "icon": "cream",
+      "move": "present",
+      "gesture": "pointR",
+      "mood": "explain",
+      "head": "비타민 B5 전구체",
+      "sub": "피부에서 판토텐산으로",
+      "tags": [
+        "수분 유지",
+        "장벽 기능"
+      ],
+      "voice": "덱스판테놀은 비타민 B5의 전구체입니다. 피부에서 판토텐산으로 전환되고, 피부의 수분 유지와 장벽 기능을 돕는 역할을 합니다."
+    },
+    {
+      "type": "item",
+      "seconds": 9,
+      "n": 2,
+      "icon": "mirror",
+      "move": "shiver",
+      "gesture": "both",
+      "mood": "worry",
+      "head": "이런 피부에 활용",
+      "sub": "건조하고 거칠어진 피부",
+      "tags": [
+        "건조 피부",
+        "민감 피부"
+      ],
+      "voice": "그래서 건조하고 거칠어진 피부, 외부 자극으로 민감해진 피부에 자주 활용되는 성분입니다."
+    },
+    {
+      "type": "outro",
+      "seconds": 14,
+      "text": "덱스판테놀\n기억하세요",
+      "sub": "구독으로 노랑이의 힘이 되어 주세요",
+      "note": "일반 정보이며 피부 상태에 따라 다를 수 있습니다. 이상이 생기면 사용을 중단하고 전문의와 상담하세요",
+      "mood": "shine",
+      "move": "love",
+      "voice": "수분만 채우는 보습을 넘어 피부 장벽 관리까지 생각한다면, 덱스판테놀을 기억하세요. 다음 피부 팁이 궁금하다면 구독을 눌러 노랑이를 키워주세요. 노랑이의 힘이 되어 주세요!"
+    }
+  ]
+}
