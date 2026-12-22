@@ -1,153 +1,158 @@
 {
- "name": "cica-cream-know-how",
- "title": "시카 크림, 제대로 알고 사용하기",
- "hashtags": [
-  "#Shorts",
-  "#시카크림",
-  "#병풀추출물",
-  "#시카성분",
-  "#전성분확인",
-  "#스킨케어",
-  "#노랑이스킨랩"
- ],
- "rate": "+40%",
- "synthetic": false,
- "source": "pasted",
- "person": "No person. Only a cica cream jar, centella plant, ingredient bottle and gel and cream texture illustrations",
- "scenes": [
-  {
-   "type": "hook",
-   "voice": "진정 크림 속 시카, 쉽게 알려드릴 테니까 1분만 집중하세요!",
-   "caps": [
-    "진정 크림 속 시카,",
-    "쉽게 알려드릴 테니까",
-    "1분만 집중하세요!"
-   ],
-   "title": [
-    "진정 크림 속 시카,",
-    "도대체 정체가 뭘까?"
-   ],
-   "bubble": "시카가 뭘까?",
-   "art": "photo",
-   "mood": "happy",
-   "move": "checkWatch",
-   "gesture": "pointR",
-   "step": 0,
-   "prompt": "Soft green illustration of a white cica cream jar with a centella leaf"
-  },
-  {
-   "type": "item",
-   "voice": "우리가 흔히 쓰는 시카는 특정 브랜드 이름이 아니라, 병풀이라는 식물에서 유래한 성분을 가리키는 말이에요.",
-   "caps": [
-    "우리가 흔히 쓰는 시카는",
-    "특정 브랜드 이름이 아니라,",
-    "병풀이라는 식물에서 유래한",
-    "성분을 가리키는 말이에요."
-   ],
-   "title": [
-    "시카는 특정 브랜드가 아니야",
-    "병풀에서 유래한 성분이야"
-   ],
-   "bubble": "병풀이래요!",
-   "art": "photo",
-   "mood": "normal",
-   "move": "nodYes",
-   "gesture": "pointL",
-   "step": 0,
-   "prompt": "Green illustration of a centella asiatica plant stem with leaves"
-  },
-  {
-   "type": "item",
-   "voice": "대표적인 성분은 크게 4가지예요. 마데카소사이드와 아시아티코사이드, 마데카식애씨드와 아시아틱애씨드. 이름은 어렵지만, 시카를 이해할 때 알아두면 좋아요.",
-   "caps": [
-    "대표적인 성분은",
-    "크게 4가지예요.",
-    "마데카소사이드와",
-    "아시아티코사이드,",
-    "마데카식애씨드와 아시아틱애씨드.",
-    "이름은 어렵지만,",
-    "시카를 이해할 때",
-    "알아두면 좋아요."
-   ],
-   "title": [
-    "시카의 대표 성분",
-    "4가지"
-   ],
-   "bubble": "이름이 어려워",
-   "art": "photo",
-   "mood": "happy",
-   "move": "present",
-   "gesture": "both",
-   "step": 0,
-   "prompt": "Illustration of an ingredient ampoule bottle with a green drop and centella leaves"
-  },
-  {
-   "type": "item",
-   "voice": "제품을 고를 때는 제형도 중요해요. 번들거림이 싫은 지성 피부라면 가벼운 젤이나 세럼을 살펴보고, 건조함이 심하다면 보습력이 있는 크림 제형을 골라보세요.",
-   "caps": [
-    "제품을 고를 때는",
-    "제형도 중요해요.",
-    "번들거림이 싫은 지성 피부라면",
-    "가벼운 젤이나 세럼을 살펴보고,",
-    "건조함이 심하다면",
-    "보습력이 있는 크림",
-    "제형을 골라보세요."
-   ],
-   "title": [
-    "지성 피부 → 가벼운 젤·세럼",
-    "건조한 피부 → 보습 크림"
-   ],
-   "bubble": "제형도 봐요!",
-   "art": "photo",
-   "mood": "normal",
-   "move": "applyCream",
-   "gesture": "pointR",
-   "step": 0,
-   "prompt": "Illustration of a light clear gel blob next to a thick white cream blob"
-  },
-  {
-   "type": "outro",
-   "voice": "이제 시카 크림을 고를 때 무조건 시카라는 이름만 보지 말고, 성분표와 제형까지 확인해 보세요. 내 피부에 맞는 제품을 찾는 게 중요해요!",
-   "caps": [
-    "이제 시카 크림을 고를 때",
-    "무조건 시카라는",
-    "이름만 보지 말고,",
-    "성분표와 제형까지",
-    "확인해 보세요.",
-    "내 피부에 맞는 제품을",
-    "찾는 게 중요해요!"
-   ],
-   "title": [
-    "시카라는 이름만 보지 말고",
-    "성분과 제형까지 확인하기!"
-   ],
-   "bubble": "성분표 확인!",
-   "art": "photo",
-   "mood": "shine",
-   "move": "present",
-   "gesture": "up",
-   "step": 0,
-   "same": true
-  },
-  {
-   "type": "subscribe",
-   "voice": "다음 피부 팁이 궁금하다면 구독을 눌러 노랑이를 키워주세요. 노랑이의 힘이 되어 주세요!",
-   "caps": [
-    "다음 피부 팁이 궁금하다면",
-    "구독을 눌러",
-    "노랑이를 키워주세요.",
-    "노랑이의 힘이 되어 주세요!"
-   ],
-   "title": [
-    "노랑이를",
-    "키워주세요"
-   ],
-   "bubble": "",
-   "art": "subscribe",
-   "mood": "shine",
-   "move": "love",
-   "gesture": "cheer",
-   "step": 0
-  }
- ]
+  "name": "cica-cream-know-how",
+  "title": "시카 크림, 제대로 알고 사용하기",
+  "hashtags": [
+    "#Shorts",
+    "#시카크림",
+    "#병풀추출물",
+    "#시카성분",
+    "#전성분확인",
+    "#스킨케어",
+    "#노랑이스킨랩"
+  ],
+  "rate": "+40%",
+  "synthetic": false,
+  "source": "pasted",
+  "person": "No person. Only a cica cream jar, centella plant, ingredient bottle and gel and cream texture illustrations",
+  "scenes": [
+    {
+      "type": "hook",
+      "voice": "진정 크림 속 시카, 쉽게 알려드릴 테니까 1분만 집중하세요!",
+      "caps": [
+        "진정 크림 속 시카,",
+        "쉽게 알려드릴 테니까",
+        "1분만 집중하세요!"
+      ],
+      "title": [
+        "진정 크림 속 시카,",
+        "도대체 정체가 뭘까?"
+      ],
+      "bubble": "시카가 뭘까?",
+      "art": "photo",
+      "mood": "happy",
+      "move": "checkWatch",
+      "gesture": "pointR",
+      "step": 0,
+      "prompt": "Soft green illustration of a white cica cream jar with a centella leaf",
+      "image": "photo/cica-cream-know-how/01.jpg"
+    },
+    {
+      "type": "item",
+      "voice": "우리가 흔히 쓰는 시카는 특정 브랜드 이름이 아니라, 병풀이라는 식물에서 유래한 성분을 가리키는 말이에요.",
+      "caps": [
+        "우리가 흔히 쓰는 시카는",
+        "특정 브랜드 이름이 아니라,",
+        "병풀이라는 식물에서 유래한",
+        "성분을 가리키는 말이에요."
+      ],
+      "title": [
+        "시카는 특정 브랜드가 아니야",
+        "병풀에서 유래한 성분이야"
+      ],
+      "bubble": "병풀이래요!",
+      "art": "photo",
+      "mood": "normal",
+      "move": "nodYes",
+      "gesture": "pointL",
+      "step": 0,
+      "prompt": "Green illustration of a centella asiatica plant stem with leaves",
+      "image": "photo/cica-cream-know-how/02.jpg"
+    },
+    {
+      "type": "item",
+      "voice": "대표적인 성분은 크게 4가지예요. 마데카소사이드와 아시아티코사이드, 마데카식애씨드와 아시아틱애씨드. 이름은 어렵지만, 시카를 이해할 때 알아두면 좋아요.",
+      "caps": [
+        "대표적인 성분은",
+        "크게 4가지예요.",
+        "마데카소사이드와",
+        "아시아티코사이드,",
+        "마데카식애씨드와 아시아틱애씨드.",
+        "이름은 어렵지만,",
+        "시카를 이해할 때",
+        "알아두면 좋아요."
+      ],
+      "title": [
+        "시카의 대표 성분",
+        "4가지"
+      ],
+      "bubble": "이름이 어려워",
+      "art": "photo",
+      "mood": "happy",
+      "move": "present",
+      "gesture": "both",
+      "step": 0,
+      "prompt": "Illustration of an ingredient ampoule bottle with a green drop and centella leaves",
+      "image": "photo/cica-cream-know-how/03.jpg"
+    },
+    {
+      "type": "item",
+      "voice": "제품을 고를 때는 제형도 중요해요. 번들거림이 싫은 지성 피부라면 가벼운 젤이나 세럼을 살펴보고, 건조함이 심하다면 보습력이 있는 크림 제형을 골라보세요.",
+      "caps": [
+        "제품을 고를 때는",
+        "제형도 중요해요.",
+        "번들거림이 싫은 지성 피부라면",
+        "가벼운 젤이나 세럼을 살펴보고,",
+        "건조함이 심하다면",
+        "보습력이 있는 크림",
+        "제형을 골라보세요."
+      ],
+      "title": [
+        "지성 피부 → 가벼운 젤·세럼",
+        "건조한 피부 → 보습 크림"
+      ],
+      "bubble": "제형도 봐요!",
+      "art": "photo",
+      "mood": "normal",
+      "move": "applyCream",
+      "gesture": "pointR",
+      "step": 0,
+      "prompt": "Illustration of a light clear gel blob next to a thick white cream blob",
+      "image": "photo/cica-cream-know-how/04.jpg"
+    },
+    {
+      "type": "outro",
+      "voice": "이제 시카 크림을 고를 때 무조건 시카라는 이름만 보지 말고, 성분표와 제형까지 확인해 보세요. 내 피부에 맞는 제품을 찾는 게 중요해요!",
+      "caps": [
+        "이제 시카 크림을 고를 때",
+        "무조건 시카라는",
+        "이름만 보지 말고,",
+        "성분표와 제형까지",
+        "확인해 보세요.",
+        "내 피부에 맞는 제품을",
+        "찾는 게 중요해요!"
+      ],
+      "title": [
+        "시카라는 이름만 보지 말고",
+        "성분과 제형까지 확인하기!"
+      ],
+      "bubble": "성분표 확인!",
+      "art": "photo",
+      "mood": "shine",
+      "move": "present",
+      "gesture": "up",
+      "step": 0,
+      "same": true,
+      "image": "photo/cica-cream-know-how/04.jpg"
+    },
+    {
+      "type": "subscribe",
+      "voice": "다음 피부 팁이 궁금하다면 구독을 눌러 노랑이를 키워주세요. 노랑이의 힘이 되어 주세요!",
+      "caps": [
+        "다음 피부 팁이 궁금하다면",
+        "구독을 눌러",
+        "노랑이를 키워주세요.",
+        "노랑이의 힘이 되어 주세요!"
+      ],
+      "title": [
+        "노랑이를",
+        "키워주세요"
+      ],
+      "bubble": "",
+      "art": "subscribe",
+      "mood": "shine",
+      "move": "love",
+      "gesture": "cheer",
+      "step": 0
+    }
+  ]
 }
