@@ -1,0 +1,108 @@
+{
+  "name": "cica-cream-know-how",
+  "title": "시카 크림, 제대로 알고 사용하기",
+  "scenes": [
+    {
+      "no": 1,
+      "type": "hook",
+      "n": null,
+      "screen": {
+        "title": [
+          "진정 크림 속 시카,",
+          "도대체 정체가 뭘까?"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "checkWatch",
+        "gesture": "pointR",
+        "mood": "happy"
+      }
+    },
+    {
+      "no": 2,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "시카는 특정 브랜드가 아니야",
+          "병풀에서 유래한 성분이야"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "nodYes",
+        "gesture": "pointL",
+        "mood": "normal"
+      }
+    },
+    {
+      "no": 3,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "시카의 대표 성분",
+          "4가지"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "present",
+        "gesture": "both",
+        "mood": "happy"
+      }
+    },
+    {
+      "no": 4,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "지성 피부 → 가벼운 젤·세럼",
+          "건조한 피부 → 보습 크림"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "applyCream",
+        "gesture": "pointR",
+        "mood": "normal"
+      }
+    },
+    {
+      "no": 5,
+      "type": "outro",
+      "n": null,
+      "screen": {
+        "title": [
+          "시카라는 이름만 보지 말고",
+          "성분과 제형까지 확인하기!"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "present",
+        "gesture": "up",
+        "mood": "shine"
+      }
+    },
+    {
+      "no": 6,
+      "type": "subscribe",
+      "n": null,
+      "screen": {
+        "title": [
+          "노랑이를",
+          "키워주세요"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "love",
+        "gesture": "cheer",
+        "mood": "shine"
+      }
+    }
+  ]
+}

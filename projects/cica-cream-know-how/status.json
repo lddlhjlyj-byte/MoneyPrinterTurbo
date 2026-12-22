@@ -1,0 +1,47 @@
+{
+  "01_research": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-22 16:27"
+  },
+  "02_topic": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-22 16:27"
+  },
+  "03_plan": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-22 16:27"
+  },
+  "04_script": {
+    "state": "auto",
+    "note": "cards.json에서 추출",
+    "updated": "2026-12-22 16:27"
+  },
+  "05_narration": {
+    "state": "auto",
+    "note": "cards.json에서 추출",
+    "updated": "2026-12-22 16:27"
+  },
+  "06_voice": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-22 16:27"
+  },
+  "07_video": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-22 16:27"
+  },
+  "08_verify": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-22 16:27"
+  },
+  "09_publish": {
+    "state": "pending",
+    "note": "",
+    "updated": "2026-12-22 16:27"
+  }
+}
