@@ -758,3 +758,5 @@ print(r.stderr[-3000:])
 - 2026-12-22 반성: 같은 날 앞서 저장소 파이프라인을 쓰지 않고 로컬 ffmpeg로 노랑이 없는 무음 시안을 만들어 보냄(노랑이 규칙 `CLAUDE.md` 무시). 그 시안은 폐기하고 InfoCard·photo-short 파이프라인으로 다시 만듦
 - 2026-12-22 사용자 지적: 사용자가 직접 만든 사진 4칸(채팅 첨부)을 쓰지 않고 GitHub의 일러스트를 임의로 선택함(제 잘못). 사진 4컷(왼쪽→오른쪽, 위→아래 = 장면 1~4)으로 교체해 같은 이름(cica-cream-know-how)으로 재렌더링. 대본·말풍선·화면 제목·음성 +40%는 그대로. 어떤 그림을 쓸지 모호하면 임의로 고르지 말고 사용자가 직접 준 것을 쓴다
 - 2026-12-23 선크림(눈 시림·좁쌀) 영상 sunscreen-eye-sting-pimples: 사용자 대본 원문 그대로 프로젝트 생성(원문 `pasted/2026-12-23-sunscreen-eye-sting-pimples-original.txt`). 해시태그·말풍선·그림 지시문만 Claude가 씀. rate +40%·synthetic false로 수정(자동 생성값은 +25%). 중복: 선크림 영상 3개(sunscreen-01·sunscreen-02-cleansing·winter-sunscreen-why)와 키워드(눈 시림·좁쌀·유기/무기자차) 겹침 없음(기계 점검+키워드 대조, 전체 대사 직접 읽기는 미확인). 그림 5장 없음·Cloudflare 키 없음 → 렌더링 요청 안 함, 사용자가 그림 올릴 때까지 대기. 문구 점검: 사용자 원문이라 수정 안 함
+
+- 2026-12-23 sunscreen-eye-sting-pimples: 사용자 첨부 5컷 콜라주(`pipeline/photo/pasted/2026-12-23-sunscreen-collage-chat.png`)를 원본 해상도로 5장 잘라 inbox 01~05로 사용(순서=장면 1~5). 사람 피부 사진처럼 보이는 컷(볼·관자놀이·손등)이 있어 `synthetic:true`(AI 이미지 표시)로 둠. rate +40%. 렌더링 요청 retry 1. 음성·길이·장면 전환은 렌더링 후 확인.
