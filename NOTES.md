@@ -760,3 +760,5 @@ print(r.stderr[-3000:])
 - 2026-12-23 선크림(눈 시림·좁쌀) 영상 sunscreen-eye-sting-pimples: 사용자 대본 원문 그대로 프로젝트 생성(원문 `pasted/2026-12-23-sunscreen-eye-sting-pimples-original.txt`). 해시태그·말풍선·그림 지시문만 Claude가 씀. rate +40%·synthetic false로 수정(자동 생성값은 +25%). 중복: 선크림 영상 3개(sunscreen-01·sunscreen-02-cleansing·winter-sunscreen-why)와 키워드(눈 시림·좁쌀·유기/무기자차) 겹침 없음(기계 점검+키워드 대조, 전체 대사 직접 읽기는 미확인). 그림 5장 없음·Cloudflare 키 없음 → 렌더링 요청 안 함, 사용자가 그림 올릴 때까지 대기. 문구 점검: 사용자 원문이라 수정 안 함
 
 - 2026-12-23 sunscreen-eye-sting-pimples: 사용자 첨부 5컷 콜라주(`pipeline/photo/pasted/2026-12-23-sunscreen-collage-chat.png`)를 원본 해상도로 5장 잘라 inbox 01~05로 사용(순서=장면 1~5). 사람 피부 사진처럼 보이는 컷(볼·관자놀이·손등)이 있어 `synthetic:true`(AI 이미지 표시)로 둠. rate +40%. 렌더링 요청 retry 1. 음성·길이·장면 전환은 렌더링 후 확인.
+
+- 2026-12-23 메타·썸네일: cica-cream-know-how, sunscreen-eye-sting-pimples의 `content/metadata/<name>.json`(제목·설명·태그·재생목록 '화장품 보관·사용법')과 `content/thumbnails/<name>.png` 작성(Remotion Thumbnail, 눈 뜬 노랑이 확인; cica는 mood surprised로 지정). 두 영상 `meta_check` 통과. 설명의 사실 문구는 대본 기준·출처 미확인이라고 설명에 적음. 제목·설명은 Claude가 작성(사용자 대본 아님). 업로드·queue 등록은 하지 않음.
