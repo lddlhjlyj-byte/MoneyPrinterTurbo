@@ -1,0 +1,108 @@
+{
+  "name": "sunscreen-eye-sting-pimples",
+  "title": "선크림만 바르면 눈 시리고 좁쌀 올라오는 이유",
+  "scenes": [
+    {
+      "no": 1,
+      "type": "hook",
+      "n": null,
+      "screen": {
+        "title": [
+          "눈 시림",
+          "+ 좁쌀"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "worry",
+        "gesture": "shy",
+        "mood": "sad"
+      }
+    },
+    {
+      "no": 2,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "눈가 유입",
+          "성분 자극"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "applyCream",
+        "gesture": "shy",
+        "mood": "sad"
+      }
+    },
+    {
+      "no": 3,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "유분감",
+          "무거운 제형"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "mirror",
+        "gesture": "shy",
+        "mood": "sad"
+      }
+    },
+    {
+      "no": 4,
+      "type": "item",
+      "n": null,
+      "screen": {
+        "title": [
+          "무기자차 비교",
+          "젤·로션 타입"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "nodYes",
+        "gesture": "pointR",
+        "mood": "normal"
+      }
+    },
+    {
+      "no": 5,
+      "type": "outro",
+      "n": null,
+      "screen": {
+        "title": [
+          "내 피부에 맞는",
+          "선크림 찾기"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "present",
+        "gesture": "up",
+        "mood": "shine"
+      }
+    },
+    {
+      "no": 6,
+      "type": "subscribe",
+      "n": null,
+      "screen": {
+        "title": [
+          "노랑이를",
+          "키워주세요"
+        ]
+      },
+      "visual": {},
+      "direction": {
+        "move": "love",
+        "gesture": "cheer",
+        "mood": "shine"
+      }
+    }
+  ]
+}

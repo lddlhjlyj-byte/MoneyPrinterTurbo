@@ -1,0 +1,52 @@
+// 사용자(2026-12-23) 대본 원문 그대로. 원문: pasted/2026-12-23-sunscreen-eye-sting-pimples-original.txt
+// 화면제목 = 사용자 대본의 '자막 강조'. 말풍선·해시태그·그림 지시문만 Claude가 씀
+이름: sunscreen-eye-sting-pimples
+제목: 선크림만 바르면 눈 시리고 좁쌀 올라오는 이유
+해시태그: #Shorts #선크림 #눈시림 #좁쌀피부 #무기자차 #선크림고르는법 #노랑이스킨랩
+인물: No person. Hands, skin close-ups and unbranded sunscreen products only
+
+[장면 1 | 후킹 0~4초]
+화면제목: 눈 시림 / + 좁쌀
+말풍선: 눈 시리죠?
+그림: Close-up of a hand squeezing white sunscreen onto fingers near a cheek, soft daylight, no face, no text
+선크림만 바르면
+눈 시리고 좁쌀까지 올라온다면?
+
+[장면 2 | 눈 시림의 원인 4~13초]
+화면제목: 눈가 유입 / 성분 자극
+말풍선: 원인이 달라요
+그림: Macro of a sweat droplet running down skin near the temple, soft light, no face, no text
+눈이 시린 건
+유기자차 때문만은 아니에요.
+땀이나 피지에 섞인 선크림이
+눈 안으로 들어가거나
+특정 성분이 눈을
+자극할 수도 있습니다.
+
+[장면 3 | 좁쌀의 원인 13~22초]
+화면제목: 유분감 / 무거운 제형
+말풍선: 유분감 확인!
+그림: Thick white sunscreen cream smeared heavily on the back of a hand, macro, white background, no text
+좁쌀이 올라온다면
+제품의 유분감도 확인하세요.
+무겁고 답답한 사용감이
+피부 트러블을 악화시킬 수 있어요.
+물론 원인이 선크림 하나라고
+단정할 수는 없습니다.
+
+[장면 4 | 해결 방법 22~33초]
+화면제목: 무기자차 비교 / 젤·로션 타입
+말풍선: 제형 비교!
+그림: Two unbranded sunscreen tubes side by side next to a light clear gel swatch on a white marble surface, no text, no logo
+눈 시림이 반복된다면
+눈가에 들어가지 않게 바르고
+무기자차도 비교해 보세요.
+좁쌀이 고민이라면
+가벼운 젤이나 로션 타입부터!
+
+[장면 5 | 마무리 33~38초]
+화면제목: 내 피부에 맞는 / 선크림 찾기
+말풍선: 사용감도 중요
+그림: A hand picking an unbranded sunscreen tube from a clean white shelf, no text, no logo
+선크림은 차단 지수만큼
+내 피부에 맞는 사용감도 중요해요.
