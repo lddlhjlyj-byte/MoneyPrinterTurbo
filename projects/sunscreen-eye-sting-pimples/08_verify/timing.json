@@ -1,0 +1,203 @@
+{
+  "name": "sunscreen-eye-sting-pimples",
+  "title": "선크림만 바르면 눈 시리고 좁쌀 올라오는 이유",
+  "hashtags": [
+    "#Shorts",
+    "#선크림",
+    "#눈시림",
+    "#좁쌀피부",
+    "#무기자차",
+    "#선크림고르는법",
+    "#노랑이스킨랩"
+  ],
+  "rate": "+40%",
+  "synthetic": true,
+  "source": "pasted",
+  "person": "No person. Hands, skin close-ups and unbranded sunscreen products only",
+  "scenes": [
+    {
+      "type": "hook",
+      "voice": "선크림만 바르면 눈 시리고 좁쌀까지 올라온다면?",
+      "caps": [
+        "선크림만 바르면",
+        "눈 시리고 좁쌀까지 올라온다면?"
+      ],
+      "title": [
+        "눈 시림",
+        "+ 좁쌀"
+      ],
+      "bubble": "눈 시리죠?",
+      "art": "photo",
+      "mood": "sad",
+      "move": "worry",
+      "gesture": "shy",
+      "step": 0,
+      "prompt": "Close-up of a hand squeezing white sunscreen onto fingers near a cheek, soft daylight, no face, no text",
+      "image": "photo/sunscreen-eye-sting-pimples/01.jpg",
+      "seconds": 2.8333333333333335,
+      "audio": "voice_render/00.wav",
+      "capStarts": [
+        0.0,
+        0.83
+      ]
+    },
+    {
+      "type": "item",
+      "voice": "눈이 시린 건 유기자차 때문만은 아니에요. 땀이나 피지에 섞인 선크림이 눈 안으로 들어가거나 특정 성분이 눈을 자극할 수도 있습니다.",
+      "caps": [
+        "눈이 시린 건",
+        "유기자차 때문만은 아니에요.",
+        "땀이나 피지에 섞인 선크림이",
+        "눈 안으로 들어가거나",
+        "특정 성분이 눈을",
+        "자극할 수도 있습니다."
+      ],
+      "title": [
+        "눈가 유입",
+        "성분 자극"
+      ],
+      "bubble": "원인이 달라요",
+      "art": "photo",
+      "mood": "sad",
+      "move": "applyCream",
+      "gesture": "shy",
+      "step": 0,
+      "prompt": "Macro of a sweat droplet running down skin near the temple, soft light, no face, no text",
+      "image": "photo/sunscreen-eye-sting-pimples/02.jpg",
+      "seconds": 7.266666666666667,
+      "audio": "voice_render/01.wav",
+      "capStarts": [
+        0.0,
+        0.679,
+        2.652,
+        3.938,
+        4.848,
+        5.875
+      ]
+    },
+    {
+      "type": "item",
+      "voice": "좁쌀이 올라온다면 제품의 유분감도 확인하세요. 무겁고 답답한 사용감이 피부 트러블을 악화시킬 수 있어요. 물론 원인이 선크림 하나라고 단정할 수는 없습니다.",
+      "caps": [
+        "좁쌀이 올라온다면",
+        "제품의 유분감도 확인하세요.",
+        "무겁고 답답한 사용감이",
+        "피부 트러블을",
+        "악화시킬 수 있어요.",
+        "물론 원인이 선크림 하나라고",
+        "단정할 수는 없습니다."
+      ],
+      "title": [
+        "유분감",
+        "무거운 제형"
+      ],
+      "bubble": "유분감 확인!",
+      "art": "photo",
+      "mood": "sad",
+      "move": "mirror",
+      "gesture": "shy",
+      "step": 0,
+      "prompt": "Thick white sunscreen cream smeared heavily on the back of a hand, macro, white background, no text",
+      "image": "photo/sunscreen-eye-sting-pimples/03.jpg",
+      "seconds": 9.333333333333334,
+      "audio": "voice_render/02.wav",
+      "capStarts": [
+        0.0,
+        0.955,
+        3.045,
+        4.277,
+        4.929,
+        6.562,
+        7.911
+      ]
+    },
+    {
+      "type": "item",
+      "voice": "눈 시림이 반복된다면 눈가에 들어가지 않게 바르고 무기자차도 비교해 보세요. 좁쌀이 고민이라면 가벼운 젤이나 로션 타입부터!",
+      "caps": [
+        "눈 시림이 반복된다면",
+        "눈가에 들어가지 않게 바르고",
+        "무기자차도 비교해 보세요.",
+        "좁쌀이 고민이라면",
+        "가벼운 젤이나 로션 타입부터!"
+      ],
+      "title": [
+        "무기자차 비교",
+        "젤·로션 타입"
+      ],
+      "bubble": "제형 비교!",
+      "art": "photo",
+      "mood": "normal",
+      "move": "nodYes",
+      "gesture": "pointR",
+      "step": 0,
+      "prompt": "Two unbranded sunscreen tubes side by side next to a light clear gel swatch on a white marble surface, no text, no logo",
+      "image": "photo/sunscreen-eye-sting-pimples/04.jpg",
+      "seconds": 7.333333333333333,
+      "audio": "voice_render/03.wav",
+      "capStarts": [
+        0.0,
+        1.161,
+        2.491,
+        4.5,
+        5.384
+      ]
+    },
+    {
+      "type": "outro",
+      "voice": "선크림은 차단 지수만큼 내 피부에 맞는 사용감도 중요해요.",
+      "caps": [
+        "선크림은 차단 지수만큼",
+        "내 피부에 맞는",
+        "사용감도 중요해요."
+      ],
+      "title": [
+        "내 피부에 맞는",
+        "선크림 찾기"
+      ],
+      "bubble": "사용감도 중요",
+      "art": "photo",
+      "mood": "shine",
+      "move": "present",
+      "gesture": "up",
+      "step": 0,
+      "prompt": "A hand picking an unbranded sunscreen tube from a clean white shelf, no text, no logo",
+      "image": "photo/sunscreen-eye-sting-pimples/05.jpg",
+      "seconds": 3.433333333333333,
+      "audio": "voice_render/04.wav",
+      "capStarts": [
+        0.0,
+        1.223,
+        2.08
+      ]
+    },
+    {
+      "type": "subscribe",
+      "voice": "다음 피부 팁이 궁금하다면 구독을 눌러 노랑이를 키워주세요. 노랑이의 힘이 되어 주세요!",
+      "caps": [
+        "다음 피부 팁이 궁금하다면",
+        "구독을 눌러",
+        "노랑이를 키워주세요.",
+        "노랑이의 힘이 되어 주세요!"
+      ],
+      "title": [
+        "노랑이를",
+        "키워주세요"
+      ],
+      "bubble": "",
+      "art": "subscribe",
+      "mood": "shine",
+      "move": "love",
+      "gesture": "cheer",
+      "step": 0,
+      "seconds": 5.6,
+      "audio": "voice_render/05.wav",
+      "capStarts": [
+        0.0,
+        1.25,
+        1.955,
+        3.554
+      ]
+    }
+  ]
+}
