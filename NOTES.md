@@ -762,3 +762,5 @@ print(r.stderr[-3000:])
 - 2026-12-23 sunscreen-eye-sting-pimples: 사용자 첨부 5컷 콜라주(`pipeline/photo/pasted/2026-12-23-sunscreen-collage-chat.png`)를 원본 해상도로 5장 잘라 inbox 01~05로 사용(순서=장면 1~5). 사람 피부 사진처럼 보이는 컷(볼·관자놀이·손등)이 있어 `synthetic:true`(AI 이미지 표시)로 둠. rate +40%. 렌더링 요청 retry 1. 음성·길이·장면 전환은 렌더링 후 확인.
 
 - 2026-12-23 메타·썸네일: cica-cream-know-how, sunscreen-eye-sting-pimples의 `content/metadata/<name>.json`(제목·설명·태그·재생목록 '화장품 보관·사용법')과 `content/thumbnails/<name>.png` 작성(Remotion Thumbnail, 눈 뜬 노랑이 확인; cica는 mood surprised로 지정). 두 영상 `meta_check` 통과. 설명의 사실 문구는 대본 기준·출처 미확인이라고 설명에 적음. 제목·설명은 Claude가 작성(사용자 대본 아님). 업로드·queue 등록은 하지 않음.
+
+- 2026-12-23 징크 vs 티타늄 용도 대본 초안 `scripts/drafts/zinc-vs-titanium-uses.txt` (Claude 작성, 렌더링·업로드 안 함). 근거: ScienceInsights 1곳(UVB 290nm/UVA 360nm, 굴절률 2.6 vs 2.0). '오래 야외면 징크 확인'은 근거 해석이라 출처 직접 확인 안 됨. 문맥점검·독립 검수·make.py 검증 전.
