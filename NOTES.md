@@ -764,3 +764,4 @@ print(r.stderr[-3000:])
 - 2026-12-23 메타·썸네일: cica-cream-know-how, sunscreen-eye-sting-pimples의 `content/metadata/<name>.json`(제목·설명·태그·재생목록 '화장품 보관·사용법')과 `content/thumbnails/<name>.png` 작성(Remotion Thumbnail, 눈 뜬 노랑이 확인; cica는 mood surprised로 지정). 두 영상 `meta_check` 통과. 설명의 사실 문구는 대본 기준·출처 미확인이라고 설명에 적음. 제목·설명은 Claude가 작성(사용자 대본 아님). 업로드·queue 등록은 하지 않음.
 
 - 2026-12-23 징크 vs 티타늄 용도 대본 초안 `scripts/drafts/zinc-vs-titanium-uses.txt` (Claude 작성, 렌더링·업로드 안 함). 근거: ScienceInsights 1곳(UVB 290nm/UVA 360nm, 굴절률 2.6 vs 2.0). '오래 야외면 징크 확인'은 근거 해석이라 출처 직접 확인 안 됨. 문맥점검·독립 검수·make.py 검증 전.
+- 2026-12-24 징크 vs 티타늄 대본 전체 재작성(사용자 '문맥 부자연' 지적): 연결어(먼저/반면/그래서), 말투 ~요 통일, 후킹은 사용자 문구를 짧게 풀어 씀. 문구 수정 전 후킹 원문은 pasted/2026-12-24-zinc-titanium-hook.txt. 독립 검수 전.
