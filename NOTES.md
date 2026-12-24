@@ -768,3 +768,4 @@ print(r.stderr[-3000:])
 - 2026-12-24 징크 vs 티타늄 대본 쉬운 말로 재작성(사용자: 썬크림 표기, 일반인 눈높이): 나노미터·백탁·UVA/UVB 용어 제거, '자외선 A·B 2종류'로 풀이. 290/360nm 수치는 빼서 출처 수치가 대본에 없음. 독립 검수 전.
 - 2026-12-24 대본 장면2 '땅에 닿는 자외선은 A, B 2종류'로 수정(사용자 지적: UVC 존재). 근거 WHO(who.int/uv/faq/whatisuv): UVC는 대기에서 완전히 걸러져 지표에 도달 안 함.
 - 2026-12-24 zinc-vs-titanium-uses: projects/ 생성(make.py paste, cards rate +40%), 영어 이미지 프롬프트 4장(inbox 비어 있음, 사진 대기), 썸네일·메타데이터 작성. 영상 파일 없음(meta_check의 영상 항목은 렌더링 후 통과). request.json 건드리지 않음=렌더링 안 함. synthetic true(피부 컷 포함 가능), 사진 확인 후 결정.
+- 2026-12-24 zinc-vs-titanium-uses: 사용자 첨부 2x2 콜라주(pasted/2026-12-24-zinc-titanium-collage-chat.png)를 4컷으로 잘라 inbox 01~04 적용(순서=장면 1~4). 볼 피부 컷 있어 synthetic true 유지. 렌더링 요청 retry 1.
