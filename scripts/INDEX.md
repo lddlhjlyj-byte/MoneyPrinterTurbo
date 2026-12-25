@@ -24,5 +24,8 @@
 | retinol-retinal-2 | 레티날 vs 처방 성분, 125명 시험 자극은? (레티놀 vs 레티날 2편) | uploaded | 188 | [retinol-retinal-2.md](final/retinol-retinal-2.md) |
 | cosmetic-fridge-v2 | 화장품 냉장 보관, 정말 괜찮을까요? 제품마다 달라요 | uploaded | 160 | [cosmetic-fridge-v2.md](final/cosmetic-fridge-v2.md) |
 | bepanthen-no-mix | 비판텐 쓰기 전에 꼭 확인하세요 | uploaded | 228 | [bepanthen-no-mix.md](final/bepanthen-no-mix.md) |
+| zinc-vs-titanium-uses | 썬크림 징크 vs 티타늄, 용도가 달라요 | uploaded | 194 | [zinc-vs-titanium-uses.md](final/zinc-vs-titanium-uses.md) |
+| sunscreen-eye-sting-pimples | 선크림만 바르면 눈 시리고 좁쌀 올라오는 이유 | rendered | 262 | [sunscreen-eye-sting-pimples.md](final/sunscreen-eye-sting-pimples.md) |
+| cica-cream-know-how | 시카 크림, 제대로 알고 쓰는 법 | rendered | 305 | [cica-cream-know-how.md](final/cica-cream-know-how.md) |
 
 대본 원본을 찾지 못한 영상(미수집): vaseline-cheek-care-v2(대본 파일 오류), retinol-first-3, retinol-first-4
