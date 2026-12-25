@@ -4,7 +4,7 @@
 - 출처: projects/sunscreen-eye-sting-pimples/04_script/cards.json
 - 대사 글자 수(공백 제외): 262자 (약 57초, 실측 4.2~5자/초)
 
-- 공개 예약: 2026-12-27T09:30:00Z
+- 공개 예약: 2026-12-28T09:30:00Z
 
 ## 장면 1 (hook)
 - 화면 글자: 

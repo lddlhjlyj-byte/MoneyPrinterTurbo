@@ -26,6 +26,6 @@
 | bepanthen-no-mix | 비판텐 쓰기 전에 꼭 확인하세요 | uploaded | 228 | [bepanthen-no-mix.md](final/bepanthen-no-mix.md) |
 | zinc-vs-titanium-uses | 썬크림 징크 vs 티타늄, 용도가 달라요 | uploaded | 194 | [zinc-vs-titanium-uses.md](final/zinc-vs-titanium-uses.md) |
 | sunscreen-eye-sting-pimples | 선크림만 바르면 눈 시리고 좁쌀 올라오는 이유 | rendered | 262 | [sunscreen-eye-sting-pimples.md](final/sunscreen-eye-sting-pimples.md) |
-| cica-cream-know-how | 시카 크림, 제대로 알고 쓰는 법 | rendered | 305 | [cica-cream-know-how.md](final/cica-cream-know-how.md) |
+| cica-cream-know-how | 시카 크림, 제대로 알고 쓰는 법 | uploaded | 305 | [cica-cream-know-how.md](final/cica-cream-know-how.md) |
 
 대본 원본을 찾지 못한 영상(미수집): vaseline-cheek-care-v2(대본 파일 오류), retinol-first-3, retinol-first-4
