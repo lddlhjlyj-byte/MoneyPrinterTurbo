@@ -770,3 +770,4 @@ print(r.stderr[-3000:])
 - 2026-12-24 zinc-vs-titanium-uses: projects/ 생성(make.py paste, cards rate +40%), 영어 이미지 프롬프트 4장(inbox 비어 있음, 사진 대기), 썸네일·메타데이터 작성. 영상 파일 없음(meta_check의 영상 항목은 렌더링 후 통과). request.json 건드리지 않음=렌더링 안 함. synthetic true(피부 컷 포함 가능), 사진 확인 후 결정.
 - 2026-12-24 zinc-vs-titanium-uses: 사용자 첨부 2x2 콜라주(pasted/2026-12-24-zinc-titanium-collage-chat.png)를 4컷으로 잘라 inbox 01~04 적용(순서=장면 1~4). 볼 피부 컷 있어 synthetic true 유지. 렌더링 요청 retry 1.
 - 2026-12-25 사용자 '스튜디오에 없다' 지적: 3편(zinc·sunscreen·cica)은 렌더링만 하고 queue 등록·업로드를 안 했던 것이 원인. queue에 등록(공개 예약 12/26·27·28 18:30 KST, 하루 1편). 유튜브는 .youtube.mp4(만화판)+만화 썸네일 사용. 업로드는 upload_request.txt push로 1편씩.
+- 2026-12-25 유튜브 예약 업로드 완료(비공개+예약): zinc dcwAih9xU3Y(12/26 18:30), cica gZrdwsg_hcc(12/27), sunscreen 아래 참조(12/28). 만화판+만화 썸네일. 업로드 전에 queue 등록을 빠뜨린 것이 3일 지연 원인. Studio 화면 확인은 못 함.
