@@ -777,3 +777,4 @@ print(r.stderr[-3000:])
 - 예약 10건: 12-27부터 1-14까지 2일 간격 19:30 KST, 전부 Buffer 상태 scheduled 확인. 냉장 보관은 +40% 음성의 cosmetic-fridge-v3 사용. 실제 게시는 확인 전
 - 남음: cica-cream-know-how, sunscreen-eye-sting-pimples (Buffer 무료 예약 10건이 가득 참. 자리가 나면 1-16, 1-18)
 - 렌더링 후 틱톡 자동 등록 코드는 아직 없음
+- 2026-12-26 22:18 순서 정정(사용자 지시): 틱톡은 **유튜브 공개일 오래된 순**으로 올린다. Buffer 10건의 시각만 변경(12-27 toner-pad-bad-habits → … → 1-14 zinc). 다음은 1-16 cica, 1-18 sunscreen
