@@ -771,3 +771,9 @@ print(r.stderr[-3000:])
 - 2026-12-24 zinc-vs-titanium-uses: 사용자 첨부 2x2 콜라주(pasted/2026-12-24-zinc-titanium-collage-chat.png)를 4컷으로 잘라 inbox 01~04 적용(순서=장면 1~4). 볼 피부 컷 있어 synthetic true 유지. 렌더링 요청 retry 1.
 - 2026-12-25 사용자 '스튜디오에 없다' 지적: 3편(zinc·sunscreen·cica)은 렌더링만 하고 queue 등록·업로드를 안 했던 것이 원인. queue에 등록(공개 예약 12/26·27·28 18:30 KST, 하루 1편). 유튜브는 .youtube.mp4(만화판)+만화 썸네일 사용. 업로드는 upload_request.txt push로 1편씩.
 - 2026-12-25 유튜브 예약 업로드 완료(비공개+예약): zinc dcwAih9xU3Y(12/26 18:30), cica gZrdwsg_hcc(12/27), sunscreen 아래 참조(12/28). 만화판+만화 썸네일. 업로드 전에 queue 등록을 빠뜨린 것이 3일 지연 원인. Studio 화면 확인은 못 함.
+
+### 2026-12-26 틱톡 예약 (사용자 지시: 유튜브에만 있는 영상을 2일 간격으로)
+- BUFFER_API_KEY 등록 확인. Buffer 중복 초안(6b135064…) 삭제
+- 예약 10건: 12-27부터 1-14까지 2일 간격 19:30 KST, 전부 Buffer 상태 scheduled 확인. 냉장 보관은 +40% 음성의 cosmetic-fridge-v3 사용. 실제 게시는 확인 전
+- 남음: cica-cream-know-how, sunscreen-eye-sting-pimples (Buffer 무료 예약 10건이 가득 참. 자리가 나면 1-16, 1-18)
+- 렌더링 후 틱톡 자동 등록 코드는 아직 없음
