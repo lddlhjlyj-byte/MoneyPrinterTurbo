@@ -35,7 +35,7 @@ def main(name):
     video = ROOT / f"content/videos/{name}.mp4"
     thumb = ROOT / f"content/thumbnails/{name}.png"
     toon = ROOT / f"content/videos/{name}.youtube.mp4"
-    if toon.exists():  # 유튜브 전용 만화판(실사 AI 사진 없음). 사진 썸네일은 쓰지 않는다
+    if toon.exists() and e.get("youtube_cartoon"):  # 2026-12-28: 사용자가 queue에 youtube_cartoon:true로 지정한 경우에만 만화판. 기본은 사용자 사진이 든 본편
         video, thumb = toon, ROOT / f"content/thumbnails/{name}.youtube.png"
     if not video.exists():
         e["status"], e["error"] = "generated", "영상 파일 없음"
