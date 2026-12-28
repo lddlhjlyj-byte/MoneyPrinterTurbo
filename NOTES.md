@@ -779,3 +779,4 @@ print(r.stderr[-3000:])
 - 렌더링 후 틱톡 자동 등록 코드는 아직 없음
 - 2026-12-26 22:18 순서 정정(사용자 지시): 틱톡은 **유튜브 공개일 오래된 순**으로 올린다. Buffer 10건의 시각만 변경(12-27 toner-pad-bad-habits → … → 1-14 zinc). 다음은 1-16 cica, 1-18 sunscreen
 - 2026-12-28 사용자 지시로 규칙 수정: 유튜브는 기본으로 사용자 사진이 든 본편 업로드(youtube_cartoon:true일 때만 만화판). CLAUDE.md·upload_youtube.py 반영. 이미 올라간 3편(만화판)은 그대로(교체 여부 사용자 결정 대기).
+- 2026-12-28 pipeline/status_check.py 추가(영상별 렌더·썸네일·메타·목록·업로드 상태표). CLAUDE.md에 완료 보고 전 필수 점검 규칙 추가.

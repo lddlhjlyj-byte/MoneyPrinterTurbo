@@ -109,3 +109,7 @@
 - 대본을 확정하거나 영상을 올릴 때마다 `python3 pipeline/export_scripts.py`로 `scripts/final/`·`scripts/INDEX.md`를 갱신하고 커밋한다. 아직 안 만든 사용자 대본은 `scripts/drafts/`에 원문 그대로 둔다(원문 보관 규칙은 그대로 `pasted/`)
 - 영어 제작용 HTML은 `english/`에 둔다. 번역은 `english/translations.json`에서 고치고 `python3 pipeline/export_english.py`로 HTML을 다시 만든다. 영어 음성·폰트 라이선스는 정하기 전까지 "미확인"
 - 자동 갱신(2026-12-08): `upload-short.yml`이 업로드 직후 `export_scripts.py`→`translate_en.py`→`export_english.py`를 실행하고 `scripts/`·`english/`를 커밋한다. 사용자 원문은 `scripts/drafts/<영상이름>.txt`로 두면 예약·렌더링 후 `final/<name>.original.txt`로 자동 이동. 렌더링만 하고 업로드 전인 영상은 `export_scripts.py`를 직접 돌린다
+
+## 완료 보고 전 필수 점검 (2026-12-28, 사용자 지시: 끝까지 확인·규칙 위반 재발 방지)
+- 작업이 끝났다고 보고하기 전에 `python3 pipeline/status_check.py <이름>`을 돌려 그 표를 그대로 보고한다. 렌더·썸네일·메타·목록 등록·업로드 중 X가 있으면 '완료'라고 쓰지 않고 무엇이 남았는지 말한다. 렌더링만 끝난 것을 완료로 보고하지 않는다
+- 사용자가 대화에서 직접 한 말(사진을 쓰라는 것 등)은 저장소 규칙보다 우선한다. 충돌하면 Claude가 판단하지 말고 먼저 묻는다
