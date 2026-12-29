@@ -133,7 +133,9 @@ subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i
 sheet = Image.new("RGB", (1440, 1280))
 for i in range(len(parts)):
     sheet.paste(Image.open(TMP / f"check{i}.jpg"), (i % 4 * 360, i // 4 * 640))
+(P / "08_verify").mkdir(exist_ok=True)
 sheet.save(TMP / "sheet.jpg" if SILENT else P / "08_verify/sheet.jpg")
+(P / "08_verify").mkdir(exist_ok=True)
 report = f"길이 {length(final):.1f}초, 장면 {len(parts)}개"
 print(report, TMP)
 if not SILENT:
