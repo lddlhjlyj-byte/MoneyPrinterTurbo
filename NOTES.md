@@ -789,3 +789,9 @@ print(r.stderr[-3000:])
 - 업로드·예약·queue 등록 안 함(사용자 확인 전)
 - 2026-12-30 사용자 지적 "노랑이 어디갔어": 첫 렌더에서 노랑이를 빠뜨림. `shorts-video/src/aloe.tsx`로 8장면 모두에 노랑이 추가(로컬 렌더, 음성은 첫 렌더 것 재사용, `render.py --reuse`). 동작/표정: worry/sad, present/normal, shrug/teary, shakeNo/sad, wipe/happy, applyCream/happy, patFace/shine, love/shine. 장면 사진 8장 확인, 입 싱크 청취 확인 전
 - 앞으로 이미지 기반 영상에도 노랑이를 반드시 넣는다
+
+### 2026-12-30 알로에젤 2편 (aloe-gel-mix-cream)
+- 사용자 이미지 + 확정 2편 대사(변경 없음). `render.py`→`aloe2.yml`(음성 SunHi +40%) 뒤 `shorts-video/src/aloe2.tsx`로 노랑이 7장면. 24.1초, 평균 -17.5dB. 장면 사진 확인, 청취·입 싱크 확인 전
+- 동작/표정: tiltHead 또는 shrug/normal, shakeNo/angry, applyCream/happy, checkWatch/normal, patFace/happy, present/happy, love/shine
+- 미확인: 30초, 섞으면 밀림, 레티놀 보습 문구 원문, edge-tts 상업 이용. 부분 중복: bepanthen-no-mix(섞어 바르지 말기), 레티놀 4편(보습)
+- 업로드·예약·queue 등록 안 함
