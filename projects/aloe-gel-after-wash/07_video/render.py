@@ -25,14 +25,16 @@ def ease(x):
 def frame(kind, t, dur, text):
     img = BG.copy()
     if kind == "outro":
-        z = 1.06 - 0.06 * ease(t / 1.0)
+        z = 0.70 - 0.02 * (1 - ease(t / 1.0))
         full = SRC.resize((int(W * z), int(H * z)), Image.LANCZOS)
-        img.paste(full, ((W - full.width) // 2, (H - full.height) // 2))
+        img.paste(full, ((W - full.width) // 2, 20))
         # 구독 버튼이 주기적으로 커집니다
         k = 1 + 0.08 * max(0, math.sin(t * 6))
         b = (660, 1455, 915, 1570)
         btn = SRC.crop(b).resize((int((b[2]-b[0]) * W / 941 * k), int((b[3]-b[1]) * H / 1672 * k)), Image.LANCZOS)
-        cx, cy = (b[0]+b[2]) / 2 * W / 941, (b[1]+b[3]) / 2 * H / 1672
+        btn = btn.resize((int(btn.width * z), int(btn.height * z)), Image.LANCZOS)
+        cx = (W - full.width) // 2 + (b[0]+b[2]) / 2 * W / 941 * z
+        cy = 20 + (b[1]+b[3]) / 2 * H / 1672 * z
         img.paste(btn, (int(cx - btn.width / 2), int(cy - btn.height / 2)))
         return img
     crops = [SRC.crop(b) for b in BOX[kind]]
@@ -40,8 +42,8 @@ def frame(kind, t, dur, text):
     if len(crops) > 1:  # 폭을 맞춰 쌓기
         crops = [c.resize((cw, int(c.height * cw / c.width)), Image.LANCZOS) for c in crops]
     total_h = sum(c.height for c in crops) + 16 * (len(crops) - 1)
-    base = min((W - 80) / cw, 1360 / total_h)
-    y = 760 - int(total_h * base / 2)
+    base = min((W - 80) / cw, 1080 / total_h)
+    y = 600 - int(total_h * base / 2)
     d = ImageDraw.Draw(img, "RGBA")
     rnd = random.Random(7)
     placed = []
@@ -89,8 +91,10 @@ def frame(kind, t, dur, text):
         acc += len(c)
         if t / dur <= acc / total:
             show = c; break
+    if kind == "outro":
+        return img
     f = ImageFont.truetype(FONT, 84, index=1)
-    d.text((W / 2, 1590), show, font=f, fill="white", anchor="mm", stroke_width=9, stroke_fill=(20, 40, 30))
+    d.text((W / 2, 1240), show, font=f, fill="white", anchor="mm", stroke_width=9, stroke_fill=(20, 40, 30))
     return img
 
 async def tts(text, path):
@@ -102,15 +106,24 @@ def length(path):
                                           "-of", "csv=p=0", str(path)], text=True))
 
 parts = []
+REUSE = "--reuse" in sys.argv
+FRAMES = [86, 111, 66, 73, 83, 83, 86, 166]  # 2026-12-30 첫 렌더의 장면 길이
+VOICE_DIR = P.parents[1] / "shorts-video/public/aloe"
+OLD = P / "07_video/aloe-gel-after-wash.mp4"
 for i, (kind, text) in enumerate(S["scenes"]):
     a = TMP / f"{i}.mp3"
-    if SILENT:
+    if REUSE:
+        VOICE_DIR.mkdir(parents=True, exist_ok=True)
+        a = VOICE_DIR / f"{i:02d}.wav"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(OLD), "-vn", "-ss", str(sum(FRAMES[:i]) / FPS),
+                        "-t", str(FRAMES[i] / FPS), str(a)], check=True)
+    elif SILENT:
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
                         "-t", str(max(1.6, len(text) / 8)), str(a)], check=True)
     else:
         asyncio.run(tts(text, a))
-    dur = length(a) + 0.15
-    n = math.ceil(dur * FPS)
+    dur = FRAMES[i] / FPS if REUSE else length(a) + 0.15
+    n = FRAMES[i] if REUSE else math.ceil(dur * FPS)
     out = TMP / f"{i}.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                           "-r", str(FPS), "-i", "-", "-i", str(a), "-af", "apad", "-t", f"{n/FPS:.3f}",
@@ -127,7 +140,7 @@ for i, (kind, text) in enumerate(S["scenes"]):
     parts.append(out)
 
 (TMP / "list.txt").write_text("".join(f"file '{x}'\n" for x in parts))
-final = TMP / "silent_test.mp4" if SILENT else P / "07_video/aloe-gel-after-wash.mp4"
+final = P.parents[1] / "shorts-video/public/aloe/base.mp4" if REUSE else TMP / "silent_test.mp4" if SILENT else P / "07_video/aloe-gel-after-wash.mp4"
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(TMP / "list.txt"),
                 "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "48000", "-movflags", "+faststart", str(final)], check=True)
 sheet = Image.new("RGB", (1440, 1280))

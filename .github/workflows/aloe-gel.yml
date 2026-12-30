@@ -1,8 +1,6 @@
 name: aloe-gel-render
 on:
-  push:
-    branches: [shorts/aloe-gel-01]
-    paths: ["projects/aloe-gel-after-wash/04_script/**", "projects/aloe-gel-after-wash/07_video/render.py", ".github/workflows/aloe-gel.yml"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:

@@ -787,3 +787,5 @@ print(r.stderr[-3000:])
 - 캐릭터 동작·표정 없음(노랑이 미등장). 실제 촬영 클립 없음. 화면 'AI 이미지' 표시 없음
 - 문맥점검: 대사는 사용자 확정본이라 그대로. 미확인: 약 99% 수분(업체·매체 자료만), edge-tts 상업 이용 조건
 - 업로드·예약·queue 등록 안 함(사용자 확인 전)
+- 2026-12-30 사용자 지적 "노랑이 어디갔어": 첫 렌더에서 노랑이를 빠뜨림. `shorts-video/src/aloe.tsx`로 8장면 모두에 노랑이 추가(로컬 렌더, 음성은 첫 렌더 것 재사용, `render.py --reuse`). 동작/표정: worry/sad, present/normal, shrug/teary, shakeNo/sad, wipe/happy, applyCream/happy, patFace/shine, love/shine. 장면 사진 8장 확인, 입 싱크 청취 확인 전
+- 앞으로 이미지 기반 영상에도 노랑이를 반드시 넣는다
