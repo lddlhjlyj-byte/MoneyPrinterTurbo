@@ -12,9 +12,9 @@ TMP = Path(tempfile.mkdtemp())
 FONT = next(p for p in ["/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc",
                         "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"] if Path(p).exists())
 BG = ImageEnhance.Brightness(SRC.resize((W, H)).filter(ImageFilter.GaussianBlur(40))).enhance(0.8)
-BOX = {"hook": [(478, 40, 935, 440), (35, 400, 575, 592)],
-       "ethanol": [(478, 40, 935, 440), (28, 600, 697, 722)], "one": [(28, 600, 697, 800)],
-       "sting": [(28, 600, 697, 852)], "color": [(0, 885, 350, 1255), (350, 895, 925, 990)],
+BOX = {"hook": [(478, 40, 935, 396), (35, 400, 575, 592)],
+       "ethanol": [(478, 40, 935, 396), (28, 600, 697, 722)], "one": [(28, 600, 697, 800)],
+       "sting": [(28, 600, 697, 852)], "color": [(0, 885, 350, 1255), (350, 895, 925, 975)],
        "find": [(350, 895, 925, 1262)]}
 
 def ease(x):
