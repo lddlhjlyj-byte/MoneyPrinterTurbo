@@ -790,3 +790,8 @@ print(r.stderr[-3000:])
 ### 2026-12-31 알로에젤 2편 유튜브 예약
 - 1/1 18:00 KST 예약, videoId fPNlQUYTQgs. 설명의 "근거 확인하지 못함" 참고 문단은 일반 안내 문장으로 바꿈(30초·밀림·레티놀 문구의 근거는 여전히 미확인). 음성 청취·입 싱크 확인 전, 틱톡 미업로드
 - 알로에 3편: 대본만 있음(shorts/aloe-gel-01 브랜치 NOTES.md), 영상 미제작
+
+### 2026-12-31 알로에 3편 영상 (aloe-gel-color, 브랜치 shorts/aloe-gel-03)
+- 사용자가 다시 보낸 이미지로 제작(대본은 이미지 문구 그대로+고정 마무리). 앞서 쓴 "블룸버그" 재작성 대본은 사용하지 않음. 동작/표정: thinking/normal, pointForward/happy, scratchHead/normal, worry/teary, confused/sad, eureka/shine, love/shine
+- 확인: 장면 사진, 평균 -17.5dB, 약 23초. 1% 이하 성분 순서 자유는 easylaw 화장품 표시기준. 미확인: 에탄올 따가움, 음성 청취·입 싱크
+- 이미지에 색소(황색4호·청색1호) 문장 포함(12-30에는 사용자 지적으로 삭제했던 문장, 이번 이미지 따름). 미업로드
