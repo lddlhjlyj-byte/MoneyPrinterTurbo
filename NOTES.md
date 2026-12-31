@@ -793,3 +793,9 @@ print(r.stderr[-3000:])
 
 ### 2026-12-31 알로에 3편 유튜브 예약
 - 1/2 18:00 KST, videoId lUHf59utCIU. 제목·설명·태그·썸네일은 Claude 작성, 합성 표시 안 켬. 틱톡 미업로드, 청취 확인은 사용자 "좋네"
+
+### 2026-12-31 틱톡 업로드 중단 확인
+- 틱톡 공개 목록(@noranglab) 최신 게시는 12-27 toner-pad-bad-habits. 12-29 toner-pad-3steps 미게시
+- Buffer 커넥터: 채널 0개·게시물 0개. BUFFER_API_KEY로 toner-pad-3steps 재예약 시도(Actions 실행) → 'Channel not found'
+- tiktok_queue.json의 나머지 'sent_to_buffer/scheduled' 표시는 현재 Buffer 상태와 다름(게시 안 될 수 있음)
+- 다음: 사용자가 Buffer에 틱톡 재연결 → 새 채널 ID를 upload_tiktok.py에 반영 → 유튜브 공개일 순 재예약
