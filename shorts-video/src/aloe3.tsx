@@ -5,13 +5,13 @@ import { Pose } from "./choreo";
 import { MOTIONS, MotionName } from "./motions";
 
 const SCENES: { dur: number; mood: Mood; move: MotionName; gesture: Gesture }[] = [
-  { dur: 81, mood: "normal", move: "thinking", gesture: "idle" },
-  { dur: 135, mood: "happy", move: "pointForward", gesture: "pointR" },
-  { dur: 83, mood: "normal", move: "scratchHead", gesture: "up" },
-  { dur: 72, mood: "teary", move: "worry", gesture: "both" },
-  { dur: 71, mood: "sad", move: "confused", gesture: "idle" },
-  { dur: 87, mood: "shine", move: "eureka", gesture: "pointL" },
-  { dur: 166, mood: "shine", move: "love", gesture: "cheer" },
+  { dur: 56, mood: "normal", move: "thinking", gesture: "idle" },
+  { dur: 56, mood: "happy", move: "pointForward", gesture: "pointR" },
+  { dur: 65, mood: "normal", move: "scratchHead", gesture: "up" },
+  { dur: 140, mood: "teary", move: "worry", gesture: "both" },
+  { dur: 63, mood: "sad", move: "confused", gesture: "idle" },
+  { dur: 66, mood: "shine", move: "eureka", gesture: "pointL" },
+  { dur: 141, mood: "shine", move: "love", gesture: "cheer" },
 ];
 
 // 등장 동작은 건너뛰고(+20프레임), 위아래·좌우 이동을 줄여 장면이 이어져 보이게 한다
@@ -48,5 +48,5 @@ const Aloe: React.FC = () => {
 };
 
 registerRoot(() => (
-  <Composition id="Aloe" component={Aloe} durationInFrames={695} fps={30} width={1080} height={1920} />
+  <Composition id="Aloe" component={Aloe} durationInFrames={587} fps={30} width={1080} height={1920} />
 ));
