@@ -12,10 +12,10 @@ TMP = Path(tempfile.mkdtemp())
 FONT = next(p for p in ["/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc",
                         "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"] if Path(p).exists())
 BG = ImageEnhance.Brightness(SRC.resize((W, H)).filter(ImageFilter.GaussianBlur(40))).enhance(0.8)
-BOX = {"hook": [(478, 40, 935, 396), (35, 400, 575, 592)],
-       "ethanol": [(478, 40, 935, 396), (28, 600, 697, 722)], "one": [(28, 600, 697, 800)],
-       "sting": [(28, 600, 697, 852)], "color": [(0, 885, 350, 1255), (350, 895, 925, 975)],
-       "find": [(350, 895, 925, 1262)]}
+_A = [(478, 40, 935, 396), (28, 600, 697, 852)]
+_B = [(0, 885, 350, 1255), (350, 895, 925, 1262)]
+BOX = {"hook": [(478, 40, 935, 396), (35, 400, 575, 592)], "ethanol": _A, "one": _A, "sting": _A, "color": _B, "find": _B}
+FIRST = {"hook", "ethanol", "color"}  # 화면이 새로 바뀌는 장면만 등장 효과
 
 def ease(x):
     x = min(max(x, 0), 1)
@@ -47,20 +47,14 @@ def frame(kind, t, dur, text):
     rnd = random.Random(7)
     placed = []
     for n, c in enumerate(crops):
-        k = base * (0.82 + 0.18 * ease((t - n * 0.2) / 0.35) + 0.04 * t / dur)
+        k = base * ((0.92 + 0.08 * ease((t - n * 0.1) / 0.3)) if kind in FIRST else 1.0)
         pane = c.resize((int(c.width * k), int(c.height * k)), Image.LANCZOS)
         x = (W - pane.width) // 2
-        if kind in ("ethanol", "find"):
-            x += int((1 - ease(t / 0.35)) * 500)
         top = y + int((c.height * base - pane.height) / 2)
         img.paste(pane, (x, top))
         placed.append((x, top, pane.width, pane.height))
         y += int(c.height * base) + 16
     x, y, pw, ph = placed[-1]
-    if kind == "sting":  # 테두리가 깜빡입니다
-        x0, y0, pw0, ph0 = placed[0]
-        d.rounded_rectangle((x0, y0, x0 + pw0, y0 + ph0), radius=30,
-                            outline=(235, 90, 40, int(220 * abs(math.sin(t * 5)))), width=12)
     if kind in ("hook", "color"):  # 반짝임
         for i in range(12):
             px, py = 60 + rnd.random() * 960, 80 + rnd.random() * 120
@@ -69,14 +63,7 @@ def frame(kind, t, dur, text):
                        (px, py + r), (px - r / 4, py + r / 4), (px - r, py), (px - r / 4, py - r / 4)],
                       fill=(255, 224, 90, 235))
     # 자막: 말하는 순서대로 2~3어절씩
-    words = text.split()
-    chunks, cur = [], ""
-    for w in words:
-        if cur and len(cur) + len(w) > 11:
-            chunks.append(cur); cur = w
-        else:
-            cur = (cur + " " + w).strip()
-    chunks.append(cur)
+    chunks = S.get("captions", {}).get(kind, [""])
     total, acc, show = sum(map(len, chunks)), 0, chunks[-1]
     for c in chunks:
         acc += len(c)
@@ -98,6 +85,7 @@ def length(path):
 
 parts = []
 LENGTHS = []
+LAST = None
 for i, (kind, text) in enumerate(S["scenes"]):
     a = TMP / f"{i}.mp3"
     if SILENT:
@@ -105,7 +93,11 @@ for i, (kind, text) in enumerate(S["scenes"]):
                         "-t", str(max(1.6, len(text) / 8)), str(a)], check=True)
     else:
         asyncio.run(tts(text, a))
-    dur = length(a) + 0.15
+    cut = TMP / f"{i}.wav"
+    trim = "silenceremove=start_periods=1:start_threshold=-45dB"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(a), "-af", f"{trim},areverse,{trim},areverse", str(cut)], check=True)
+    a = cut
+    dur = length(a) + 0.12
     n = math.ceil(dur * FPS)
     LENGTHS.append(n)
     out = TMP / f"{i}.mp4"
@@ -115,9 +107,12 @@ for i, (kind, text) in enumerate(S["scenes"]):
                          stdin=subprocess.PIPE)
     for j in range(n):
         im = frame(kind, j / FPS, dur, text)
+        if j < 6 and LAST is not None:
+            im = Image.blend(LAST, im, (j + 1) / 7)
         p.stdin.write(im.tobytes())
         if j == n // 2:
             im.resize((360, 640)).save(TMP / f"check{i}.jpg")
+    LAST = im
     p.stdin.close()
     if p.wait():
         sys.exit("ffmpeg 실패")
