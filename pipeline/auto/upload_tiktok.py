@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 QP = ROOT / "content/tiktok_queue.json"
-CHANNEL = os.environ.get("BUFFER_CHANNEL_ID") or "6b1000f88541f09ecb1b1267"  # @noranglab
+CHANNEL = os.environ.get("BUFFER_CHANNEL_ID") or "6b31e7e3ff36e1dda20a1b61"  # @noranglab
 RAW = "https://raw.githubusercontent.com/{repo}/main/content/videos/{name}.mp4"
 MUTATION = """mutation($input: CreatePostInput!) { createPost(input: $input) {
   ... on PostActionSuccess { post { id status dueAt } }
