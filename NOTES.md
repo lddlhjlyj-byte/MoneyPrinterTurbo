@@ -799,3 +799,7 @@ print(r.stderr[-3000:])
 - Buffer 커넥터: 채널 0개·게시물 0개. BUFFER_API_KEY로 toner-pad-3steps 재예약 시도(Actions 실행) → 'Channel not found'
 - tiktok_queue.json의 나머지 'sent_to_buffer/scheduled' 표시는 현재 Buffer 상태와 다름(게시 안 될 수 있음)
 - 다음: 사용자가 Buffer에 틱톡 재연결 → 새 채널 ID를 upload_tiktok.py에 반영 → 유튜브 공개일 순 재예약
+
+### 2027-01-02 틱톡 재시도
+- 01-02 08:36 KST toner-pad-3steps 재시도(Actions) → Channel not found. Buffer 커넥터 채널 0개. 틱톡 최신 게시는 12-27 그대로
+- 대안: vidIQ 틱톡 직접 연결 링크를 사용자에게 안내(연결 여부 확인 전)
