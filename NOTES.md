@@ -809,3 +809,4 @@ print(r.stderr[-3000:])
 - 새 채널 ID 6b31e7e3ff36e1dda20a1b61 (upload_tiktok.py 반영)
 - 10건 예약(Buffer 상태 scheduled 확인): 1/2~1/20 이틀 간격 19:30 KST, 유튜브 공개일 순. 실제 게시는 확인 전
 - 남음 4건(무료 예약 10건 한도): sunscreen-eye-sting-pimples(1/22), aloe-gel-after-wash(1/24), aloe-gel-mix-cream(1/26), aloe-gel-color(1/28). 자리 나면 등록. 자동 등록 코드는 없음
+- 2027-01-02 중복 정리(사용자 지적): toner-pad-3steps는 12-27 toner-pad-bad-habits와 조언 중복 → Buffer 예약 삭제. 나머지 9건을 이틀씩 당김(1/2~1/18), sunscreen 1/20 추가. 남음: aloe 3편(1/22·24·26)
