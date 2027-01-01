@@ -803,3 +803,9 @@ print(r.stderr[-3000:])
 ### 2027-01-02 틱톡 재시도
 - 01-02 08:36 KST toner-pad-3steps 재시도(Actions) → Channel not found. Buffer 커넥터 채널 0개. 틱톡 최신 게시는 12-27 그대로
 - 대안: vidIQ 틱톡 직접 연결 링크를 사용자에게 안내(연결 여부 확인 전)
+
+### 2027-01-02 틱톡 업로드 복구
+- 원인: Claude Buffer 커넥터가 lddmm76@naver.com 계정이었음. 틱톡(@noranglab)은 lddlhjlyj@gmail.com Buffer 계정에 연결. 커넥터를 Gmail 계정으로 교체, BUFFER_API_KEY 동작 확인(Actions 예약 성공)
+- 새 채널 ID 6b31e7e3ff36e1dda20a1b61 (upload_tiktok.py 반영)
+- 10건 예약(Buffer 상태 scheduled 확인): 1/2~1/20 이틀 간격 19:30 KST, 유튜브 공개일 순. 실제 게시는 확인 전
+- 남음 4건(무료 예약 10건 한도): sunscreen-eye-sting-pimples(1/22), aloe-gel-after-wash(1/24), aloe-gel-mix-cream(1/26), aloe-gel-color(1/28). 자리 나면 등록. 자동 등록 코드는 없음
