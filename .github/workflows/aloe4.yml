@@ -1,0 +1,39 @@
+name: aloe4-render
+on:
+  push:
+    branches: [shorts/aloe-gel-04]
+    paths: ["projects/aloe-gel-partners/04_script/**", "projects/aloe-gel-partners/07_video/render.py", "shorts-video/src/aloe4.tsx"]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+      - run: pip install -q edge-tts pillow
+      - run: python projects/aloe-gel-partners/07_video/render.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: shorts-video
+      - run: npx remotion render src/aloe4.tsx Aloe ../projects/aloe-gel-partners/07_video/aloe-gel-partners.mp4
+        working-directory: shorts-video
+      - name: 검수용 장면 사진과 음량
+        run: |
+          D=projects/aloe-gel-partners
+          V=$D/07_video/aloe-gel-partners.mp4
+          L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $V)
+          ffmpeg -y -v error -i $V -vf "fps=12/$L,scale=360:640,tile=4x3" -frames:v 1 $D/08_verify/sheet.jpg
+          echo "길이 ${L}초" > $D/08_verify/report.txt
+          ffmpeg -i $V -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume" | sed 's/.*] //' >> $D/08_verify/report.txt
+          echo "음성 청취·발음·싱크: 확인 전" >> $D/08_verify/report.txt
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          rm projects/aloe-gel-partners/07_video/base.mp4
+          git add projects/aloe-gel-partners/07_video/aloe-gel-partners.mp4 projects/aloe-gel-partners/08_verify
+          git commit -m "알로에 짝꿍편 렌더링 결과"
+          git push
