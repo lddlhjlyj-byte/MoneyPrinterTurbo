@@ -817,3 +817,4 @@ print(r.stderr[-3000:])
 - 12/01 47초 영상 내용 미확인
 - 예약 winter-skin-4-numbers가 11/23 winter-dry-skin과 겹쳐 Buffer 임시저장(draft)으로 내림. 남은 9건을 01-02~01-18 격일 19:30으로 당김(list_posts로 확인). 알로에 3편은 대본 대조 전이라 미예약
 - 2027-01-02 17:47 사용자 지시로 retinol-retinal-1을 틱톡에 바로 게시(Buffer status sent 확인, https://tiktok.com/@noranglab/video/7726128735920917768). 게시분 중복 정리는 사용자 지시로 보류
+- 2027-01-02 틱톡 누락분 재대조(content/videos 전체): aloe-gel-after-wash(1/20)·aloe-gel-color(1/22) Buffer 예약 확인, 예약 10건 한도 참. 남은 후보(틱톡 미게시): vaseline-face-check, dexpanthenol-barrier, cleansing-water 3편, salmon-repair-cream-guide, office-heater-direction-v2. aloe-gel-mix-cream은 after-wash와 순서(젤 얇게→크림)가 겹쳐 사용자 결정 대기. 제외 의견: afternoon-makeup-touchup-v3, toner-timing-guide(게시 영상과 주제 겹침), sunscreen-01(대본 기록 없음)
