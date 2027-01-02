@@ -25,6 +25,7 @@ jobs:
         run: |
           D=projects/aloe-gel-partners
           V=$D/07_video/aloe-gel-partners.mp4
+          mkdir -p $D/08_verify
           L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $V)
           ffmpeg -y -v error -i $V -vf "fps=12/$L,scale=360:640,tile=4x3" -frames:v 1 $D/08_verify/sheet.jpg
           echo "길이 ${L}초" > $D/08_verify/report.txt
