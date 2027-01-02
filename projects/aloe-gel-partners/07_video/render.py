@@ -1,6 +1,6 @@
 """(글꼴: fonts-noto-cjk-extra 필요) 그림 8컷을 움직이고 음성·자막을 붙여 바탕 영상(base.mp4)을 만듭니다(노랑이는 aloe4.tsx가 얹음).
 --silent 는 음성 없이 화면 시험용."""
-import asyncio, json, math, shutil, subprocess, sys, tempfile
+import asyncio, json, math, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
@@ -49,18 +49,23 @@ def window(box, z, drift):
     w, h = w / z, h / z
     return SRC.resize((PW, PH), Image.LANCZOS, box=(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2))
 
-def wrap(text, n=17):
-    """문구는 그대로, 한 화면 15~20자로만 끊기"""
-    out, cur = [], ""
-    for w in text.split():
-        if cur and len(cur) + 1 + len(w) > n:
-            out.append(cur); cur = w
-        else:
-            cur = (cur + " " + w).strip()
-        if cur.endswith((".", "?", "!")) and len(cur) >= 8:
-            out.append(cur); cur = ""
-    if cur:
-        out.append(cur)
+def wrap(text, n=19):
+    """문구는 그대로. 문장을 넘지 않고, 한 화면 15~20자 안팎으로 비슷한 길이로 끊기"""
+    out = []
+    for sent in re.split(r"(?<=[.?!]) ", text):
+        words, k = sent.split(), max(1, math.ceil(len(sent) / n))
+        while True:
+            goal, lines, cur = len(sent) / k, [], ""
+            for w in words:
+                if cur and (len(cur) + 1 + len(w) > n or len(cur) + len(w) / 2 > goal):
+                    lines.append(cur); cur = w
+                else:
+                    cur = (cur + " " + w).strip()
+            lines.append(cur)
+            if len(lines) <= k + 1:
+                break
+            k += 1
+        out += lines
     return out
 
 MASK = Image.new("L", (PW, PH), 0)
