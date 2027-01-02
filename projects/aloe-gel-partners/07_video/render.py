@@ -1,4 +1,4 @@
-"""그림 8컷을 움직이고 음성·자막을 붙여 바탕 영상(base.mp4)을 만듭니다(노랑이는 aloe4.tsx가 얹음).
+"""(글꼴: fonts-noto-cjk-extra) 그림 8컷을 움직이고 음성·자막을 붙여 바탕 영상(base.mp4)을 만듭니다(노랑이는 aloe4.tsx가 얹음).
 --silent 는 음성 없이 화면 시험용."""
 import asyncio, json, math, shutil, subprocess, sys, tempfile
 from pathlib import Path
