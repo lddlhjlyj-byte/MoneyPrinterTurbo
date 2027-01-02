@@ -810,3 +810,10 @@ print(r.stderr[-3000:])
 - 10건 예약(Buffer 상태 scheduled 확인): 1/2~1/20 이틀 간격 19:30 KST, 유튜브 공개일 순. 실제 게시는 확인 전
 - 남음 4건(무료 예약 10건 한도): sunscreen-eye-sting-pimples(1/22), aloe-gel-after-wash(1/24), aloe-gel-mix-cream(1/26), aloe-gel-color(1/28). 자리 나면 등록. 자동 등록 코드는 없음
 - 2027-01-02 중복 정리(사용자 지적): toner-pad-3steps는 12-27 toner-pad-bad-habits와 조언 중복 → Buffer 예약 삭제. 나머지 9건을 이틀씩 당김(1/2~1/18), sunscreen 1/20 추가. 남음: aloe 3편(1/22·24·26)
+
+### 2027-01-02 알로에 짝꿍편(aloe-gel-partners) 제작 (브랜치 shorts/aloe-gel-04)
+- 사용자 대본(원문 pipeline/photo/pasted/2027-01-01-aloe-gel-partners.*) 문구 그대로, 마무리 멘트만 규칙 문구 추가. 음성 SunHi +40%, 노랑이 합성. 50.7초(목표 25~35초 초과), 평균 -17.1dB
+- 동작/표정: hook shrug·normal, 크림 applyCream·happy, 시카 patFace·normal, 오일 present·shine, 주의 shakeNo·sad, 마무리 blowKiss·shine
+- 추가한 화면 글자: '10분 올렸다 닦기', '손바닥에서 섞기', 'AI 이미지'. 제목(원문 '효과 2배' 대신 후킹 문구)·설명·태그·썸네일은 Claude 작성
+- 문맥점검(대본은 안 바꿈, 알리기만): ①3번 '오일 섞기'가 2편 '섞으면 밀릴 수 있다'와 충돌 ②1번 크림 덧바르기는 1편과 중복 ③'효과 2배'·진정 시너지 등 효능 문구 출처 미확인
+- 업로드·예약·queue 등록 안 함(사용자 결정 대기). 음성 청취·발음·싱크 확인 전. dup_check·별도 검수 에이전트 미실행
